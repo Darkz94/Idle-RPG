@@ -303,3 +303,86 @@ body:not(.ui-classic) #bottom_panel_div {
   body:not(.ui-classic) .journal_control_button { font-size: 13px; padding: 7px 3px; }
   body:not(.ui-classic) .message_control_button { font-size: 12px; }
 }
+
+
+/* Inventory discoverability: searches affect presentation only. */
+body:not(.ui-classic) #ui_inventory_toolbar {
+  position: absolute;
+  top: 24px;
+  left: 4px;
+  right: 4px;
+  height: 34px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  z-index: 2;
+}
+#ui_inventory_toolbar { display: none; }
+body:not(.ui-classic) #ui_inventory_search,
+body:not(.ui-classic) #ui_inventory_quality {
+  box-sizing: border-box;
+  height: 29px;
+  border-radius: 6px;
+  border: 1px solid #6b8094;
+  background-color: #132336;
+  color: #eaf1f9;
+  font: 12px system-ui, sans-serif;
+  padding: 4px 7px;
+}
+body:not(.ui-classic) #ui_inventory_search { flex: 1 1 110px; min-width: 60px; }
+body:not(.ui-classic) #ui_inventory_quality { flex: 0 1 104px; min-width: 76px; padding: 3px 1px; }
+body:not(.ui-classic) #ui_inventory_match_count {
+  flex: 0 0 48px;
+  text-align: center;
+  font: 11px system-ui, sans-serif;
+  color: #bed0dc;
+}
+body:not(.ui-classic) #ui_inventory_clear {
+  flex: 0 0 23px;
+  height: 27px;
+  padding: 0;
+  color: #f8e5be;
+  background: #263a50;
+  border: 1px solid #70849b;
+  border-radius: 5px;
+  cursor: pointer;
+  font: 20px/1 system-ui, sans-serif;
+}
+body:not(.ui-classic) #ui_inventory_clear:hover { background: #4b647c; }
+body:not(.ui-classic) #inventory_content_div {
+  margin-top: 36px;
+  height: 273px;
+}
+body:not(.ui-classic) #inventory_content_div .ui-inventory-search-hidden {
+  display: none !important;
+}
+body:not(.ui-classic) #inventory_content_div .inventory_item_control::before,
+body:not(.ui-classic) #inventory_content_div .equipped_item_control::before {
+  content: attr(data-ui-icon);
+}
+body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="uncommon"] {
+  border-left: 3px solid #4baa6b;
+}
+body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="rare"] {
+  border-left: 3px solid #58a2ff;
+}
+body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="epic"] {
+  border-left: 3px solid #bc78ec;
+}
+body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="legendary"] {
+  border-left: 3px solid #ffab53;
+}
+body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="mythical"] {
+  border-left: 3px solid #efdb7b;
+}
+@media (max-width: 900px) {
+  body:not(.ui-classic) #ui_inventory_toolbar { top: 25px; }
+  body:not(.ui-classic) #inventory_content_div {
+    height: 338px;
+  }
+}
+@media (max-width: 390px) {
+  body:not(.ui-classic) #ui_inventory_match_count { flex-basis: 39px; font-size: 10px; }
+  body:not(.ui-classic) #ui_inventory_quality { flex-basis: 92px; }
+}

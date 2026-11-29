@@ -120,3 +120,11 @@ long idle runs remain bounded in memory.
 **Current scope:** only the P0 UI foundation is implemented. All other numbered
 features remain planned, and no game mechanics, balancing, or save-format changes
 are part of the initial UI increment.
+
+
+## Progress update — inventory increment
+
+- A read-only inventory name search and item-quality filter are added through `resources/js/ui-inventory.js`.
+- Item categories receive clearer names-based glyphs and quality tiers receive visible border accents.
+- Filters do not touch player inventory records and reset automatically in Classic UI mode.
+- Further item artwork, comparison, and the rest of P1 are still pending.
