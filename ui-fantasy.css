@@ -1,0 +1,73 @@
+/* Modern-only fantasy foundation. No layout geometry, DOM order or native controls changed. */
+body:not(.ui-classic) {
+  --ui-bg:#101418; --ui-panel:#1b2229; --ui-panel-raised:#293139;
+  --ui-border:#685439; --ui-gold:#d4b478; --ui-text:#e5ddcc; --ui-muted:#9ca5ae;
+  --background_gradient:linear-gradient(155deg,#242a30,#171d23);
+  --options_gradient:linear-gradient(160deg,#303238,#1b2229);
+  --active_button_color:#554630; --hovered_button_color:#37332b;
+  --tooltip_background_color:rgba(24,27,30,.98); --onclick_button_color:#c6a05b;
+  background:radial-gradient(ellipse at 25% 0%,#2b2b2b,#101418 80%);
+  color:var(--ui-text);
+}
+body:not(.ui-classic) #main_content::before,
+body:not(.ui-classic) #bottom_panel_div {
+  color:var(--ui-gold);background:linear-gradient(110deg,#302d29,#151b20);border-color:#806746;
+}
+body:not(.ui-classic) :is(.box_div,#message_log_div,#inventory_combat_switch_selection) {
+  border-color:#685439;background-image:var(--background_gradient);
+}
+body:not(.ui-classic) :is(#character_name_field,#character_level_div,#time_and_weather_div,#money_div,#inventory_combat_switch_selection,#ui_mobile_nav) {
+  background:#292e32;border-color:#685439;
+}
+body:not(.ui-classic) :is(#character_name_field,#character_level_div,#location_name_div) {color:#d4b478}
+body:not(.ui-classic) #character_stats_div .stat_slot_div,
+body:not(.ui-classic) :is(.quest_div,.skill_category_div,.skill_bar_max) {
+  background:#1c2329;border-color:#564c3d;
+}
+body:not(.ui-classic) #character_stats_div .stat_slot_div {color:#e5ddcc}
+body:not(.ui-classic) :is(.activable_buttons > div,.journal_control_button,.skill_stance_control_button,.inventory_control_button,.character_control_button,.message_control_button,.sl_button,.options_button,.location_choice,.location_choice_dropdown) {
+  border-color:#685439;outline-color:#685439;
+}
+body:not(.ui-classic) :is(.active_selection_button,.active_button) {
+  background-color:#554630;color:#f7e2b5;
+}
+body:not(.ui-classic) #character_xp_bar_current {background:#c6a05b}
+body:not(.ui-classic) #character_stamina_bar_current {background:#65945c}
+body:not(.ui-classic) #character_mana_bar_current {background:#557da8}
+body:not(.ui-classic) #character_healthbar_current {background:#a84c48}
+body:not(.ui-classic) :is(#ui_inventory_search,#ui_inventory_quality,#ui_inventory_clear) {
+  background:#181e23;border-color:#685439;color:#e5ddcc;
+}
+body:not(.ui-classic) #ui_inventory_match_count {color:#b3b5b4}
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control) {
+  background:#222a30;
+}
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control):hover {
+  background:#303337;
+}
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control) .item_name {color:#eee5d3}
+body:not(.ui-classic) #inventory_content_div :is(.item_use_button,.equip_item_button,.unequip_item_button) {color:#e1c38b}
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control)[data-ui-art]::before {
+  content:"";background-image:var(--ui-item-art);background-size:contain;
+  background-position:center;background-repeat:no-repeat;
+  width:28px;height:28px;line-height:28px;margin-right:5px;
+  pointer-events:none;
+}
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control)[data-ui-art] {
+  min-height:38px;
+}
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control)[data-ui-art] .item_tooltip::before {
+  content:"";display:block;width:96px;height:96px;max-width:100%;
+  margin:0 auto 5px;background:var(--ui-item-art) center/contain no-repeat;
+  pointer-events:none;
+}
+body:not(.ui-classic) #trader_inventory_div .inventory_item_control:not(.item_to_trade) {background-color:#222a30;border-color:#685439}
+body:not(.ui-classic) #trader_inventory_div .inventory_item_control:hover {background-color:#303337}
+body:not(.ui-classic) :is(#trader_cost_mult,#trade_price_div) {background:#181e23;border-color:#685439}
+body:not(.ui-classic) :is(#ui_equipment_compare,#ui_equipment_compare .ui_compare_card) {background:#1b2229;border-color:#685439;color:#e5ddcc}
+body:not(.ui-classic) #skill_list .skill_category_div,
+body:not(.ui-classic) #skill_list .skill_bar_max {background:#1c2329;border-color:#685439}
+body:not(.ui-classic) #skill_list .skill_bar_current {background:#65945c}
+body:not(.ui-classic) #skill_list .skill_bar_capped .skill_bar_current {background:#c6a05b}
+body:not(.ui-classic) ::-webkit-scrollbar-track {background:#161b1f}
+body:not(.ui-classic) ::-webkit-scrollbar-thumb {background:#76664e}

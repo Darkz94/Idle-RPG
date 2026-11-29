@@ -7,3 +7,5 @@
 - Deliver small, independently testable changes. Keep Classic UI functional and test Modern UI in a browser before describing it as validated.
 - At the end of each development increment, update BOTH roadmap files with current status, release/commit reference (or feature commit), actual tests and limitations, regressions/rollbacks, pending work and the next priority. Keep the Word file editable and valid. Do not silently leave the roadmap out of date.
 - Preserve existing history. Mark changes as planned, shipped, validated or reverted accurately.
+
+- All new visual development is Modern UI only. Scope new styles to body:not(.ui-classic); preserve the existing Classic appearance and native controls. Keep the approved artwork files, original item identities and component combinations intact.

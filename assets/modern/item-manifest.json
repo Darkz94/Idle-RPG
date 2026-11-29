@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "name": "Cheap iron dagger",
+      "file": "cheap-iron-dagger.png",
+      "components": {
+        "head": "Cheap iron short blade",
+        "handle": "Simple wooden short handle"
+      }
+    },
+    {
+      "name": "Iron spear",
+      "file": "iron-spear.png",
+      "components": {
+        "head": "Iron short blade",
+        "handle": "Simple wooden long handle"
+      }
+    },
+    {
+      "name": "Cheap wooden shield",
+      "file": "cheap-wooden-shield.png",
+      "components": {
+        "shield_base": "Cheap wooden shield base",
+        "handle": "Simple wooden shield handle"
+      }
+    },
+    {
+      "name": "Cheap leather pants",
+      "file": "cheap-leather-pants.png",
+      "id": "Cheap leather pants",
+      "exactNameFallback": true
+    },
+    {
+      "name": "Stale bread",
+      "file": "stale-bread.png",
+      "id": "Stale bread"
+    },
+    {
+      "name": "Glass phial",
+      "file": "glass-phial.png",
+      "id": "Glass phial"
+    },
+    {
+      "name": "Weak healing powder",
+      "file": "weak-healing-powder.png",
+      "id": "Weak healing powder"
+    },
+    {
+      "name": "Old axe",
+      "file": "old-axe.png",
+      "id": "Old axe"
+    },
+    {
+      "name": "Old pickaxe",
+      "file": "old-pickaxe.png",
+      "id": "Old pickaxe"
+    },
+    {
+      "name": "Coal",
+      "file": "coal.png",
+      "id": "Coal"
+    },
+    {
+      "name": "Coil of rope",
+      "file": "coil-of-rope.png",
+      "id": "Coil of rope"
+    },
+    {
+      "name": "Rat pelt cape",
+      "file": "rat-pelt-cape.png",
+      "id": "Rat pelt cape"
+    }
+  ]
+}
