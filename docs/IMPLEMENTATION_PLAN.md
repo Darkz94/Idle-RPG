@@ -114,7 +114,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging and CI are configured; The debug APK compiled and passed verification in run 46302100325. Permanent signing and native updater are configured in source; signing secrets, first signed release, device and live browser/save round-trip validation remain outstanding.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging and CI are configured. The debug APK compiled and passed verification in run 46302100325. Permanent signing and the native updater are active; Android build 4 was published from d44bbbcc with the signed APK, checksum and update metadata. A device screenshot then exposed oversized/cropped high-density WebView rendering. Commit a573a2c6 adds an Android-only 1024 px logical viewport, overview fitting and compact loading screen; the revised APK and physical-device validation are pending.
 
 
 ## Progress update — inventory increment
@@ -179,7 +179,7 @@ Keep both documents synchronized after every development increment.
 
 ### Next actions
 
-Android priority: run mobile/setup-signing.ps1 locally to create and back up the permanent key and configure repository Actions secrets. Run the first signed release build, export and migrate the debug save, then test update installation, save retention, landscape, offline startup and touch controls.
+Android priority: build the next permanently signed release with the landscape viewport fix, install it over Android build 4, and confirm loading-screen fit, both landscape rotations, update installation, save retention, offline startup and touch controls. Keep the permanent key backup secure and unchanged.
 
 1. Validate the fantasy palette, starter icons, native item actions and hover tooltips in the live game; compare Classic with its previous baseline.
 2. Catalogue the remaining inventory items and equipment component combinations; produce the next approved artwork batch. Review pinning and equipment comparisons.
@@ -263,4 +263,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### First-release signing setup repair
 
-- Windows PowerShell treated `gh release view` returning `release not found` as a terminating error before secrets upload. Verified repository has no releases. Use a successful JSON release-list query instead: empty list permits first-time setup; an existing release still requires signer continuity. Authentication/API failures abort. Reuse the existing local keystore and password; do not create a replacement. Local script rerun and signing upload pending.
+- Windows PowerShell treated `gh release view` returning `release not found` as a terminating error before secrets upload. The script now uses a successful JSON release-list query: an empty list permits first-time setup, while an existing release still requires signer continuity. Authentication/API failures abort. The repaired setup succeeded with the existing local keystore, and Android build 4 was permanently signed and published from d44bbbcc. Reuse the same backed-up keystore forever; do not create a replacement.
+
+### Android landscape viewport sizing — a573a2c6
+
+- A 1536 x 692 device screenshot of Android build 4 showed the fixed 950 px loading title enlarged and cropped because the high-density landscape WebView was laying out the page at phone width. Lower loading controls were also positioned outside the short landscape viewport.
+- Android staging now replaces only the APK copy of the viewport with a 1024 px logical width, loads a dedicated `mobile/android.css`, and enables WebView wide-viewport overview fitting. The Android-only stylesheet scales and repositions the loading title, author, progress, status and play controls and reduces the footer to 44 px. The repository browser `index.html`, browser viewport, Classic appearance, game engine, saves, stats and formulas are unchanged.
+- Verification passed: all three Node packaging/update tests; full `npm run prepare:web`; exact staged viewport, Android stylesheet, native scripts and local font checks; Capacitor Android generation/sync; copied Java source and `sensorLandscape` manifest inspection. No Android SDK is installed in this workspace, so the revised APK has not been compiled or viewed on a physical device here.
+- Next: publish a573a2c6 with this synchronized roadmap update, let the signed workflow create the next monotonically versioned release, install it over Android build 4, and verify visual scale, loading controls, both rotations and save retention on the same device.
