@@ -4,11 +4,11 @@
   "use strict";
   const qualityBands = [
     { id: "all", label: "All qualities", minimum: null },
-    { id: "uncommon", label: "Uncommon+", minimum: 100 },
+    { id: "uncommon", label: "Uncommon+", minimum: 101 },
     { id: "rare", label: "Rare+", minimum: 130 },
     { id: "epic", label: "Epic+", minimum: 160 },
     { id: "legendary", label: "Legendary+", minimum: 200 },
-    { id: "mythical", label: "Mythical", minimum: 247 }
+    { id: "mythical", label: "Mythical", minimum: 246 }
   ];
   const categoryIcons = [
     [/\b(potion|tonic|elixir|antidote)\b/i, "🧪"],
@@ -32,11 +32,11 @@
   function qualityTier(value) {
     if (!Number.isFinite(value)) return "none";
     if (value < 50) return "trash";
-    if (value < 100) return "common";
+    if (value <= 100) return "common";
     if (value < 130) return "uncommon";
     if (value < 160) return "rare";
     if (value < 200) return "epic";
-    if (value < 247) return "legendary";
+    if (value < 246) return "legendary";
     return "mythical";
   }
 
