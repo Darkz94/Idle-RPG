@@ -9,3 +9,5 @@
 - Preserve existing history. Mark changes as planned, shipped, validated or reverted accurately.
 
 - All new visual development is Modern UI only. Scope new styles to body:not(.ui-classic); preserve the existing Classic appearance and native controls. Keep the approved artwork files, original item identities and component combinations intact.
+
+- Android packaging is landscape-only (sensorLandscape), package ID com.darkz94.idlerpg. Keep mobile staging separate from the browser source; preserve Android save origin and signing identity for compatible updates. Do not claim APK availability until CI has built and verified it.

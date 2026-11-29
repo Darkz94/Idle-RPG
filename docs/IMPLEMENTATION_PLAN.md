@@ -114,7 +114,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Live browser and save round-trip validation remain outstanding.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging and CI are configured; APK compilation, device testing and live browser/save round-trip validation remain outstanding.
 
 
 ## Progress update — inventory increment
@@ -151,7 +151,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.7, 29 November 2026
+## Maintained development record — revision 1.8, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -175,8 +175,11 @@ Keep both documents synchronized after every development increment.
 | 5cb2e7d | Remove duplicate skill details and milestone row | Source scope verified; native hover tooltips retained |
 | 7dee366 | Explicit Auto ON/OFF labels and colours | CSS-only; native active class retained; live validation pending |
 | 8052666 / 4150f52 | Modern-only fantasy palette and 12 approved starter item icons | Shipped; 12 PNG hashes verified, 10 mapping/style checks passed, all 37 original engine/bundle files identical; live validation pending |
+| b9e366b | Capacitor Android packaging and landscape-only APK workflow | Configured; source/simulated checks passed; compilation and device validation pending |
 
 ### Next actions
+
+Android priority: verify the APK build, landscape-only rotation, offline startup, touch interaction and original save import/export. Establish a persistent signing key before routine APK updates.
 
 1. Validate the fantasy palette, starter icons, native item actions and hover tooltips in the live game; compare Classic with its previous baseline.
 2. Catalogue the remaining inventory items and equipment component combinations; produce the next approved artwork batch. Review pinning and equipment comparisons.
@@ -236,3 +239,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - New ui-fantasy.css and resources/js/ui-artwork.js render compact 28px icons and 96px native tooltip artwork in the player inventory, only when their image has loaded. Unknown or unavailable artwork retains the previous symbol. Classic clears the added presentation attributes and bypasses the new stylesheet. Original native trade and reading state backgrounds are excluded from the new row background rules.
 - Ten mapping/style checks passed (IDs, exact components, quality variants, invalid keys, unknown and different-tier items, fallback, CSS scope and balanced braces). All 12 Git blob hashes match the local approved files. All 37 original src/dist blobs match the initial import; README unchanged; no original files removed. No live game, responsive screenshot, performance or save round-trip validation performed yet.
 - Next: browser validation and catalogue remaining artwork. Preserve Classic as it existed before this increment, including the previously shipped auto-use clarity. Other roadmap features remain pending, and no new balance or save changes are authorised.
+
+### Landscape-only Android delivery — b9e366b
+
+- Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
+- Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing import and local storage schema are retained. Browser and app saves are separate. No extra offline progression.
+- GitHub Actions builds a signed debug APK on relevant main pushes and manual dispatch. Checks APK signature, package ID and manifest orientation; uploads Idle-RPG-Android-APK ZIP with APK, SHA256 and resolved dependency lockfile. First compilation/device testing pending. Persistent signing secret is optional for test builds but necessary for reliable in-place updates. Never commit signing keys. Export saves before any uninstall.
+- Verified every existing file remained byte-identical in the feature commit, including the 37 upstream engine/bundle files. Orientation transformation/idempotence, stage isolation, asset copying, local fonts, missing-icon rejection and workflow verification passed source/simulated checks. Actual npm/Gradle build and Android save/rotation/touch tests have not yet run here. Custom launcher branding, stable release signing and public release remain pending.
