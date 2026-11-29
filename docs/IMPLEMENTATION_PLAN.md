@@ -1,0 +1,122 @@
+# Idle-RPG modernisation roadmap
+
+Baseline: imported **Yet Another Idle RPG v0.5.5.30**, source commit
+\`e3356432ad5112f30842cfe6a6b5c3a4ced77de9\`.
+Original project: https://github.com/miktaew/yet-another-idle-rpg
+License: MIT (retain original \`LICENSE\` and original author attribution).
+
+This document describes **planned enhancements**, not current game features.
+
+## Non-negotiable compatibility rules
+
+- Do not rename/remove legacy save keys (\`save data\`, \`backup save\` and dev equivalents).
+- Do not re-identify existing inventory keys, item IDs, skill IDs, quest IDs, location IDs or recipe IDs.
+- Preserve save load migrations and the existing version comparison paths.
+- Never grant offline drops/XP/combat achievements without the same constraints as online play.
+- Keep game constants/logic unchanged for visual releases.
+- Ship large gameplay systems behind default-off feature flags and enable gradually.
+- Add schema-versioned optional save namespaces; treat missing fields as defaults.
+- Before each release, snapshot/export an old save and verify import, save, reload, and rollback.
+- Do not call visual changes "fully tested" until the game has been browser-tested.
+
+## Sequenced priorities
+
+### P0 — Presentation and reliability groundwork
+
+1. **UI foundation (first increment):** optional modern theme, maintain classic toggle,
+   clearer item-category glyphs, mobile section navigation, reduced motion support.
+   Implemented through \`ui-modern.css\`, \`resources/js/ui-modern.js\`, and stylesheet/script links in \`index.html\`.
+   UI preference is separately stored in \`idle-rpg.ui.v1\`; **the game save is untouched**.
+2. Test desktop and 360/390/768 px mobile views for the Village, equipment,
+   combat, inventory, craft and trade overlays, quest interactions, exports/imports,
+   tooltip visibility and tab switching.
+3. Establish build reproducibility, a browser smoke test, UI regression snapshots,
+   performance memory baseline, and save-file fixtures.
+4. Make the layout responsive beyond the initial tab-based layout; replace rigid
+   positioning component by component, never all at once.
+
+**Acceptance:** old saves still load identically; "Classic UI" reverts presentation;
+mobile tabs expose all core screens; no console errors or dropped clicks.
+
+### P1 — High-value player experience
+
+5. **Inventory icon system:** introduce stable icon registry keyed by item ID/category,
+   128px transparent source art, suitable fallbacks and rarity colour.
+   Add item compare, filters, sort and pinning without changing inventory data.
+6. **Activity queues and smart automation:** implement optional queue controller,
+   queue size = 3 to start; validate actions against the original \`can_work\`, tools,
+   location unlocks, and quest constraints. Stop on errors, combat, injury,
+   insufficient materials or manual override; no infinite loops by default.
+7. **Skill UI:** show current milestone, next milestone, unlock requirements and
+   forecast XP. Preserve all skill XP formulae and reward thresholds.
+8. **Crafting UX:** recipe dependency graph, material deficits, batch preview,
+   quality comparisons and suggested gathering locations. Keep the current recipe
+   IDs and calculations unchanged.
+9. **Combat UX:** optional saved equipment/stance loadouts, swap restrictions,
+   DPS/accuracy summary and death explanations. Equipment changes must still use
+   the engine's equip validation.
+
+**Acceptance:** automation cannot bypass eligibility rules; queue state survives saves;
+normal manual gameplay and progression yield the same results as baseline.
+
+### P2 — Content and progression
+
+10. **Exploration map:** render a map from existing \`locations\` and connected edges.
+    Locked locations remain hidden/unknown. Path weights use existing travel times;
+    map click must call existing travel API.
+11. **NPC, quest and rare encounter additions:** new quest lines and optional
+    event tables. Reuse \`Quest\`, \`QuestTask\`, reward processing and quest
+    availability checks. Avoid repeating one-time awards on loading.
+12. **Upgradeable home/workshop:** opt-in housing upgrades requiring money,
+    recipe materials and existing location unlock. Define monotonic upgrade levels,
+    serverless local save metadata, previews and resource deductions in one
+    transaction; preserve existing bed/storage/crafting access.
+13. **Skill milestones extension:** after UI work, tune/add milestone rewards
+    with dedicated balance tests; existing earned progress must be honoured.
+
+**Acceptance:** locations/quests stay reachable, rewards cannot be claimed twice,
+and resource deductions cannot duplicate items.
+
+### P3 — Offline simulation and long-session stability
+
+14. **Offline progression:** start in report-only mode. Then enable capped safe
+    activity simulation; persist last tick timestamp and use bounded delta,
+    elapsed-time sanity checking, deterministic step limits and a single summary
+    report. Combat, quests and dialogue are excluded until independently tested.
+15. **Performance:** reproduce and profile long-session memory reports; cap
+    event-log DOM growth, batch UI updates, avoid unnecessary repaint/reflow,
+    and verify no ever-growing listeners/timers.
+16. **Save reliability:** add validated staged writes, rolling backup exports,
+    save migration fixtures, and clear restore options. Never corrupt the primary
+    save on parse/migration failure.
+
+**Acceptance:** old save round trip matches XP, items, equipment, location,
+quests and currencies; no offline duplication or excessive time acceleration;
+long idle runs remain bounded in memory.
+
+## Implementation files / safe touch points
+
+| Feature | Main source modules |
+| --- | --- |
+| UI and mobile | \`index.html\`, \`style.css\`, \`src/display.js\` |
+| Inventory | \`src/items.js\`, \`src/inventory.js\`, \`src/display.js\` |
+| Automation | \`src/activities.js\`, \`src/main.js\`, \`src/locations.js\` |
+| Skills | \`src/skills.js\`, \`src/character.js\`, \`src/display.js\` |
+| Crafting | \`src/crafting_recipes.js\`, \`src/crafting_component_filling.js\` |
+| Map | \`src/locations.js\`, \`src/pathfinding.js\` |
+| Combat | \`src/character.js\`, \`src/combat_stances.js\`, \`src/main.js\` |
+| Story | \`src/dialogues.js\`, \`src/quests.js\`, \`src/enemies.js\` |
+| Housing | \`src/locations.js\`, \`src/storage.js\`, \`src/main.js\` |
+| Offline/save | \`src/main.js\`, \`src/game_time.js\`, \`src/verifier.js\` |
+
+## Rollout procedure
+
+1. Capture a clean upstream snapshot and one current gameplay save.
+2. Add one independently testable feature.
+3. Test load/migration, gameplay invariants and mobile/desktop presentation.
+4. Ship via a normal GitHub commit; retain simple rollback point.
+5. Observe issues before beginning the next system.
+
+**Current scope:** only the P0 UI foundation is implemented. All other numbered
+features remain planned, and no game mechanics, balancing, or save-format changes
+are part of the initial UI increment.
