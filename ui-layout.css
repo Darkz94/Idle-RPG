@@ -1,0 +1,770 @@
+/* Idle RPG — layout repair v2.
+   Presentation only: no changes to original game engine, save schema or controls.
+   Loaded AFTER style.css and ui-modern.css; Classic UI bypasses these rules. */
+
+/* Large and medium desktop: allow each panel to occupy its own lane. */
+@media (min-width: 1101px) {
+  body:not(.ui-classic) {
+    --ui-lane-gap: 14px;
+    overflow-x: hidden;
+  }
+  body:not(.ui-classic) #main_content {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 88px auto 92px;
+    width: calc(100% - 36px);
+    max-width: 1880px;
+    height: 1038px;
+  }
+  body:not(.ui-classic) #main_content::before {
+    content: "⚔  YET ANOTHER IDLE RPG   /   ADVENTURER'S DASHBOARD";
+    position: absolute;
+    top: -70px;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    height: 54px;
+    padding: 15px 22px;
+    color: #f1d39a;
+    letter-spacing: .08em;
+    font: 750 clamp(13px, 1.15vw, 19px)/23px system-ui, sans-serif;
+    background: linear-gradient(110deg, #28394d, #111c2b);
+    border: 1px solid #6c624f;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.22);
+  }
+  body:not(.ui-classic) #global_content > .box_div,
+  body:not(.ui-classic) #message_log_div,
+  body:not(.ui-classic) #inventory_combat_switch_selection {
+    box-sizing: border-box;
+    position: absolute;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Lane 1: character, status, inventory */
+  body:not(.ui-classic) #basic_character_info_div {
+    top: 0;
+    left: 0;
+    width: var(--ui-lane-width);
+    height: 166px;
+    padding: 3px 0;
+  }
+  body:not(.ui-classic) #character_div {
+    top: 180px;
+    left: 0;
+    width: var(--ui-lane-width);
+    height: 344px;
+    max-width: none;
+    max-height: none;
+    border-top: 1px solid #566476;
+  }
+  body:not(.ui-classic) #inventory_combat_switch_selection {
+    left: 0;
+    top: 538px;
+    width: var(--ui-lane-width);
+    height: 37px;
+    display: flex;
+    background: #1c2b3d;
+    border-radius: 7px;
+    border: 1px solid #566476;
+  }
+  body:not(.ui-classic) #switch_to_inventory,
+  body:not(.ui-classic) #switch_to_combat {
+    box-sizing: border-box;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    float: none;
+    line-height: 34px;
+    font-size: 15px;
+    border: 0;
+    border-radius: 6px;
+  }
+  body:not(.ui-classic) #inventory_div {
+    left: 0;
+    top: 587px;
+    width: var(--ui-lane-width);
+    height: 438px;
+  }
+
+  /* Lane 2: location and activity, with space for combat zones. */
+  body:not(.ui-classic) #time_and_location {
+    top: 0;
+    left: calc(var(--ui-lane-width) + var(--ui-lane-gap));
+    width: var(--ui-lane-width);
+    min-height: 40px;
+  }
+  body:not(.ui-classic) #location_div {
+    top: 54px;
+    left: calc(var(--ui-lane-width) + var(--ui-lane-gap));
+    width: var(--ui-lane-width);
+    height: 310px;
+    border-top: 1px solid #566476;
+  }
+  body:not(.ui-classic) #combat_div {
+    box-sizing: border-box;
+    position: absolute;
+    top: 377px;
+    left: calc(var(--ui-lane-width) + var(--ui-lane-gap));
+    width: var(--ui-lane-width);
+    height: 287px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body:not(.ui-classic) #location_related_div {
+    left: calc(var(--ui-lane-width) + var(--ui-lane-gap));
+    top: calc(var(--actions_div_top) + 38px);
+    width: var(--ui-lane-width);
+    height: calc(647px - (var(--actions_div_top) - 340px));
+    min-height: 0;
+  }
+
+  /* Lane 3: journal and progression. */
+  body:not(.ui-classic) #journal_div {
+    left: calc((var(--ui-lane-width) + var(--ui-lane-gap)) * 2);
+    top: 0;
+    width: var(--ui-lane-width);
+    height: 477px;
+  }
+  body:not(.ui-classic) #skills_and_stances_div {
+    left: calc((var(--ui-lane-width) + var(--ui-lane-gap)) * 2);
+    top: 491px;
+    width: var(--ui-lane-width);
+    height: 535px;
+  }
+
+  /* The fourth lane (Events) is positioned in the width breakpoints below. */
+  body:not(.ui-classic) #message_log_div {
+    padding-right: 0;
+    overflow: hidden;
+  }
+
+  /* Status bars: put their text on their own corresponding bar, not over other widgets. */
+  body:not(.ui-classic) #character_name_field {
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(190px, 70%);
+    height: 25px;
+    box-sizing: border-box;
+    font-size: 17px;
+  }
+  body:not(.ui-classic) #character_xp_div,
+  body:not(.ui-classic) #character_stamina_div,
+  body:not(.ui-classic) #character_mana_div,
+  body:not(.ui-classic) #character_health_div {
+    box-sizing: border-box;
+    position: relative;
+    width: calc(100% - 32px);
+    height: 20px;
+    margin: 8px auto 0;
+  }
+  body:not(.ui-classic) #character_xp_div { margin-top: 44px; }
+  body:not(.ui-classic) #character_xp_bar_max,
+  body:not(.ui-classic) #character_stamina_bar_max,
+  body:not(.ui-classic) #character_mana_bar_max,
+  body:not(.ui-classic) #character_healthbar_max {
+    box-sizing: border-box;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    outline: 0;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 5px;
+  }
+  body:not(.ui-classic) #character_xp_bar_current,
+  body:not(.ui-classic) #character_stamina_bar_current,
+  body:not(.ui-classic) #character_mana_bar_current,
+  body:not(.ui-classic) #character_healthbar_current {
+    height: 100%;
+  }
+  body:not(.ui-classic) #character_xp_value,
+  body:not(.ui-classic) #character_stamina_value,
+  body:not(.ui-classic) #character_mana_value,
+  body:not(.ui-classic) #character_health_value {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    line-height: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    text-shadow: 0 1px 2px #080d16, 0 0 3px #080d16;
+  }
+
+  /* Character stats: original table is ~8 rows but its panel was only 210 px high. */
+  body:not(.ui-classic) #character_content_div {
+    height: calc(100% - 50px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body:not(.ui-classic) #character_stats_div {
+    box-sizing: border-box;
+    width: calc(100% - 16px);
+    margin: 5px 8px;
+  }
+  body:not(.ui-classic) #character_level_div {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 29px;
+    padding: 4px;
+    border: 1px solid #586e84;
+    border-radius: 5px;
+    color: #f1d39a;
+    background: #27394e;
+  }
+  body:not(.ui-classic) #character_stats_div .grid_container {
+    width: 100%;
+    gap: 3px;
+    margin-top: 3px;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  }
+  body:not(.ui-classic) #character_stats_div .stat_slot_div {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    height: 28px;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 5px;
+    outline: 0;
+    border: 1px solid #40566d;
+    border-radius: 4px;
+    background: rgba(12,21,33,.28);
+  }
+  body:not(.ui-classic) #character_stats_div .stat_name {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
+    width: auto;
+    padding: 0;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body:not(.ui-classic) #character_stats_div .stat_value {
+    flex: 0 0 auto;
+    width: auto;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: #e6f0fe;
+  }
+  body:not(.ui-classic) #character_effects {
+    position: static;
+    margin: 12px 0 6px;
+    padding: 0;
+    width: auto;
+  }
+  body:not(.ui-classic) #effects_div {
+    border: 1px solid #516779;
+    border-radius: 5px;
+  }
+  body:not(.ui-classic) #character_equipment_div,
+  body:not(.ui-classic) #character_tools_div {
+    max-width: calc(100% - 16px);
+  }
+  body:not(.ui-classic) #character_control_div {
+    box-sizing: border-box;
+    display: flex;
+    gap: 5px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    width: auto;
+    height: 35px;
+    align-items: center;
+  }
+  body:not(.ui-classic) .character_control_button {
+    box-sizing: border-box;
+    flex: 1;
+    float: none;
+    min-width: 0;
+    margin: 0;
+    padding: 7px 3px;
+    font-size: 13px;
+  }
+
+  /* Inventory: dedicate separate non-overlapping rows to filters and actions. */
+  body:not(.ui-classic) #money_div {
+    min-height: 22px;
+    box-sizing: border-box;
+    font-size: 13px;
+  }
+  body:not(.ui-classic) #ui_inventory_toolbar {
+    top: 27px;
+    left: 6px;
+    right: 6px;
+  }
+  body:not(.ui-classic) #inventory_content_div {
+    box-sizing: border-box;
+    margin-top: 39px;
+    width: 100%;
+    height: calc(100% - 139px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px 6px;
+  }
+  body:not(.ui-classic) #inventory_sorting_div {
+    box-sizing: border-box;
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 40px;
+    width: auto;
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  body:not(.ui-classic) #inventory_sorting_div > div {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 3px;
+    font-size: 12px;
+    text-align: center;
+  }
+  body:not(.ui-classic) #inventory_control_div {
+    box-sizing: border-box;
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: auto;
+    bottom: 4px;
+    width: auto;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  body:not(.ui-classic) #inventory_control_div > div {
+    box-sizing: border-box;
+    flex: 1;
+    float: none;
+    min-width: 0;
+    margin: 0 2px;
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  body:not(.ui-classic) #inventory_content_div .inventory_item_control,
+  body:not(.ui-classic) #inventory_content_div .equipped_item_control {
+    min-height: 38px;
+    padding: 7px 5px;
+    margin: 4px 0;
+    line-height: 22px;
+    font-size: 14px;
+  }
+  body:not(.ui-classic) #inventory_content_div .inventory_item_control::before,
+  body:not(.ui-classic) #inventory_content_div .equipped_item_control::before {
+    font-size: 17px;
+    width: 24px;
+    margin-right: 7px;
+    line-height: 22px;
+    float: left;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_name { font-size: 13px; }
+  body:not(.ui-classic) #inventory_content_div .item_additional_content {
+    float: right;
+    padding: 0;
+    font-size: 12px;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_value {
+    width: auto;
+    max-width: 75px;
+    border-left-color: #415a70;
+  }
+
+  /* World panel and quest / skill controls. */
+  body:not(.ui-classic) #time_and_weather_div {
+    box-sizing: border-box;
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 9px;
+  }
+  body:not(.ui-classic) #time_div {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    font-size: 13px;
+  }
+  body:not(.ui-classic) #weather_div { flex: 0 0 auto; width: auto; }
+  body:not(.ui-classic) #location_name_div {
+    box-sizing: border-box;
+    max-width: calc(100% - 103px);
+    font-size: 19px;
+    padding: 8px 9px;
+    border-bottom-color: #665f51;
+  }
+  body:not(.ui-classic) #location_types_div { left: auto; right: 4px; }
+  body:not(.ui-classic) #location_description_div {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    max-height: 230px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    line-height: 1.5;
+    font-size: 14px;
+    padding: 10px 11px;
+    color: #dce6f3;
+  }
+  body:not(.ui-classic) #journal_control_div {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    height: 39px;
+    align-items: stretch;
+    padding: 4px;
+    gap: 4px;
+  }
+  body:not(.ui-classic) #journal_control_div .journal_control_button {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 6px 2px;
+    font-size: 13px;
+  }
+  body:not(.ui-classic) #journal_content_div {
+    box-sizing: border-box;
+    height: calc(100% - 40px);
+    width: 100%;
+  }
+  body:not(.ui-classic) #quests_box_div,
+  body:not(.ui-classic) #bestiary_box_div,
+  body:not(.ui-classic) #books_box_div,
+  body:not(.ui-classic) #data_box_div { height: calc(100% - 10px); }
+  body:not(.ui-classic) #quest_list { overflow-y: auto; max-height: calc(100% - 72px); }
+  body:not(.ui-classic) #quest_hiding_div,
+  body:not(.ui-classic) #skill_hiding_div {
+    box-sizing: border-box;
+    width: 100%;
+    padding-right: 12px;
+    border-top: 1px solid #48596b;
+    background-color: #1a2939;
+  }
+  body:not(.ui-classic) #skill_list_div,
+  body:not(.ui-classic) #stance_list_div,
+  body:not(.ui-classic) #magic_list_div { height: calc(100% - 38px); }
+  body:not(.ui-classic) #skill_list { height: calc(100% - 39px); }
+  body:not(.ui-classic) #skill_sorting_buttons {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  body:not(.ui-classic) #skill_sorting_buttons > div {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 12px;
+    padding: 7px 1px;
+  }
+  body:not(.ui-classic) #skill_and_stance_control_div {
+    box-sizing: border-box;
+    display: flex;
+    position: absolute;
+    bottom: 2px;
+    left: 3px;
+    right: 3px;
+    gap: 3px;
+  }
+  body:not(.ui-classic) #skill_and_stance_control_div > div {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
+    font-size: 15px;
+    float: none;
+    padding: 6px 2px;
+    margin: 0;
+  }
+  body:not(.ui-classic) #message_box_div {
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(100% - 53px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  body:not(.ui-classic) #message_controls {
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 5px;
+    background: #172638;
+    border-top: 1px solid #526479;
+  }
+  body:not(.ui-classic) #message_controls > div {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    float: none;
+    min-width: 0;
+    margin: 0;
+    font-size: 11px;
+    padding: 5px 3px;
+    text-align: center;
+  }
+  body:not(.ui-classic) #bottom_panel_div {
+    gap: 4px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    height: 49px;
+  }
+  body:not(.ui-classic) #ui_mode_toggle { padding: 8px 13px; }
+}
+
+/* Four balanced lanes on larger monitors (as in the user's screenshot). */
+@media (min-width: 1521px) {
+  body:not(.ui-classic) #main_content {
+    --ui-lane-width: calc((100% - 3 * var(--ui-lane-gap)) / 4);
+  }
+  body:not(.ui-classic) #message_log_div {
+    left: calc((var(--ui-lane-width) + var(--ui-lane-gap)) * 3);
+    top: 0;
+    width: var(--ui-lane-width);
+    height: 1026px;
+  }
+}
+
+/* Three roomy lanes, with the activity log below instead of squeezed beside them. */
+@media (min-width: 1101px) and (max-width: 1520px) {
+  body:not(.ui-classic) #main_content {
+    --ui-lane-width: calc((100% - 2 * var(--ui-lane-gap)) / 3);
+    height: 1390px;
+  }
+  body:not(.ui-classic) #message_log_div {
+    left: 0;
+    top: 1040px;
+    width: 100%;
+    height: 330px;
+  }
+  body:not(.ui-classic) #message_box_div { height: calc(100% - 45px); }
+}
+
+/* Mobile / smaller laptop: preserve the existing tabbed view, then repair
+   the same status, stats and control collisions inside each mobile panel. */
+@media (max-width: 1100px) {
+  body:not(.ui-classic) #main_content { margin-top: 70px; }
+  body:not(.ui-classic) #basic_character_info_div {
+    position: relative;
+    min-height: 168px;
+    height: 168px;
+  }
+  body:not(.ui-classic) #character_name_field {
+    left: 50%;
+    top: 7px;
+    transform: translateX(-50%);
+    width: min(60%, 200px);
+  }
+  body:not(.ui-classic) #character_xp_div,
+  body:not(.ui-classic) #character_stamina_div,
+  body:not(.ui-classic) #character_mana_div,
+  body:not(.ui-classic) #character_health_div {
+    position: relative;
+    box-sizing: border-box;
+    width: min(88%, 440px);
+    height: 20px;
+    margin: 8px auto 0;
+  }
+  body:not(.ui-classic) #character_xp_div { margin-top: 44px; }
+  body:not(.ui-classic) #character_xp_bar_max,
+  body:not(.ui-classic) #character_stamina_bar_max,
+  body:not(.ui-classic) #character_mana_bar_max,
+  body:not(.ui-classic) #character_healthbar_max { margin: 0; height: 20px; }
+  body:not(.ui-classic) #character_xp_value,
+  body:not(.ui-classic) #character_stamina_value,
+  body:not(.ui-classic) #character_mana_value,
+  body:not(.ui-classic) #character_health_value {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    line-height: 20px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+  body:not(.ui-classic) #character_div { height: 355px; }
+  body:not(.ui-classic) #character_content_div {
+    height: calc(100% - 50px);
+    overflow-y: auto;
+  }
+  body:not(.ui-classic) #character_stats_div { width: calc(100% - 16px); margin: 5px 8px; }
+  body:not(.ui-classic) #character_level_div { width: 100%; box-sizing: border-box; }
+  body:not(.ui-classic) #character_stats_div .grid_container { gap: 3px; }
+  body:not(.ui-classic) #character_stats_div .stat_slot_div {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    padding: 2px 5px;
+    outline: 0;
+    border: 1px solid #40566d;
+  }
+  body:not(.ui-classic) #character_stats_div .stat_name {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body:not(.ui-classic) #character_stats_div .stat_value {
+    width: auto;
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+  body:not(.ui-classic) #character_effects { position: static; margin: 9px 0; }
+  body:not(.ui-classic) #character_control_div {
+    box-sizing: border-box;
+    display: flex;
+    gap: 4px;
+    width: calc(100% - 12px);
+    left: 6px;
+    bottom: 5px;
+  }
+  body:not(.ui-classic) .character_control_button {
+    box-sizing: border-box;
+    flex: 1;
+    float: none;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  body:not(.ui-classic) #inventory_combat_switch_selection {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    top: auto;
+    left: auto;
+    margin: 0;
+  }
+  body:not(.ui-classic) #switch_to_inventory,
+  body:not(.ui-classic) #switch_to_combat {
+    box-sizing: border-box;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    line-height: 38px;
+    font-size: 15px;
+  }
+  body:not(.ui-classic) #inventory_div { height: 510px; }
+  body:not(.ui-classic) #ui_inventory_toolbar { top: 27px; }
+  body:not(.ui-classic) #inventory_content_div {
+    box-sizing: border-box;
+    height: calc(100% - 145px);
+    margin-top: 39px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body:not(.ui-classic) #inventory_sorting_div {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 41px;
+    display: flex;
+    gap: 3px;
+  }
+  body:not(.ui-classic) #inventory_sorting_div > div {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+  body:not(.ui-classic) #inventory_control_div {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    width: auto;
+    bottom: 3px;
+    top: auto;
+    display: flex;
+  }
+  body:not(.ui-classic) #inventory_control_div > div {
+    min-width: 0;
+    flex: 1;
+    margin: 1px;
+    font-size: 12px;
+    padding: 7px 1px;
+  }
+  body:not(.ui-classic) #time_and_weather_div { display: flex; justify-content: space-between; gap: 5px; }
+  body:not(.ui-classic) #time_div { flex: 1; min-width: 0; width: auto; }
+  body:not(.ui-classic) #weather_div { flex: 0 0 auto; width: auto; }
+  body:not(.ui-classic) #location_div { height: 320px; }
+  body:not(.ui-classic) #location_name_div { max-width: calc(100% - 106px); }
+  body:not(.ui-classic) #location_types_div { left: auto; right: 4px; }
+  body:not(.ui-classic) #location_description_div { max-height: 250px; overflow-y: auto; }
+  body:not(.ui-classic) #combat_div {
+    position: relative;
+    box-sizing: border-box;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 350px;
+    overflow-y: auto;
+  }
+  body:not(.ui-classic) #journal_control_div {
+    display: flex;
+    gap: 3px;
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+  body:not(.ui-classic) .journal_control_button {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 7px 2px;
+    font-size: 13px;
+  }
+  body:not(.ui-classic) #journal_content_div { height: calc(100% - 42px); }
+  body:not(.ui-classic) #quests_box_div,
+  body:not(.ui-classic) #bestiary_box_div,
+  body:not(.ui-classic) #books_box_div,
+  body:not(.ui-classic) #data_box_div { height: calc(100% - 14px); }
+  body:not(.ui-classic) #quest_hiding_div,
+  body:not(.ui-classic) #skill_hiding_div {
+    box-sizing: border-box;
+    width: 100%;
+    padding-right: 12px;
+  }
+  body:not(.ui-classic) #message_controls { display: flex; flex-wrap: wrap; width: 100%; gap: 2px; }
+  body:not(.ui-classic) #message_controls > div {
+    float: none;
+    flex: 1;
+    font-size: 11px;
+    min-width: 0;
+    margin: 0;
+  }
+  body:not(.ui-classic) #message_box_div { height: calc(100% - 62px); }
+}

@@ -128,3 +128,29 @@ are part of the initial UI increment.
 - Item categories receive clearer names-based glyphs and quality tiers receive visible border accents.
 - Filters do not touch player inventory records and reset automatically in Classic UI mode.
 - Further item artwork, comparison, and the rest of P1 are still pending.
+
+
+## UI layout repair — November 2026 (v2)
+
+The first modern theme used legacy fixed-position panel coordinates. A real
+1694 px desktop screenshot demonstrated overflowing character stats, fragmented
+quest/skill tabs, and cramped item lists.
+
+Repair implemented in \`ui-layout.css\`, loaded after \`ui-modern.css\`:
+
+- >= 1521 px: four spaced lanes for hero, world, journal/skills and activity log.
+- 1101–1520 px: three lanes and an event log beneath the dashboard.
+- <= 1100 px: tabbed mobile/small-laptop layout without panel collisions.
+- Character status labels align with their own bars, stats have sufficient height,
+  and the stats/equipment/tools switch remains inside its panel.
+- Inventory search, sorting and category filters receive independent fixed positions
+  and appropriate scrolling space.
+- Journal and skill tabs use compact flex control rows rather than wrapping.
+- Combat zones retain the engine-controlled \`--actions_div_top\` location transitions.
+- Classic UI bypasses the new layout stylesheet entirely.
+- No logic, game save, data, or upstream README change is part of this repair.
+
+**Validation required:** open GitHub Pages on desktop and phone; test a normal
+Village, a combat zone, inventory/combat switching, trading, equipment tabs,
+quests, skills, save export/import and the Classic UI toggle. Source-level
+checks alone cannot guarantee browser-perfect layout.
