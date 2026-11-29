@@ -117,7 +117,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation and part of P1 inventory presentation are implemented. Modern UI and mobile validation, inventory art, pinning review, and all new gameplay systems remain outstanding. Read-only equipment comparison is shipped. No game mechanics, balancing, or save-format changes have been made.
+**Current scope (29 November 2026):** P0 UI foundation and part of P1 inventory presentation are implemented. Modern UI and mobile validation, inventory art, pinning review, and advanced automation and other new gameplay systems remain outstanding. An optional activity queue is shipped. Read-only equipment comparison is shipped. No game mechanics, balancing, or save-format changes have been made.
 
 
 ## Progress update — inventory increment
@@ -154,7 +154,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.2, 29 November 2026
+## Maintained development record — revision 1.3, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -172,12 +172,13 @@ Keep both documents synchronized after every development increment.
 | 786c5d0 | Move theme toggle and separate footer links | Shipped; source checks passed, live appearance pending |
 | 2154f9f | Read-only same-slot equipment comparison and rarity boundary corrections | Shipped; simulated DOM and boundary tests passed; live validation pending |
 | 7f040e4 | Modern merchant layout and transaction controls | Shipped; source and change-scope checks passed; live validation pending |
+| a58f00d | Optional timed same-location activity queue | Shipped; 16 simulated controller/scope checks passed; live validation pending |
 
 ### Next actions
 
 1. Confirm the compact layout and footer in the live game. Smoke-test desktop/mobile, combat and inventory, and verify a save export/import round trip.
 2. Finish dedicated inventory artwork and pinning review; verify equipment comparisons in the live game.
-3. Implement the optional activity queue.
+3. Validate the initial activity queue in the live game, then implement the skill milestone presentation.
 4. Continue remaining P1, P2 and P3 priorities in sequence.
 
 ### Documentation maintenance rule
@@ -197,3 +198,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Retained item rows, stock categories, quantity selections, prices, existing trade handlers and Classic UI. The game engine, save format and original README remain unchanged.
 - Verified the feature commit only changes index.html and the added stylesheet; no source files, compiled files or existing files were removed. Live desktop/mobile purchasing, selling and exit/cancel tests remain outstanding.
 - Next gameplay increment: optional activity queues. Continue visual validation and inventory artwork/pinning review.
+
+### Activity queue increment — a58f00d
+
+- Modern UI footer button opens an optional queue for up to three eligible jobs, training or gathering entries at the same location. Duration options: 1, 5, 10, 15, 30 or 60 real-time minutes.
+- Uses the original rendered start and finish actions, checks exact handlers and activity marker, and grants no rewards directly. Stops on combat, location changes, hidden tab, low health (<50%), low stamina (<20%), manual interaction, lost marker, timer gap or unavailable activity. Pause leaves the original activity running; finish it normally before restarting. Interrupted entries remain queued and restart their full duration.
+- Plans persist in browser-local storage under idle-rpg.activity-plan.v1 and restore paused; imports clear the old plan. No automatic travel, offline execution, auto-resume, advanced resource targets or save-integrated plan persistence in this first increment.
+- All 16 simulated controller/change-scope checks passed: queue limit, sequencing, completion, blocked start and run, changed marker, timer gap, start/finish failure, pause without finishing, location lock, removal, restored plan validation, health/stamina parsing, handler guard and unchanged engine scope. JS syntax also checked. Full running-game browser integration, actual rewards and save round trip remain unverified.
+- Only index.html and new UI JS/CSS changed. Original engine, compiled bundle, save format, README and Classic UI remain unchanged. Next: skill progression and milestones, while validating the queue and existing UI.
