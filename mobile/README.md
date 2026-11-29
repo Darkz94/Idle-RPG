@@ -17,3 +17,13 @@ Without an optional repository Actions secret ANDROID_DEBUG_KEYSTORE_BASE64, run
 ## Validation still required
 
 Successful CI build and APK verification; install on Android; rotate both landscape directions; attempt portrait; test Modern/Classic, touch tooltips, inventory, combat, offline startup, save/export/import both directions, restart and signed update. App uses Capacitor default launcher icon pending custom branding. No game balance or source changes authorized.
+
+## Permanent signing and in-app updates
+
+The first debug APK successfully built in run 46302100325. It is not signed with the permanent release key. Export and safely store your game save before replacing that test installation. The first permanently signed version will normally require uninstalling the debug copy, installing the release APK, then importing the backup. Subsequent same-key updates should retain app data.
+
+On a trusted Windows PC install JDK 21 (keytool) and GitHub CLI (gh), then run gh auth login and run mobile/setup-signing.ps1 locally. The script creates a password-protected PKCS12 keystore outside the checkout, calculates the public certificate SHA-256 and uploads three repository Actions secrets directly. Back up the keystore and password securely. Never send the password or private key in chat or commit them. Reuse the original keystore forever. The connection used to edit this repository cannot create secrets directly.
+
+The workflow builds debug-only when all release secrets are absent. With all three present, it builds a release APK, verifies certificate, package, version and landscape configuration, then publishes a versioned GitHub Release with the APK, SHA256SUMS.txt and idle-rpg-update.json. Partial secrets fail rather than silently publishing a different signer. The release version code is the workflow run number. Manual reruns of an already published run will not overwrite the release. Use a new dispatch for the next version.
+
+Android Modern UI checks for compatible newer releases at launch and via Settings > Check for Android updates. Native download validates HTTPS hosts, checksum, byte size, package ID, version and the installed app's certificate before opening the Android installer. Android requires user approval and may require permission to install apps from this source. There is no silent install. Classic and browser UI remain unchanged. Physical-device tests and first signed build are pending; no unsigned APK is published as an update.

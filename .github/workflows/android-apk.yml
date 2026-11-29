@@ -26,6 +26,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    outputs:
+      release: ${{ steps.signing.outputs.release }}
     defaults:
       run:
         working-directory: mobile
@@ -61,33 +63,95 @@ jobs:
           npx --no-install cap sync android
           node configure-android.mjs
           chmod +x android/gradlew
-      - name: Restore optional persistent test signing key
+      - name: Select signing mode
+        id: signing
         env:
-          ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+          KEYSTORE_B64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
+          CERT_SHA256: ${{ secrets.ANDROID_RELEASE_CERT_SHA256 }}
         run: |
-          if [ -n "$ANDROID_DEBUG_KEYSTORE_BASE64" ]; then
-            mkdir -p "$HOME/.android"
-            umask 077
-            printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
-            keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
+          set -euo pipefail
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$KEYSTORE_B64$KEY_PASSWORD$CERT_SHA256" ]; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No permanent release key configured. Test APK only; no release will be published."
           else
-            echo "::warning::Temporary debug signing key. Export your saves before replacing this test APK."
+            test -n "$KEYSTORE_B64" && test -n "$KEY_PASSWORD" && test -n "$CERT_SHA256"
+            [[ "$CERT_SHA256" =~ ^[a-f0-9]{64}$ ]]
+            umask 077
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/idle-rpg-release.p12"
+            keytool -exportcert -alias idlerpg -keystore "$RUNNER_TEMP/idle-rpg-release.p12" -storetype PKCS12 -storepass:env KEY_PASSWORD -file "$RUNNER_TEMP/idle-rpg-cert.der"
+            test "$(sha256sum "$RUNNER_TEMP/idle-rpg-cert.der" | cut -d' ' -f1)" = "$CERT_SHA256"
+            echo "release=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Assemble debug APK
+      - name: Assemble APK
         working-directory: mobile/android
-        run: ./gradlew assembleDebug --no-daemon
+        env:
+          RELEASE: ${{ steps.signing.outputs.release }}
+        run: |
+          if [ "$RELEASE" = true ]; then
+            ./gradlew assembleRelease --no-daemon
+          else
+            ./gradlew assembleDebug --no-daemon
+          fi
+      - name: Prepare APK output
+        env:
+          RELEASE: ${{ steps.signing.outputs.release }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          if [ "$RELEASE" = true ]; then
+            "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f -P 16 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/idle-rpg-release.p12" --ks-type PKCS12 --ks-key-alias idlerpg --ks-pass env:KEY_PASSWORD --key-pass env:KEY_PASSWORD --out output/Idle-RPG-Android.apk "$RUNNER_TEMP/aligned.apk"
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk output/Idle-RPG-Android.apk
+          fi
       - name: Verify APK
         run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/debug/app-debug.apk output/Idle-RPG-Android.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs output/Idle-RPG-Android.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging output/Idle-RPG-Android.apk | grep -F "package: name='com.darkz94.idlerpg'"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree output/Idle-RPG-Android.apk AndroidManifest.xml | grep -E 'screenOrientation.*0x6$'
           (cd output && sha256sum Idle-RPG-Android.apk > SHA256SUMS.txt)
           cp package-lock.json output/build-package-lock.json
+      - name: Create verified release metadata
+        if: steps.signing.outputs.release == 'true'
+        env:
+          CERT_SHA256: ${{ secrets.ANDROID_RELEASE_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          actual=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs output/Idle-RPG-Android.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          test "$actual" = "$CERT_SHA256"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging output/Idle-RPG-Android.apk > "$RUNNER_TEMP/idle-rpg-badging.txt"
+          node release-metadata.mjs "$RUNNER_TEMP/idle-rpg-badging.txt"
+      - name: Remove temporary signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/idle-rpg-release.p12" "$RUNNER_TEMP/idle-rpg-cert.der" "$RUNNER_TEMP/aligned.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Idle-RPG-Android-APK
           path: mobile/output/
           if-no-files-found: error
           retention-days: 30
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Idle-RPG-Android-APK
+          path: output
+      - name: Publish verified Android release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd output
+          sha256sum -c SHA256SUMS.txt
+          tag="android-$GITHUB_RUN_NUMBER"
+          gh release create "$tag" Idle-RPG-Android.apk idle-rpg-update.json SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Idle RPG Android build $GITHUB_RUN_NUMBER" --notes "Permanently signed landscape Android build. Install over your existing permanently signed copy. Back up your save before updating." --latest

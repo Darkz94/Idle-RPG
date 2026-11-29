@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,statSync} from "node:fs";
+import {createHash} from "node:crypto";
+const badging=readFileSync(process.argv[2],"utf8");
+const m=badging.match(/^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'/m);
+const cert=process.env.CERT_SHA256;
+const code=Number(process.env.GITHUB_RUN_NUMBER);
+if(!m||m[1]!=="com.darkz94.idlerpg"||Number(m[2])!==code||!Number.isSafeInteger(code)||code<1||code>2100000000||!new RegExp("^[0-9.]+-android\\."+code+"$").test(m[3])||!cert||!/^[a-f0-9]{64}$/.test(cert))throw Error("APK release identity invalid");
+const path="output/Idle-RPG-Android.apk";
+const size=statSync(path).size;
+if(size<1||size>100*1024*1024)throw Error("APK size invalid");
+const sha256=createHash("sha256").update(readFileSync(path)).digest("hex");
+writeFileSync("output/idle-rpg-update.json",JSON.stringify({schema:1,packageId:m[1],versionCode:code,versionName:m[3],size,sha256,certificateSha256:cert},null,2)+"\n");
