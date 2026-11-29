@@ -28,8 +28,12 @@ try {
     $confirm = Read-Host "Upload this permanent key directly to GitHub repository secrets? Type UPLOAD"
     if ($confirm -ne "UPLOAD") { throw "Cancelled before uploading secrets" }
     # Existing releases are protected against accidental key replacement.
-    $latest = gh release view --repo $repo --json tagName 2>$null
-    if ($LASTEXITCODE -eq 0) {
+    # Listing releases succeeds even when the repository has no releases.
+    # Do not suppress API/authentication failures or treat them as first-time setup.
+    $releaseJson = gh release list --repo $repo --limit 1 --json tagName
+    Check-Exit
+    $releases = @($releaseJson | ConvertFrom-Json | Where-Object { $_ -ne $null })
+    if ($releases.Count -gt 0) {
         $temp = Join-Path ([IO.Path]::GetTempPath()) ("idle-rpg-" + [Guid]::NewGuid())
         New-Item -ItemType Directory -Path $temp | Out-Null
         try {
