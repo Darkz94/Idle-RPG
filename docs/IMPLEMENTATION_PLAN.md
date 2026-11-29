@@ -151,7 +151,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.8, 29 November 2026
+## Maintained development record — revision 1.9, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -246,3 +246,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing import and local storage schema are retained. Browser and app saves are separate. No extra offline progression.
 - GitHub Actions builds a signed debug APK on relevant main pushes and manual dispatch. Checks APK signature, package ID and manifest orientation; uploads Idle-RPG-Android-APK ZIP with APK, SHA256 and resolved dependency lockfile. First compilation/device testing pending. Persistent signing secret is optional for test builds but necessary for reliable in-place updates. Never commit signing keys. Export saves before any uninstall.
 - Verified every existing file remained byte-identical in the feature commit, including the 37 upstream engine/bundle files. Orientation transformation/idempotence, stage isolation, asset copying, local fonts, missing-icon rejection and workflow verification passed source/simulated checks. Actual npm/Gradle build and Android save/rotation/touch tests have not yet run here. Custom launcher branding, stable release signing and public release remain pending.
+
+### Android SDK setup repair — 88f4169
+
+- First CI run 46301729652 failed at the SDK installation step: sdkmanager command not found, exit code 127. No game compilation occurred. Pages deployment succeeded.
+- Explicitly install Android SDK tooling using android-actions/setup-android@v3 with platform-tools, SDK 35 and build-tools 35.0.0. Verify sdkmanager and required Android SDK/signing files before compiling.
+- No browser or gameplay files changed. Retry and actual APK validation remain pending. Keep landscape-only orientation and save compatibility. See mobile/README.md for signing limitations.
