@@ -117,7 +117,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation and part of P1 inventory presentation are implemented. Modern UI and mobile validation, inventory art/comparisons, and all new gameplay systems remain outstanding. No game mechanics, balancing, or save-format changes have been made.
+**Current scope (29 November 2026):** P0 UI foundation and part of P1 inventory presentation are implemented. Modern UI and mobile validation, inventory art, pinning review, and all new gameplay systems remain outstanding. Read-only equipment comparison is shipped. No game mechanics, balancing, or save-format changes have been made.
 
 
 ## Progress update — inventory increment
@@ -154,7 +154,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.0, 29 November 2026
+## Maintained development record — revision 1.1, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -170,14 +170,22 @@ Keep both documents synchronized after every development increment.
 | be77f12 | Restore prior working modern layout | Shipped; working layout confirmed by subsequent screenshot |
 | d627806 | Compact desktop viewport fit | Shipped; targets width >= 1521px, height >= 720px; representative layout tests reported, full game validation pending |
 | 786c5d0 | Move theme toggle and separate footer links | Shipped; source checks passed, live appearance pending |
+| 2154f9f | Read-only same-slot equipment comparison and rarity boundary corrections | Shipped; simulated DOM and boundary tests passed; live validation pending |
 
 ### Next actions
 
 1. Confirm the compact layout and footer in the live game. Smoke-test desktop/mobile, combat and inventory, and verify a save export/import round trip.
-2. Finish inventory art and equipment comparison.
+2. Finish dedicated inventory artwork and pinning review; verify equipment comparisons in the live game.
 3. Implement the optional activity queue.
 4. Continue remaining P1, P2 and P3 priorities in sequence.
 
 ### Documentation maintenance rule
 
 Before implementation, review this file and the Word roadmap. For each development increment, update both with the status, scope, commit or PR reference, verified tests and limitations, any regressions or rollback, outstanding work and next priority. Preserve history and distinguish shipped, validated, pending and reverted changes. Do not mark unfinished work complete. This is part of every development handover, not a separate feature or background process.
+
+### Inventory comparison increment — 2154f9f
+
+- Added Compare buttons to unequipped inventory equipment in Modern UI. The modal displays the existing game-generated tooltips side by side for matching slots; missing equipped rows are handled explicitly. Tools may not appear in the equipped inventory list.
+- Corrected rarity boundaries to match getItemRarity: quality 100 is common; 101 starts uncommon; 246 starts mythical.
+- Tested simulated DOM initialization, same-slot and empty-slot comparison, trade-row exclusion, dynamic rows, idempotence, event isolation, Classic-mode closure/blocking, and all quality thresholds. All passed; JS syntax and CSS structure checks passed. No full-game browser or save round-trip test performed.
+- Engine, compiled bundle, original README and save format unchanged. Dedicated artwork and pinning review remain pending; next gameplay system is the optional activity queue.
