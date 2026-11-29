@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync} from "node:fs";
+import {readFileSync,writeFileSync,cpSync,mkdirSync} from "node:fs";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 export function landscape(xml){
@@ -13,7 +13,14 @@ export function landscape(xml){
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const manifest="android/app/src/main/AndroidManifest.xml";
-  writeFileSync(manifest,landscape(readFileSync(manifest,"utf8")));
+  let xml=landscape(readFileSync(manifest,"utf8"));
+  if(!xml.includes("android.permission.REQUEST_INSTALL_PACKAGES"))xml=xml.replace(/<application\b/,'<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application');
+  if(!xml.includes('android:name=".UpdateFileProvider"'))xml=xml.replace("</application>",'<provider android:name=".UpdateFileProvider" android:authorities="${applicationId}.updates" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths" /></provider>\n    </application>');
+  writeFileSync(manifest,xml);
+  const javaDir="android/app/src/main/java/com/darkz94/idlerpg";
+  mkdirSync(javaDir,{recursive:true}); cpSync("native/java",javaDir,{recursive:true});
+  mkdirSync("android/app/src/main/res/xml",{recursive:true});
+  cpSync("native/update_paths.xml","android/app/src/main/res/xml/update_paths.xml");
   const path="android/app/build.gradle",gradle=readFileSync(path,"utf8");
   const code=Number(process.env.GITHUB_RUN_NUMBER||1);
   const version=readFileSync("../index.html","utf8").match(/dist\/bundle\.js\?version=v?([0-9.]+)/)?.[1];

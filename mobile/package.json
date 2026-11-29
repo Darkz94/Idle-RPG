@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "prepare:web": "node stage-web.mjs && esbuild native-export.mjs --bundle --format=esm --platform=browser --target=es2022 --outfile=www/android-export.js",
+    "prepare:web": "node stage-web.mjs && esbuild native-export.mjs --bundle --format=esm --platform=browser --target=es2022 --outfile=www/android-export.js && esbuild native-update.mjs --bundle --format=esm --platform=browser --target=es2022 --outfile=www/android-update.js",
     "android:sync": "npm run prepare:web && cap sync android && node configure-android.mjs"
   },
   "dependencies": {
