@@ -154,7 +154,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.1, 29 November 2026
+## Maintained development record — revision 1.2, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -171,6 +171,7 @@ Keep both documents synchronized after every development increment.
 | d627806 | Compact desktop viewport fit | Shipped; targets width >= 1521px, height >= 720px; representative layout tests reported, full game validation pending |
 | 786c5d0 | Move theme toggle and separate footer links | Shipped; source checks passed, live appearance pending |
 | 2154f9f | Read-only same-slot equipment comparison and rarity boundary corrections | Shipped; simulated DOM and boundary tests passed; live validation pending |
+| 7f040e4 | Modern merchant layout and transaction controls | Shipped; source and change-scope checks passed; live validation pending |
 
 ### Next actions
 
@@ -189,3 +190,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Corrected rarity boundaries to match getItemRarity: quality 100 is common; 101 starts uncommon; 246 starts mythical.
 - Tested simulated DOM initialization, same-slot and empty-slot comparison, trade-row exclusion, dynamic rows, idempotence, event isolation, Classic-mode closure/blocking, and all quality thresholds. All passed; JS syntax and CSS structure checks passed. No full-game browser or save round-trip test performed.
 - Engine, compiled bundle, original README and save format unchanged. Dedicated artwork and pinning review remain pending; next gameplay system is the optional activity queue.
+
+### Merchant layout repair — 7f040e4
+
+- Added `ui-merchant.css` after existing Modern UI styles to make merchant tabs, stock, pricing and transaction controls responsive to the available panel width. Stock scrolls independently, with Accept, Cancel and Exit remaining in the transaction area.
+- Retained item rows, stock categories, quantity selections, prices, existing trade handlers and Classic UI. The game engine, save format and original README remain unchanged.
+- Verified the feature commit only changes index.html and the added stylesheet; no source files, compiled files or existing files were removed. Live desktop/mobile purchasing, selling and exit/cancel tests remain outstanding.
+- Next gameplay increment: optional activity queues. Continue visual validation and inventory artwork/pinning review.
