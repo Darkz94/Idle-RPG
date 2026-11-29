@@ -15,6 +15,7 @@ This document describes **planned enhancements**, not current game features.
 - Never grant offline drops/XP/combat achievements without the same constraints as online play.
 - **Protect the original gameplay balance in every release.** Do not change existing character, enemy or equipment stats, XP curves, skill milestones, bonuses, rewards, combat formulas, drop/gathering rates, crafting requirements, timings, prices, earnings or unlock requirements without explicit prior player approval. Prefer read-only UI and quality-of-life improvements.
 - Do not reintroduce activity queues or smart activity automation unless explicitly requested.
+- All new visual work is Modern UI only. Preserve the existing Classic UI appearance, controls and functionality.
 - Ship large gameplay systems behind default-off feature flags and enable gradually.
 - Add schema-versioned optional save namespaces; treat missing fields as defaults.
 - Before each release, snapshot/export an old save and verify import, save, reload, and rollback.
@@ -113,7 +114,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. Crafting presentation is next. Live browser and save round-trip validation remain outstanding.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Live browser and save round-trip validation remain outstanding.
 
 
 ## Progress update — inventory increment
@@ -150,7 +151,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.6, 29 November 2026
+## Maintained development record — revision 1.7, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -173,13 +174,14 @@ Keep both documents synchronized after every development increment.
 | 4fa8c34 | Read-only skill cards and existing milestone details | Bar styling retained; duplicate details removed in 5cb2e7d |
 | 5cb2e7d | Remove duplicate skill details and milestone row | Source scope verified; native hover tooltips retained |
 | 7dee366 | Explicit Auto ON/OFF labels and colours | CSS-only; native active class retained; live validation pending |
+| 8052666 / 4150f52 | Modern-only fantasy palette and 12 approved starter item icons | Shipped; 12 PNG hashes verified, 10 mapping/style checks passed, all 37 original engine/bundle files identical; live validation pending |
 
 ### Next actions
 
-1. Validate compact skill bars, native hover tooltips and Auto ON/OFF in the live game; next implement read-only crafting interface improvements without changing recipes or formulas.
-2. Finish dedicated inventory artwork and pinning review; verify equipment comparisons in the live game.
-3. Confirm desktop/mobile, combat, merchant and inventory functionality; verify a save export/import round trip.
-4. Continue remaining priorities subject to the original-balance protection rule. No further queue work.
+1. Validate the fantasy palette, starter icons, native item actions and hover tooltips in the live game; compare Classic with its previous baseline.
+2. Catalogue the remaining inventory items and equipment component combinations; produce the next approved artwork batch. Review pinning and equipment comparisons.
+3. Extend the Modern-only artwork to equipment slots, merchant/storage, skills, locations/NPCs, combat and bestiary, then crafting. Keep existing item, recipe and world identifiers and all original calculations.
+4. Confirm desktop/mobile layout, functionality and a save export/import round trip. No further queue work.
 
 
 ### Documentation maintenance rule
@@ -226,3 +228,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Player requested removal of the duplicate skill details row and popup because native hover tooltips already provide the information. Removed the additional script and popup styles; retained modern skill bars and categories. No game-engine or tooltip changes.
 - Added a CSS-only auto-use indicator in both UI modes: grey Auto OFF and green Auto ON, derived directly from the native item_auto_use_button_active class. Existing click handlers, auto-consume eligibility, saved settings and visibility rules are unchanged.
 - Source checks verified skill script removal, stylesheet integration and native class binding. Live browser layout and toggle validation remain outstanding. Next: read-only crafting presentation; no queue work or rebalance.
+
+### Phase 1 visual foundation and starter artwork — 8052666 / 4150f52
+
+- Approved palette: obsidian #101418, dark slate #1B2229, forged steel #293139, antique bronze #685439, gold #D4B478 and parchment #E5DDCC; muted health, stamina, mana and XP colours. Preserve existing panel geometry and controls. No new duplicate buttons or panels.
+- Added the exact 12 approved 128 × 128 RGBA PNG files in assets/modern/items/: cheap-iron-dagger, iron-spear, cheap-wooden-shield, cheap-leather-pants, stale-bread, glass-phial, weak-healing-powder, old-axe, old-pickaxe, coal, coil-of-rope and rat-pelt-cape. The manifest maps original IDs and exact component combinations; cheap leather pants also has a narrow exact-name fallback. Different quality variants share artwork. No item IDs are changed.
+- New ui-fantasy.css and resources/js/ui-artwork.js render compact 28px icons and 96px native tooltip artwork in the player inventory, only when their image has loaded. Unknown or unavailable artwork retains the previous symbol. Classic clears the added presentation attributes and bypasses the new stylesheet. Original native trade and reading state backgrounds are excluded from the new row background rules.
+- Ten mapping/style checks passed (IDs, exact components, quality variants, invalid keys, unknown and different-tier items, fallback, CSS scope and balanced braces). All 12 Git blob hashes match the local approved files. All 37 original src/dist blobs match the initial import; README unchanged; no original files removed. No live game, responsive screenshot, performance or save round-trip validation performed yet.
+- Next: browser validation and catalogue remaining artwork. Preserve Classic as it existed before this increment, including the previously shipped auto-use clarity. Other roadmap features remain pending, and no new balance or save changes are authorised.
