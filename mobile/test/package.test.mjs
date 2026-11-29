@@ -5,6 +5,7 @@ import {join,dirname} from "node:path";
 import {tmpdir} from "node:os";
 import {stageWeb} from "../stage-web.mjs";
 import {landscape} from "../configure-android.mjs";
+import {classicScale, CLASSIC_CANVAS_HEIGHT} from "../android-layout.mjs";
 test("landscape only, both rotations, idempotent",()=>{
  const xml='<manifest><activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true"><intent-filter/></activity><activity android:name=".Other"/></manifest>';
  const actual=landscape(xml);
@@ -23,6 +24,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  const source=original.replace("<head>","<head>"+viewport);
  put(join(root,"index.html"),source);
  put(join(root,"mobile/android.css"),"android-only");
+ put(join(root,"mobile/android-layout.mjs"),"export const staged=true;");
  for(const p of ["style.css","ui-fantasy.css","help.html","changelog.html","favicon.ico","LICENSE","dist/bundle.js","locales/english.js","resources/js/ui-artwork.js","assets/modern/items/test.png"])put(join(root,p));
  put(join(root,"assets/modern/item-manifest.json"),JSON.stringify({items:[{file:"test.png"}]}));
  for(const p of ["iconfont/material-icons.css","iconfont/material-icons.woff2","iconfont/material-icons.woff","LICENSE"])put(join(icons,p));
@@ -33,11 +35,22 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=1/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=2/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
+ assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
  assert.ok(existsSync(join(out,"assets/modern/items/test.png")));
  assert.throws(()=>stageWeb(root,root,icons),/Unsafe/);
  rmSync(join(root,"assets/modern/items/test.png"));
  assert.throws(()=>stageWeb(root,out,icons),/Missing icon/);
  }finally{rmSync(root,{recursive:true,force:true});}
+});
+test("Classic Android canvas fits phone width without enlarging",()=>{
+ assert.equal(classicScale(1658),1);
+ assert.equal(classicScale(1024),1016/1650);
+ assert.equal(classicScale(4000),1);
+ assert.equal(classicScale(100),0.25);
+ assert.equal(classicScale(Number.NaN),1);
+ assert.throws(()=>classicScale(1024,0),/positive/);
+ assert.equal(CLASSIC_CANVAS_HEIGHT,806);
 });

@@ -1,6 +1,67 @@
 /* Android-only landscape sizing. This file is staged into the APK and is not
    loaded by the browser build. The WebView uses a 1024px logical viewport so
-   the existing mobile tabs remain active without rendering at phone scale. */
+   Modern UI keeps its mobile tabs. Classic UI is proportionally fitted by
+   android-layout.js so its original fixed-width controls remain usable. */
+
+html,
+body {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+/* Android 15 draws apps edge-to-edge. Native window insets keep this WebView
+   below the system bars; these rules keep the Modern tab strip above all game
+   canvases and make each touch target respond without a delayed gesture. */
+body:not(.ui-classic) #ui_mobile_nav {
+  z-index: 1000;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+body:not(.ui-classic) #ui_mobile_nav button,
+body:not(.ui-classic) :is(
+  .activable_buttons > div,
+  .journal_control_button,
+  .skill_stance_control_button,
+  .inventory_control_button,
+  .character_control_button,
+  .message_control_button,
+  .sl_button,
+  .options_button
+) {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+/* Classic keeps the original 1650 x 806 fixed canvas. Fitting that canvas as
+   one unit removes horizontal scrolling without rewriting its working layout. */
+body.ui-classic {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--android-classic-page-height, 550px);
+  margin: 0;
+  padding-bottom: 52px;
+  overflow-x: hidden;
+}
+
+body.ui-classic #main_content {
+  left: 4px;
+  top: 4px;
+  width: 1650px;
+  height: 806px;
+  transform: scale(var(--android-classic-scale, .615));
+  transform-origin: top left;
+}
+
+body.ui-classic #bottom_panel_div {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 
 #loading_screen {
   box-sizing: border-box;
@@ -70,6 +131,31 @@ body:not(.ui-classic) #bottom_panel_div {
 
 body:not(.ui-classic) {
   padding-bottom: 52px;
+}
+
+/* Landscape phones have little vertical room after the tab strip and footer.
+   Let the selected Modern panel use that room and scroll internally instead
+   of extending beneath the fixed footer. Hero and Explore still scroll as
+   normal because each contains several stacked game panels. */
+@media (max-height: 700px) {
+  body:not(.ui-classic) #main_content {
+    margin-top: 64px;
+    padding-bottom: 8px;
+  }
+
+  body:not(.ui-classic) #skills_and_stances_div,
+  body:not(.ui-classic) #journal_div,
+  body:not(.ui-classic) #message_log_div {
+    height: calc(100dvh - 116px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body:not(.ui-classic) #skills_and_stances_content_div,
+  body:not(.ui-classic) #journal_content_div,
+  body:not(.ui-classic) #message_box_div {
+    overflow-y: auto;
+  }
 }
 
 @media (max-height: 520px) {
