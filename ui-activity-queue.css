@@ -1,0 +1,17 @@
+#ui_queue_button{display:none}
+body:not(.ui-classic) #ui_queue_button{display:block;flex:0 0 auto;align-self:center;white-space:nowrap;margin:0 4px;padding:6px 9px;border:1px solid #9b895e;border-radius:5px;background:#26394c;color:#efd4a3;font:600 12px system-ui,sans-serif;cursor:pointer}
+#ui_activity_queue{box-sizing:border-box;width:min(650px,94vw);max-height:85dvh;overflow:auto;padding:18px;background:#172433;color:#edf1f7;border:1px solid #ae935f;border-radius:10px;font:14px/1.5 system-ui,sans-serif}
+#ui_activity_queue::backdrop{background:rgba(5,10,17,.7)}
+#ui_activity_queue h2{margin:0 0 8px;font-size:20px;color:#efd4a3}
+#ui_activity_queue .ui_queue_hint{font-size:12px;color:#bccadb;line-height:1.5}
+#ui_activity_queue .ui_queue_form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#ui_activity_queue label{display:grid;flex:1;gap:4px;min-width:100px;font-size:12px}
+#ui_activity_queue select,#ui_activity_queue button{box-sizing:border-box;max-width:100%;min-height:32px;border:1px solid #65778a;border-radius:5px;background:#25384c;color:#edf1f7;font:13px system-ui,sans-serif;padding:6px 9px}
+#ui_activity_queue button{cursor:pointer}
+#ui_activity_queue button:disabled{opacity:.45;cursor:default}
+#ui_activity_queue ol{padding-left:24px}
+#ui_activity_queue li{margin:6px 0;padding:6px;background:#101c2b;border-radius:5px;overflow-wrap:anywhere}
+#ui_activity_queue li button{display:block;margin:5px 0 0 auto;min-height:26px;font-size:12px}
+#ui_activity_queue .ui_queue_controls{display:flex;flex-wrap:wrap;gap:6px}
+#ui_activity_queue #ui_queue_start:not(:disabled){background:#285b46;border-color:#50866d}
+#ui_activity_queue #ui_queue_status{padding:8px;background:#101c2b;border:1px solid #51677e;border-radius:5px;color:#efd4a3}
