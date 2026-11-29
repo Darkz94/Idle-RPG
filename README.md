@@ -1,4 +1,4 @@
-# yet another idle rpg
+# idle rpg
 ###### by Miktaew
 
 
