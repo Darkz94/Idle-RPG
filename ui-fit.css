@@ -1,0 +1,92 @@
+/* Compact desktop layout: retain original panel nodes and width calculations. */
+@media (min-width: 1521px) and (min-height: 720px) {
+  body:not(.ui-classic) { margin: 0; }
+  body:not(.ui-classic) #main_content {
+    --fit-height: calc(100dvh - 108px);
+    --fit-gap: 9px;
+    --fit-hero: 145px;
+    --fit-stats: 238px;
+    --fit-switch: 30px;
+    --fit-stats-top: calc(var(--fit-hero) + var(--fit-gap));
+    --fit-switch-top: calc(var(--fit-stats-top) + var(--fit-stats) + var(--fit-gap));
+    --fit-inventory-top: calc(var(--fit-switch-top) + var(--fit-switch) + var(--fit-gap));
+    --fit-world-top: 47px;
+    --fit-world-height: 184px;
+    --fit-actions-top: calc(var(--fit-world-top) + var(--fit-world-height) + var(--fit-gap));
+    --fit-combat-height: min(260px, calc(var(--fit-height) - var(--fit-actions-top) - 125px));
+    --fit-journal: calc(var(--fit-height) * .36);
+    position: absolute;
+    top: 50px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    height: var(--fit-height);
+  }
+  body:not(.ui-classic) #main_content::before {
+    top: -40px;
+    height: 32px;
+    padding: 4px 14px;
+    line-height: 22px;
+    font-size: 14px;
+  }
+  body:not(.ui-classic) #basic_character_info_div { height: var(--fit-hero); padding: 0; }
+  body:not(.ui-classic) #character_name_field { top: 5px; height: 23px; font-size: 15px; }
+  body:not(.ui-classic) :is(#character_xp_div,#character_stamina_div,#character_mana_div,#character_health_div) { height: 18px; margin: 7px auto 0; }
+  body:not(.ui-classic) #character_xp_div { margin-top: 35px; }
+  body:not(.ui-classic) :is(#character_xp_bar_max,#character_stamina_bar_max,#character_mana_bar_max,#character_healthbar_max) { height: 18px; }
+  body:not(.ui-classic) :is(#character_xp_value,#character_stamina_value,#character_mana_value,#character_health_value) { height: 18px; line-height: 18px; }
+  body:not(.ui-classic) #character_div { top: var(--fit-stats-top); height: var(--fit-stats); }
+  body:not(.ui-classic) #character_content_div { height: calc(100% - 36px); overflow: auto; }
+  body:not(.ui-classic) #character_stats_div { margin: 4px 8px; }
+  body:not(.ui-classic) #character_level_div { min-height: 24px; padding: 2px 4px; font-size: 13px; }
+  body:not(.ui-classic) #character_stats_div .grid_container { gap: 2px; margin-top: 2px; }
+  body:not(.ui-classic) #character_stats_div .stat_slot_div { height: 21px; padding: 1px 5px; }
+  body:not(.ui-classic) #character_effects { margin: 5px 0 3px; }
+  body:not(.ui-classic) #effects_div { font-size: 12px; }
+  body:not(.ui-classic) #character_control_div { height: 28px; bottom: 3px; }
+  body:not(.ui-classic) .character_control_button { padding: 4px 3px; }
+  body:not(.ui-classic) #inventory_combat_switch_selection { top: var(--fit-switch-top); height: var(--fit-switch); }
+  body:not(.ui-classic) :is(#switch_to_inventory,#switch_to_combat) { line-height: 28px; }
+  body:not(.ui-classic) #inventory_div,
+  body:not(.ui-classic) #character_combat_management {
+    top: var(--fit-inventory-top);
+    height: calc(var(--fit-height) - var(--fit-inventory-top));
+    width: var(--ui-lane-width);
+  }
+  body:not(.ui-classic) #character_combat_management { overflow-y: auto; }
+  body:not(.ui-classic) #inventory_content_div { margin-top: 35px; height: calc(100% - 124px); }
+  body:not(.ui-classic) #inventory_sorting_div { bottom: 34px; }
+  body:not(.ui-classic) #inventory_sorting_div > div { padding: 4px 2px; }
+  body:not(.ui-classic) #inventory_control_div { height: 26px; bottom: 3px; }
+  body:not(.ui-classic) #inventory_control_div > div { padding: 4px 2px; }
+  body:not(.ui-classic) #time_and_location { min-height: 38px; }
+  body:not(.ui-classic) #time_and_weather_div { min-height: 36px; padding: 4px 8px; }
+  body:not(.ui-classic) #location_div { top: var(--fit-world-top); height: var(--fit-world-height); }
+  body:not(.ui-classic) #location_description_div { height: calc(100% - 42px); max-height: none; padding: 6px 10px; }
+  body:not(.ui-classic) #combat_div { top: var(--fit-actions-top); height: var(--fit-combat-height); }
+  body:not(.ui-classic) #location_related_div {
+    top: var(--fit-actions-top);
+    height: calc(var(--fit-height) - var(--fit-actions-top));
+    overflow-y: auto;
+  }
+  body:not(.ui-classic) #global_content:has(#combat_div[style*="display: block"]) #location_related_div {
+    top: calc(var(--fit-actions-top) + var(--fit-combat-height) + var(--fit-gap));
+    height: calc(var(--fit-height) - var(--fit-actions-top) - var(--fit-combat-height) - var(--fit-gap));
+  }
+  body:not(.ui-classic) #journal_div { height: var(--fit-journal); }
+  body:not(.ui-classic) #skills_and_stances_div {
+    top: calc(var(--fit-journal) + var(--fit-gap));
+    height: calc(var(--fit-height) - var(--fit-journal) - var(--fit-gap));
+  }
+  body:not(.ui-classic) #skills_and_stances_content_div { height: calc(100% - 36px); }
+  body:not(.ui-classic) :is(#skill_list_div,#stance_list_div,#magic_list_div) { height: 100%; }
+  body:not(.ui-classic) #skill_list { height: calc(100% - 57px); box-sizing: border-box; }
+  body:not(.ui-classic) #skill_hiding_div { height: 24px; line-height: 24px; }
+  body:not(.ui-classic) #skill_sorting_buttons { height: 29px; box-sizing: border-box; }
+  body:not(.ui-classic) #skill_sorting_buttons > div { padding: 4px 1px; }
+  body:not(.ui-classic) #skill_and_stance_control_div > div { padding: 4px 2px; font-size: 13px; }
+  body:not(.ui-classic) #message_log_div { height: var(--fit-height); }
+  body:not(.ui-classic) #message_box_div { height: calc(100% - 57px); }
+  body:not(.ui-classic) #options_panel { max-height: calc(100dvh - 90px); max-width: calc(100vw - 20px); overflow: auto; }
+}
