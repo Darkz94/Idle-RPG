@@ -13,7 +13,8 @@ This document describes **planned enhancements**, not current game features.
 - Do not re-identify existing inventory keys, item IDs, skill IDs, quest IDs, location IDs or recipe IDs.
 - Preserve save load migrations and the existing version comparison paths.
 - Never grant offline drops/XP/combat achievements without the same constraints as online play.
-- Keep game constants/logic unchanged for visual releases.
+- **Protect the original gameplay balance in every release.** Do not change existing character, enemy or equipment stats, XP curves, skill milestones, bonuses, rewards, combat formulas, drop/gathering rates, crafting requirements, timings, prices, earnings or unlock requirements without explicit prior player approval. Prefer read-only UI and quality-of-life improvements.
+- Do not reintroduce activity queues or smart activity automation unless explicitly requested.
 - Ship large gameplay systems behind default-off feature flags and enable gradually.
 - Add schema-versioned optional save namespaces; treat missing fields as defaults.
 - Before each release, snapshot/export an old save and verify import, save, reload, and rollback.
@@ -43,10 +44,8 @@ mobile tabs expose all core screens; no console errors or dropped clicks.
 5. **Inventory icon system:** introduce stable icon registry keyed by item ID/category,
    128px transparent source art, suitable fallbacks and rarity colour.
    Add item compare, filters, sort and pinning without changing inventory data.
-6. **Activity queues and smart automation:** implement optional queue controller,
-   queue size = 3 to start; validate actions against the original \`can_work\`, tools,
-   location unlocks, and quest constraints. Stop on errors, combat, injury,
-   insufficient materials or manual override; no infinite loops by default.
+6. **Activity queues and smart automation — REMOVED:** the trial was not functional in the live game according to player feedback and does not fit the existing gameplay. Do not develop further.
+
 7. **Skill UI:** show current milestone, next milestone, unlock requirements and
    forecast XP. Preserve all skill XP formulae and reward thresholds.
 8. **Crafting UX:** recipe dependency graph, material deficits, batch preview,
@@ -56,10 +55,11 @@ mobile tabs expose all core screens; no console errors or dropped clicks.
    DPS/accuracy summary and death explanations. Equipment changes must still use
    the engine's equip validation.
 
-**Acceptance:** automation cannot bypass eligibility rules; queue state survives saves;
-normal manual gameplay and progression yield the same results as baseline.
+**Acceptance:** normal manual gameplay and progression yield the same results as baseline.
 
 ### P2 — Content and progression
+
+New content and rewards require explicit prior player approval; existing stats and formulas must remain unchanged.
 
 10. **Exploration map:** render a map from existing \`locations\` and connected edges.
     Locked locations remain hidden/unknown. Path weights use existing travel times;
@@ -71,18 +71,14 @@ normal manual gameplay and progression yield the same results as baseline.
     recipe materials and existing location unlock. Define monotonic upgrade levels,
     serverless local save metadata, previews and resource deductions in one
     transaction; preserve existing bed/storage/crafting access.
-13. **Skill milestones extension:** after UI work, tune/add milestone rewards
-    with dedicated balance tests; existing earned progress must be honoured.
+13. **Skill milestones:** display the existing milestones only; any changed or added rewards require explicit prior approval.
 
 **Acceptance:** locations/quests stay reachable, rewards cannot be claimed twice,
 and resource deductions cannot duplicate items.
 
 ### P3 — Offline simulation and long-session stability
 
-14. **Offline progression:** start in report-only mode. Then enable capped safe
-    activity simulation; persist last tick timestamp and use bounded delta,
-    elapsed-time sanity checking, deterministic step limits and a single summary
-    report. Combat, quests and dialogue are excluded until independently tested.
+14. **Offline progression:** report-only initially. Any additional reward simulation or changes to progression require explicit prior approval and must preserve the original reward and time rules.
 15. **Performance:** reproduce and profile long-session memory reports; cap
     event-log DOM growth, batch UI updates, avoid unnecessary repaint/reflow,
     and verify no ever-growing listeners/timers.
@@ -100,7 +96,7 @@ long idle runs remain bounded in memory.
 | --- | --- |
 | UI and mobile | \`index.html\`, \`style.css\`, \`src/display.js\` |
 | Inventory | \`src/items.js\`, \`src/inventory.js\`, \`src/display.js\` |
-| Automation | \`src/activities.js\`, \`src/main.js\`, \`src/locations.js\` |
+| Activities (reference only) | \`src/activities.js\`, \`src/main.js\`, \`src/locations.js\` |
 | Skills | \`src/skills.js\`, \`src/character.js\`, \`src/display.js\` |
 | Crafting | \`src/crafting_recipes.js\`, \`src/crafting_component_filling.js\` |
 | Map | \`src/locations.js\`, \`src/pathfinding.js\` |
@@ -117,7 +113,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation and part of P1 inventory presentation are implemented. Modern UI and mobile validation, inventory art, pinning review, and all new gameplay systems remain outstanding. Read-only equipment comparison is shipped. No game mechanics, balancing, or save-format changes have been made.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Read-only skill progression and milestone presentation is the next development. Live browser and save round-trip validation remain outstanding.
 
 
 ## Progress update — inventory increment
@@ -154,7 +150,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.2, 29 November 2026
+## Maintained development record — revision 1.4, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -172,13 +168,16 @@ Keep both documents synchronized after every development increment.
 | 786c5d0 | Move theme toggle and separate footer links | Shipped; source checks passed, live appearance pending |
 | 2154f9f | Read-only same-slot equipment comparison and rarity boundary corrections | Shipped; simulated DOM and boundary tests passed; live validation pending |
 | 7f040e4 | Modern merchant layout and transaction controls | Shipped; source and change-scope checks passed; live validation pending |
+| a58f00d | Optional timed same-location activity queue | REMOVED; 16 simulated checks passed, but player reported no working activity options in the live game |
+| f36e52a | Remove activity queue and restore pre-queue UI | Source rollback; original engine and bundle unchanged; live confirmation pending |
 
 ### Next actions
 
-1. Confirm the compact layout and footer in the live game. Smoke-test desktop/mobile, combat and inventory, and verify a save export/import round trip.
+1. Implement read-only skill progression and existing milestone presentation, without modifying original values or formulas.
 2. Finish dedicated inventory artwork and pinning review; verify equipment comparisons in the live game.
-3. Implement the optional activity queue.
-4. Continue remaining P1, P2 and P3 priorities in sequence.
+3. Confirm desktop/mobile, combat, merchant and inventory functionality; verify a save export/import round trip.
+4. Continue remaining priorities subject to the original-balance protection rule. No further queue work.
+
 
 ### Documentation maintenance rule
 
@@ -197,3 +196,17 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Retained item rows, stock categories, quantity selections, prices, existing trade handlers and Classic UI. The game engine, save format and original README remain unchanged.
 - Verified the feature commit only changes index.html and the added stylesheet; no source files, compiled files or existing files were removed. Live desktop/mobile purchasing, selling and exit/cancel tests remain outstanding.
 - Next gameplay increment: optional activity queues. Continue visual validation and inventory artwork/pinning review.
+
+### Historical activity queue increment — a58f00d (REMOVED)
+
+- Modern UI footer button opens an optional queue for up to three eligible jobs, training or gathering entries at the same location. Duration options: 1, 5, 10, 15, 30 or 60 real-time minutes.
+- Uses the original rendered start and finish actions, checks exact handlers and activity marker, and grants no rewards directly. Stops on combat, location changes, hidden tab, low health (<50%), low stamina (<20%), manual interaction, lost marker, timer gap or unavailable activity. Pause leaves the original activity running; finish it normally before restarting. Interrupted entries remain queued and restart their full duration.
+- Plans persist in browser-local storage under idle-rpg.activity-plan.v1 and restore paused; imports clear the old plan. No automatic travel, offline execution, auto-resume, advanced resource targets or save-integrated plan persistence in this first increment.
+- All 16 simulated controller/change-scope checks passed: queue limit, sequencing, completion, blocked start and run, changed marker, timer gap, start/finish failure, pause without finishing, location lock, removal, restored plan validation, health/stamina parsing, handler guard and unchanged engine scope. JS syntax also checked. Full running-game browser integration, actual rewards and save round trip remain unverified.
+- Only index.html and new UI JS/CSS changed. Original engine, compiled bundle, save format, README and Classic UI remain unchanged. Next: skill progression and milestones, while validating the queue and existing UI.
+
+### Player decision and queue rollback — f36e52a
+
+- The player reported that the activity queue did not offer functioning activities and requested its removal because it does not fit the existing game. Removed the script, stylesheet and HTML integration by restoring the exact pre-queue game UI. No other shipped UI feature is removed.
+- Verified all 37 original src/dist files have identical Git blob hashes to the initial import. No original stats, formulas, costs, bonuses, XP requirements, rewards, drop rates, earnings, or unlock requirements were changed. The trial used separate browser-local storage; the unused queue preference may remain but is no longer read. Existing game saves are not modified.
+- Protected original gameplay balance and prohibited queue reintroduction without explicit approval in AGENTS.md and this roadmap. Next: read-only existing skill milestones. Live deployment and browser confirmation remain pending.
