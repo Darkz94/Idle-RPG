@@ -77,7 +77,9 @@ jobs:
             echo "release=false" >> "$GITHUB_OUTPUT"
             echo "::warning::No permanent release key configured. Test APK only; no release will be published."
           else
-            test -n "$KEYSTORE_B64" && test -n "$KEY_PASSWORD" && test -n "$CERT_SHA256"
+            test -n "$KEYSTORE_B64"
+            test -n "$KEY_PASSWORD"
+            test -n "$CERT_SHA256"
             [[ "$CERT_SHA256" =~ ^[a-f0-9]{64}$ ]]
             umask 077
             printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/idle-rpg-release.p12"
@@ -154,4 +156,9 @@ jobs:
           cd output
           sha256sum -c SHA256SUMS.txt
           tag="android-$GITHUB_RUN_NUMBER"
+          if gh release view --repo "$GITHUB_REPOSITORY" --json tagName > "$RUNNER_TEMP/previous-release.json" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/previous-release"
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern idle-rpg-update.json --dir "$RUNNER_TEMP/previous-release"
+            python -c 'import json,sys; old,new=(json.load(open(p)) for p in sys.argv[1:]); assert old["certificateSha256"]==new["certificateSha256"], "Signing key changed"; assert old["versionCode"]<new["versionCode"], "Release is not newer"' "$RUNNER_TEMP/previous-release/idle-rpg-update.json" idle-rpg-update.json
+          fi
           gh release create "$tag" Idle-RPG-Android.apk idle-rpg-update.json SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Idle RPG Android build $GITHUB_RUN_NUMBER" --notes "Permanently signed landscape Android build. Install over your existing permanently signed copy. Back up your save before updating." --latest

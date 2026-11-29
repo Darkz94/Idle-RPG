@@ -27,6 +27,7 @@ test("package identical bundle and artwork; browser HTML unchanged; reject missi
  assert.equal(readFileSync(join(root,"index.html"),"utf8"),original);
  assert.equal(readFileSync(join(out,"dist/bundle.js"),"utf8"),readFileSync(join(root,"dist/bundle.js"),"utf8"));
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-export\.js/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.ok(existsSync(join(out,"assets/modern/items/test.png")));
  assert.throws(()=>stageWeb(root,root,icons),/Unsafe/);
