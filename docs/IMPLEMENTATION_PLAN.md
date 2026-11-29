@@ -114,7 +114,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging and CI are configured. The debug APK compiled and passed verification in run 46302100325. Permanent signing and the native updater are active; Android build 4 was published from d44bbbcc with the signed APK, checksum and update metadata. A device screenshot then exposed oversized/cropped high-density WebView rendering. Commit a573a2c6 adds an Android-only 1024 px logical viewport, overview fitting and compact loading screen; the revised APK and physical-device validation are pending.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging, permanent signing and the native updater are active. Android build 5 was published successfully from dab3d0fe. Its loading screen is corrected, but 1536 x 692 device screenshots show Android system bars overlapping the Modern navigation and Classic retaining its original 1650 px fixed canvas, which requires horizontal scrolling. Commit de51ba55 adds Android safe-area handling, touch-target protection, short-landscape Modern panel sizing and proportional Classic width fitting. The revised APK and physical-device validation are pending.
 
 
 ## Progress update — inventory increment
@@ -151,7 +151,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 2.0, 29 November 2026
+## Maintained development record — revision 2.2, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -176,10 +176,12 @@ Keep both documents synchronized after every development increment.
 | 7dee366 | Explicit Auto ON/OFF labels and colours | CSS-only; native active class retained; live validation pending |
 | 8052666 / 4150f52 | Modern-only fantasy palette and 12 approved starter item icons | Shipped; 12 PNG hashes verified, 10 mapping/style checks passed, all 37 original engine/bundle files identical; live validation pending |
 | b9e366b | Capacitor Android packaging and landscape-only APK workflow | Configured; source/simulated checks passed; compilation and device validation pending |
+| a573a2c6 | Android loading and logical viewport fit | Android build 5 signed, verified and published; device screenshots confirmed the loading fix but exposed remaining system-bar overlap and Classic horizontal scrolling |
+| de51ba55 | Android Modern safe area and Classic width fit | Implemented; four packaging/update tests, staging and Capacitor sync passed; signed APK and device recheck pending |
 
 ### Next actions
 
-Android priority: build the next permanently signed release with the landscape viewport fix, install it over Android build 4, and confirm loading-screen fit, both landscape rotations, update installation, save retention, offline startup and touch controls. Keep the permanent key backup secure and unchanged.
+Android priority: publish the next permanently signed release from de51ba55, install it over Android build 5, and confirm that Modern tabs respond below the status bar and Classic no longer scrolls horizontally. Also verify both landscape rotations, update installation, save retention, offline startup and footer controls. Keep the permanent key backup secure and unchanged.
 
 1. Validate the fantasy palette, starter icons, native item actions and hover tooltips in the live game; compare Classic with its previous baseline.
 2. Catalogue the remaining inventory items and equipment component combinations; produce the next approved artwork batch. Review pinning and equipment comparisons.
@@ -269,5 +271,13 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 - A 1536 x 692 device screenshot of Android build 4 showed the fixed 950 px loading title enlarged and cropped because the high-density landscape WebView was laying out the page at phone width. Lower loading controls were also positioned outside the short landscape viewport.
 - Android staging now replaces only the APK copy of the viewport with a 1024 px logical width, loads a dedicated `mobile/android.css`, and enables WebView wide-viewport overview fitting. The Android-only stylesheet scales and repositions the loading title, author, progress, status and play controls and reduces the footer to 44 px. The repository browser `index.html`, browser viewport, Classic appearance, game engine, saves, stats and formulas are unchanged.
-- Verification passed: all three Node packaging/update tests; full `npm run prepare:web`; exact staged viewport, Android stylesheet, native scripts and local font checks; Capacitor Android generation/sync; copied Java source and `sensorLandscape` manifest inspection. No Android SDK is installed in this workspace, so the revised APK has not been compiled or viewed on a physical device here.
-- Next: publish a573a2c6 with this synchronized roadmap update, let the signed workflow create the next monotonically versioned release, install it over Android build 4, and verify visual scale, loading controls, both rotations and save retention on the same device.
+- Verification passed: all three Node packaging/update tests; full `npm run prepare:web`; exact staged viewport, Android stylesheet, native scripts and local font checks; Capacitor Android generation/sync; copied Java source and `sensorLandscape` manifest inspection. CI run 46307879326 then compiled, signed and verified Android build 5 and published the APK, checksum and update metadata.
+- Device screenshots confirmed the loading-size correction. They also showed Android's status bar over the Modern tab row and the Classic fixed-width dashboard extending past the right edge. Those remaining problems are addressed separately in de51ba55.
+
+### Android phone-screen fit — de51ba55
+
+- Modern UI retains its Android-only 1024 px logical viewport and one-section-at-a-time navigation. On short landscape screens, Skills, Journal and Events now use the space between the tab strip and 44 px footer and scroll internally instead of extending beneath the footer. Touch targets explicitly use manipulation handling.
+- Android 15 edge-to-edge enforcement placed the system status bar and cutout over the WebView. `MainActivity` now applies system-bar and display-cutout insets to the WebView before forwarding cleared insets, keeping Modern navigation outside the phone's reserved touch area in both landscape rotations.
+- Classic retains its original controls and 1650 x 806 fixed canvas. An Android-only adapter calculates a width scale from the safe WebView size, transforms the entire canvas as one unit and preserves sufficient vertical page height. This removes horizontal scrolling while keeping original event handlers and allowing vertical scrolling when the short screen cannot show the complete dashboard at a readable size.
+- Verification passed: all four Node packaging/update tests, including scale boundaries and staged adapter checks; full Android web preparation; Capacitor sync; copied Java, viewport, stylesheet, adapter and `sensorLandscape` inspection; no changes to browser `index.html`, original engine, saves, stats or formulas. This workspace cannot compile the APK locally because it has no Android SDK. CI compilation and physical-device validation remain pending.
+- Next: publish the signed monotonically versioned release, install it over build 5, and verify Modern top-tab taps, selected-panel scrolling, Classic full-width fit, footer buttons, both rotations, update flow and save retention on the same device.
