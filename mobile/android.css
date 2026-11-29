@@ -1,0 +1,83 @@
+/* Android-only landscape sizing. This file is staged into the APK and is not
+   loaded by the browser build. The WebView uses a 1024px logical viewport so
+   the existing mobile tabs remain active without rendering at phone scale. */
+
+#loading_screen {
+  box-sizing: border-box;
+  height: calc(100% - 44px);
+  overflow: hidden;
+}
+
+#loading_screen_game_title {
+  box-sizing: border-box;
+  top: 8dvh;
+  left: 50%;
+  width: min(92vw, 950px);
+  transform: translateX(-50%);
+  font-size: clamp(48px, 7vw, 70px);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#loading_screen_author {
+  top: 64px;
+  right: 7%;
+  font-size: clamp(18px, 2.4vw, 24px);
+  animation: none;
+}
+
+#loading_screen_loading_text {
+  top: 42dvh;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+#loading_screen_loading_progress {
+  top: 56dvh;
+  font-size: 18px;
+}
+
+#loading_screen_play_button {
+  top: 65dvh;
+  width: 170px;
+  font-size: 42px;
+}
+
+#loading_screen_version_info {
+  position: fixed;
+  top: 77dvh;
+  left: 3vw;
+  width: 34vw;
+  max-width: 360px;
+  font-size: 13px;
+}
+
+#loading_screen_status {
+  position: fixed;
+  top: 73dvh;
+  right: 3vw;
+  left: auto;
+  box-sizing: border-box;
+  max-width: 34vw;
+  padding: 7px;
+  font-size: 13px;
+}
+
+#bottom_panel_div,
+body:not(.ui-classic) #bottom_panel_div {
+  height: 44px;
+}
+
+body:not(.ui-classic) {
+  padding-bottom: 52px;
+}
+
+@media (max-height: 520px) {
+  #loading_screen_game_title { top: 5dvh; }
+  #loading_screen_author { top: 58px; }
+  #loading_screen_loading_text { top: 39dvh; }
+  #loading_screen_loading_progress { top: 52dvh; }
+  #loading_screen_play_button { top: 62dvh; }
+  #loading_screen_version_info { top: 75dvh; }
+  #loading_screen_status { top: 70dvh; }
+}
