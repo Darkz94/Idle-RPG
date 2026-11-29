@@ -46,8 +46,8 @@ mobile tabs expose all core screens; no console errors or dropped clicks.
    Add item compare, filters, sort and pinning without changing inventory data.
 6. **Activity queues and smart automation — REMOVED:** the trial was not functional in the live game according to player feedback and does not fit the existing gameplay. Do not develop further.
 
-7. **Skill UI:** show current milestone, next milestone, unlock requirements and
-   forecast XP. Preserve all skill XP formulae and reward thresholds.
+7. **Skill UI:** retain modern bar styling and existing hover tooltips; no duplicate details row or popup. Preserve all original values and formulas.
+
 8. **Crafting UX:** recipe dependency graph, material deficits, batch preview,
    quality comparisons and suggested gathering locations. Keep the current recipe
    IDs and calculations unchanged.
@@ -113,7 +113,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Read-only skill progression and milestone presentation is shipped; crafting presentation is next. Live browser and save round-trip validation remain outstanding.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. Crafting presentation is next. Live browser and save round-trip validation remain outstanding.
 
 
 ## Progress update — inventory increment
@@ -150,7 +150,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.5, 29 November 2026
+## Maintained development record — revision 1.6, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -170,11 +170,13 @@ Keep both documents synchronized after every development increment.
 | 7f040e4 | Modern merchant layout and transaction controls | Shipped; source and change-scope checks passed; live validation pending |
 | a58f00d | Optional timed same-location activity queue | REMOVED; 16 simulated checks passed, but player reported no working activity options in the live game |
 | f36e52a | Remove activity queue and restore pre-queue UI | Source rollback; original engine and bundle unchanged; live confirmation pending |
-| 4fa8c34 | Read-only skill cards and existing milestone details | Shipped; nine data/structure checks and ten simulated integration checks passed; live validation pending |
+| 4fa8c34 | Read-only skill cards and existing milestone details | Bar styling retained; duplicate details removed in 5cb2e7d |
+| 5cb2e7d | Remove duplicate skill details and milestone row | Source scope verified; native hover tooltips retained |
+| 7dee366 | Explicit Auto ON/OFF labels and colours | CSS-only; native active class retained; live validation pending |
 
 ### Next actions
 
-1. Validate the shipped read-only skill progression UI; next implement read-only crafting interface improvements without changing recipes or formulas.
+1. Validate compact skill bars, native hover tooltips and Auto ON/OFF in the live game; next implement read-only crafting interface improvements without changing recipes or formulas.
 2. Finish dedicated inventory artwork and pinning review; verify equipment comparisons in the live game.
 3. Confirm desktop/mobile, combat, merchant and inventory functionality; verify a save export/import round trip.
 4. Continue remaining priorities subject to the original-balance protection rule. No further queue work.
@@ -218,3 +220,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Original skill-bar child order, width calculations, category and max-level filters are retained. The details panel updates when original game values change and closes in Classic mode. No activity queue is reintroduced.
 - Nine snapshot/data/structure checks and ten simulated DOM integration checks passed, including updates, new skills, capped skills, idempotence, original child order, Classic closure and blocking. All original engine and bundle files remain unchanged; full browser and save round-trip validation remains pending.
 - Next: read-only crafting interface improvements; inventory artwork/pinning and live validation remain outstanding.
+
+### Skill simplification and auto-use clarity — 5cb2e7d / 7dee366
+
+- Player requested removal of the duplicate skill details row and popup because native hover tooltips already provide the information. Removed the additional script and popup styles; retained modern skill bars and categories. No game-engine or tooltip changes.
+- Added a CSS-only auto-use indicator in both UI modes: grey Auto OFF and green Auto ON, derived directly from the native item_auto_use_button_active class. Existing click handlers, auto-consume eligibility, saved settings and visibility rules are unchanged.
+- Source checks verified skill script removal, stylesheet integration and native class binding. Live browser layout and toggle validation remain outstanding. Next: read-only crafting presentation; no queue work or rebalance.
