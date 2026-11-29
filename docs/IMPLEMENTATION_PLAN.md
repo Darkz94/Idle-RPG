@@ -154,3 +154,12 @@ Repair implemented in \`ui-layout.css\`, loaded after \`ui-modern.css\`:
 Village, a combat zone, inventory/combat switching, trading, equipment tabs,
 quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
+
+
+## UI 1.3 — compact dashboard
+
+- Flexible desktop lanes use available viewport height rather than fixed panel offsets.
+- Event log can be hidden or restored; preference is stored separately from the game save.
+- Narrow desktop uses three columns with the log below; mobile and Classic restore the original DOM order.
+- Refined resource bars, skill controls, footer alignment and visible UI release badge.
+- Remaining: real inventory art, comparison and activity queue; browser testing and save round-trip still required.

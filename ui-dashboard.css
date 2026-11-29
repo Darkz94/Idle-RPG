@@ -1,0 +1,116 @@
+/* UI 1.3: flexible desktop dashboard, with the original mobile and classic layouts retained. */
+#ui_events_toggle,#ui_release_badge {display:none}
+body:not(.ui-classic) #bottom_panel_div {display:flex;align-items:center;gap:5px;box-sizing:border-box;padding:0 8px}
+body:not(.ui-classic) #bottom_panel_div > .repo_link,
+body:not(.ui-classic) #bottom_panel_div > .financial_link {position:static;right:auto;flex:none;padding:0 3px}
+body:not(.ui-classic) #bottom_panel_div > .repo_link {margin-left:auto}
+body:not(.ui-classic) #bottom_panel_div img {max-height:27px;width:auto;object-fit:contain}
+body:not(.ui-classic) #ui_mode_toggle {margin:0 4px;flex:none}
+body:not(.ui-classic) #ui_release_badge {display:inline-block;white-space:nowrap;color:#d6b981;font:600 11px system-ui;padding:0 5px}
+body:not(.ui-classic) #character_xp_bar_current {background:linear-gradient(90deg,#957041,#dfbe70)}
+body:not(.ui-classic) #character_stamina_bar_current {background:linear-gradient(90deg,#286b4b,#5ba779)}
+body:not(.ui-classic) #character_healthbar_current {background:linear-gradient(90deg,#9b414c,#d36d72)}
+body:not(.ui-classic) #character_mana_bar_current {background:linear-gradient(90deg,#3e568c,#7899c6)}
+body:not(.ui-classic) #character_xp_bar_max {background:#493d28}
+body:not(.ui-classic) #character_stamina_bar_max {background:#183d32}
+body:not(.ui-classic) #character_healthbar_max {background:#492b33}
+body:not(.ui-classic) #character_mana_bar_max {background:#24324e}
+body:not(.ui-classic) #skills_and_stances_content_div {height:calc(100% - 36px);min-height:0}
+body:not(.ui-classic) #skill_list_div,
+body:not(.ui-classic) #stance_list_div,
+body:not(.ui-classic) #magic_list_div {height:100%;min-height:0}
+body:not(.ui-classic) #skill_list {height:calc(100% - 58px);overflow-y:auto;box-sizing:border-box}
+body:not(.ui-classic) #skill_hiding_div {height:24px;box-sizing:border-box;line-height:24px}
+body:not(.ui-classic) #skill_sorting_buttons {display:flex;gap:3px;padding:2px 4px;box-sizing:border-box}
+body:not(.ui-classic) #skill_sorting_buttons > div {flex:1;min-width:0;font-size:11px;padding:5px 2px;box-sizing:border-box;text-align:center}
+body:not(.ui-classic) #skill_and_stance_control_div {position:absolute;bottom:3px;left:4px;right:4px;display:flex;gap:3px}
+body:not(.ui-classic) #skill_and_stance_control_div > div {min-width:0;flex:1;float:none;font-size:13px;padding:5px 2px;margin:0}
+body:not(.ui-classic) #stance_list_div,body:not(.ui-classic) #magic_list_div {overflow-y:auto}
+body:not(.ui-classic) #options_panel {max-width:calc(100vw - 24px);max-height:calc(100dvh - 85px);overflow:auto;z-index:210;box-sizing:border-box}
+@media (min-width:1101px) {
+  body:not(.ui-classic).ui-dashboard-ready #main_content {
+    position:relative;top:auto;left:auto;width:calc(100% - 24px);max-width:1900px;
+    height:auto;min-height:0;margin:46px auto 64px;display:grid;gap:10px;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,1.08fr) minmax(0,1fr) minmax(0,.72fr);
+    --ui-dashboard-height:max(690px,calc(100dvh - 112px));
+  }
+  body:not(.ui-classic).ui-dashboard-ready #main_content::before {
+    top:-37px;left:0;right:0;height:32px;padding:4px 12px;line-height:22px;
+    font-size:13px;letter-spacing:.1em;box-shadow:none;
+  }
+  body:not(.ui-classic).ui-dashboard-ready #global_content {display:contents}
+  body:not(.ui-classic).ui-dashboard-ready .ui-dashboard-lane {
+    display:flex;flex-direction:column;gap:9px;height:var(--ui-dashboard-height);min-width:0;min-height:0
+  }
+  body:not(.ui-classic).ui-dashboard-ready .ui-dashboard-lane > .box_div,
+  body:not(.ui-classic).ui-dashboard-ready #message_log_div {
+    position:relative;top:auto;left:auto;right:auto;width:100%;max-width:none;
+    min-width:0;box-sizing:border-box;margin:0;float:none;
+  }
+  body:not(.ui-classic).ui-dashboard-ready #basic_character_info_div {flex:0 0 145px;height:145px;padding:0}
+  body:not(.ui-classic).ui-dashboard-ready #character_name_field {top:6px;height:24px;font-size:14px}
+  body:not(.ui-classic).ui-dashboard-ready :is(#character_xp_div,#character_stamina_div,#character_mana_div,#character_health_div) {
+    margin:7px auto 0;height:18px
+  }
+  body:not(.ui-classic).ui-dashboard-ready #character_xp_div {margin-top:36px}
+  body:not(.ui-classic).ui-dashboard-ready :is(#character_xp_bar_max,#character_stamina_bar_max,#character_mana_bar_max,#character_healthbar_max) {height:18px}
+  body:not(.ui-classic).ui-dashboard-ready :is(#character_xp_value,#character_stamina_value,#character_mana_value,#character_health_value) {height:18px;line-height:18px}
+  body:not(.ui-classic).ui-dashboard-ready #character_div {flex:0 0 244px;height:244px;max-height:none}
+  body:not(.ui-classic).ui-dashboard-ready #character_content_div {height:calc(100% - 40px);overflow:auto}
+  body:not(.ui-classic).ui-dashboard-ready #character_stats_div {margin:4px 7px;width:calc(100% - 14px)}
+  body:not(.ui-classic).ui-dashboard-ready #character_level_div {min-height:23px;padding:2px 3px;font-size:12px}
+  body:not(.ui-classic).ui-dashboard-ready #character_stats_div .grid_container {margin-top:2px;gap:2px}
+  body:not(.ui-classic).ui-dashboard-ready #character_stats_div .stat_slot_div {height:21px;padding:1px 5px}
+  body:not(.ui-classic).ui-dashboard-ready #character_effects {margin:5px 0}
+  body:not(.ui-classic).ui-dashboard-ready #effects_div {font-size:12px}
+  body:not(.ui-classic).ui-dashboard-ready #character_control_div {bottom:4px;height:29px}
+  body:not(.ui-classic).ui-dashboard-ready .character_control_button {padding:5px 2px}
+  body:not(.ui-classic).ui-dashboard-ready #inventory_combat_switch_selection {flex:0 0 31px;height:31px}
+  body:not(.ui-classic).ui-dashboard-ready #inventory_combat_switch_selection > div {line-height:29px}
+  body:not(.ui-classic).ui-dashboard-ready #inventory_div {
+    flex:1 1 0;height:auto;min-height:236px;display:var(--inventory_div_display)
+  }
+  body:not(.ui-classic).ui-dashboard-ready #inventory_content_div {height:calc(100% - 126px);min-height:100px;margin-top:35px}
+  body:not(.ui-classic).ui-dashboard-ready #inventory_sorting_div {bottom:35px}
+  body:not(.ui-classic).ui-dashboard-ready #inventory_control_div {height:27px;bottom:3px}
+  body:not(.ui-classic).ui-dashboard-ready #character_combat_management {flex:1 1 auto;min-height:160px;display:var(--character_combat_div_display)}
+  body:not(.ui-classic).ui-dashboard-ready #time_and_location {flex:0 0 38px;height:38px}
+  body:not(.ui-classic).ui-dashboard-ready #time_and_weather_div {min-height:36px;padding:4px 8px}
+  body:not(.ui-classic).ui-dashboard-ready #location_div {flex:0 0 184px;height:184px}
+  body:not(.ui-classic).ui-dashboard-ready #location_description_div {height:calc(100% - 42px);max-height:none;padding:8px 10px}
+  body:not(.ui-classic).ui-dashboard-ready #combat_div {flex:0 1 280px;max-height:280px;min-height:100px;overflow-y:auto}
+  body:not(.ui-classic).ui-dashboard-ready #location_related_div {flex:1 1 0;height:auto;min-height:150px;overflow-y:auto}
+  body:not(.ui-classic).ui-dashboard-ready #journal_div {flex:0 0 37%;height:auto;min-height:210px}
+  body:not(.ui-classic).ui-dashboard-ready #skills_and_stances_div {flex:1 1 0;height:auto;min-height:250px}
+  body:not(.ui-classic).ui-dashboard-ready #message_log_div {height:var(--ui-dashboard-height);min-height:0}
+  body:not(.ui-classic).ui-dashboard-ready #message_box_div {height:calc(100% - 64px)}
+  body:not(.ui-classic).ui-dashboard-ready #message_controls {min-height:53px;align-content:center}
+  body:not(.ui-classic).ui-dashboard-ready #ui_events_toggle {
+    display:inline-block;background:#26394b;color:#e7d1a8;border:1px solid #78816e;
+    border-radius:5px;padding:6px 8px;white-space:nowrap;cursor:pointer;font-size:12px;
+  }
+  body:not(.ui-classic).ui-dashboard-ready.ui-events-collapsed #main_content {grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:not(.ui-classic).ui-dashboard-ready.ui-events-collapsed #message_log_div {display:none!important}
+  body:not(.ui-classic).ui-dashboard-ready .bestiary_entry_div,
+  body:not(.ui-classic).ui-dashboard-ready .anthology_entry_div,
+  body:not(.ui-classic).ui-dashboard-ready .data_entry {width:100%;box-sizing:border-box}
+  body:not(.ui-classic).ui-dashboard-ready .bestiary_entry_name,
+  body:not(.ui-classic).ui-dashboard-ready .anthology_entry_name,
+  body:not(.ui-classic).ui-dashboard-ready .data_entry_name {flex:1;min-width:0;width:auto}
+  body:not(.ui-classic).ui-dashboard-ready #character_equipment_div {width:calc(100% - 16px)}
+  body:not(.ui-classic).ui-dashboard-ready #inventory_content_div .item_additional_content {max-width:100%}
+}
+@media (min-width:1101px) and (max-width:1399px) {
+  body:not(.ui-classic).ui-dashboard-ready #main_content {grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:not(.ui-classic).ui-dashboard-ready #message_log_div {grid-column:1/-1;height:230px}
+}
+@media (max-width:1100px) {
+  body:not(.ui-classic) #ui_release_badge {font-size:10px}
+  body:not(.ui-classic) #bottom_panel_div > * {flex-shrink:0}
+  body:not(.ui-classic) #global_content #character_div {order:1}
+  body:not(.ui-classic) #global_content #inventory_combat_switch_selection {order:2}
+  body:not(.ui-classic) #global_content #inventory_div,body:not(.ui-classic) #global_content #character_combat_management {order:3}
+  body:not(.ui-classic) #global_content #character_combat_management {min-height:90px}
+  body:not(.ui-classic) #global_content #basic_character_info_div {order:0}
+  body:not(.ui-classic) #global_content #location_div {height:220px}
+}
