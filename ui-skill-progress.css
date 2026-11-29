@@ -1,5 +1,4 @@
 /* Modern skill cards: preserve all original bar widths, filters and category behaviour. */
-.ui_skill_more{display:none}
 body:not(.ui-classic) #skill_list .skill_category_div{
   border:1px solid #465b70;border-radius:5px;margin:4px 5px;padding:5px;background:#1a2a3b;
 }
@@ -16,22 +15,3 @@ body:not(.ui-classic) #skill_list .skill_bar_xp{flex:0 0 auto;width:auto;color:#
 body:not(.ui-classic) #skill_list .skill_bar_current{height:6px;background:linear-gradient(90deg,#3d7259,#78b492);border-radius:0 4px 4px 0}
 body:not(.ui-classic) #skill_list .skill_bar_capped{border-color:#ab935d}
 body:not(.ui-classic) #skill_list .skill_bar_capped .skill_bar_current{background:#b59a62}
-body:not(.ui-classic) #skill_list .ui_skill_more{
-  display:block;box-sizing:border-box;width:100%;padding:5px 6px;text-align:left;
-  color:#e6c88e;background:#203247;border:0;border-top:1px solid #40556b;
-  border-radius:0 0 4px 4px;font:11px system-ui,sans-serif;cursor:pointer;
-}
-body:not(.ui-classic) #skill_list .ui_skill_more:hover{background:#344b62}
-body:not(.ui-classic) #skill_list .ui_skill_more:focus-visible{outline:2px solid #d9af60;outline-offset:-2px}
-#ui_skill_details{box-sizing:border-box;width:min(620px,94vw);max-height:85dvh;overflow:auto;padding:18px;background:#172433;color:#edf1f7;border:1px solid #ae935f;border-radius:10px;font:14px/1.5 system-ui,sans-serif}
-#ui_skill_details::backdrop{background:rgba(5,10,17,.7)}
-#ui_skill_details h2{margin:0;color:#efd4a3;font-size:20px}
-#ui_skill_details .ui_skill_note{color:#bac9d9;font-size:12px;margin:6px 0 12px}
-#ui_skill_details .ui_skill_sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#ui_skill_details section{border:1px solid #43596e;border-radius:5px;padding:9px;background:#101c2b;min-width:0}
-#ui_skill_details section:nth-child(n+4){grid-column:1/-1}
-#ui_skill_details section[hidden]{display:none}
-#ui_skill_details h3{margin:0 0 4px;font-size:12px;color:#c5ae80}
-#ui_skill_details .ui_skill_value{white-space:pre-wrap;overflow-wrap:anywhere}
-#ui_skill_details .ui_skill_close{display:block;margin:12px 0 0 auto;padding:7px 18px;border:1px solid #8292a2;border-radius:5px;background:#30485e;color:white;cursor:pointer}
-@media(max-width:480px){#ui_skill_details .ui_skill_sections{grid-template-columns:1fr}}
