@@ -1,0 +1,30 @@
+/* Reflect the native auto-consume state. Never alter the original click handler or display variable. */
+#inventory_content_div .item_auto_use_button {
+  box-sizing:border-box;
+  width:46px;
+  min-height:17px;
+  padding:0 1px;
+  border:1px solid #748296;
+  border-radius:3px;
+  background:#35404d;
+  color:#edf1f7;
+  font-size:0;
+  line-height:15px;
+  white-space:nowrap;
+}
+#inventory_content_div .item_auto_use_button::after {
+  content:"Auto OFF";
+  font:700 9px/15px system-ui,sans-serif;
+  pointer-events:none;
+}
+#inventory_content_div .item_auto_use_button.item_auto_use_button_active {
+  border-color:#68bc90;
+  background:#20583c;
+  color:#e8fff0;
+}
+#inventory_content_div .item_auto_use_button.item_auto_use_button_active::after {
+  content:"Auto ON";
+}
+#inventory_content_div .item_auto_use_button:hover {
+  filter:brightness(1.2);
+}
