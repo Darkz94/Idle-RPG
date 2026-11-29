@@ -114,7 +114,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging and CI are configured; APK compilation, device testing and live browser/save round-trip validation remain outstanding.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging and CI are configured; The debug APK compiled and passed verification in run 46302100325. Permanent signing and native updater are configured in source; signing secrets, first signed release, device and live browser/save round-trip validation remain outstanding.
 
 
 ## Progress update — inventory increment
@@ -151,7 +151,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.9, 29 November 2026
+## Maintained development record — revision 2.0, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -179,7 +179,7 @@ Keep both documents synchronized after every development increment.
 
 ### Next actions
 
-Android priority: verify the APK build, landscape-only rotation, offline startup, touch interaction and original save import/export. Establish a persistent signing key before routine APK updates.
+Android priority: run mobile/setup-signing.ps1 locally to create and back up the permanent key and configure repository Actions secrets. Run the first signed release build, export and migrate the debug save, then test update installation, save retention, landscape, offline startup and touch controls.
 
 1. Validate the fantasy palette, starter icons, native item actions and hover tooltips in the live game; compare Classic with its previous baseline.
 2. Catalogue the remaining inventory items and equipment component combinations; produce the next approved artwork batch. Review pinning and equipment comparisons.
@@ -252,3 +252,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 - First CI run 46301729652 failed at the SDK installation step: sdkmanager command not found, exit code 127. No game compilation occurred. Pages deployment succeeded.
 - Explicitly install Android SDK tooling using android-actions/setup-android@v3 with platform-tools, SDK 35 and build-tools 35.0.0. Verify sdkmanager and required Android SDK/signing files before compiling.
 - No browser or gameplay files changed. Retry and actual APK validation remain pending. Keep landscape-only orientation and save compatibility. See mobile/README.md for signing limitations.
+
+### Permanent Android signing and in-app updates — a27afcf / 8132121 / 7098d63
+
+- Confirmed retry run 46302100325 succeeded; APK artifact 15326621394 was created. SDK repair resolved the initial failure. Physical-device tests are still outstanding.
+- Permanent PKCS12 key setup runs locally on a trusted Windows PC using JDK 21 and authenticated GitHub CLI. It creates or reuses the user-owned key outside the repository, calculates certificate SHA-256 and uploads the three Actions secrets directly. Never commit, transmit in chat or rotate the private key. Current connector cannot write secrets; the user must run the one-time script and secure the backup.
+- With all signing secrets present, CI assembles release APK, aligns/signs it, verifies package, orientation, signature, pinned certificate, version and SHA-256, and publishes a versioned GitHub Release with update metadata. Without any secrets, only a debug artifact is built; partial configuration fails. Publishing checks prior release signer and increasing version. Signed release path and actual publication remain untested until key configuration.
+- Android Modern UI adds launch check and Settings check. Native updater restricts HTTPS redirects to GitHub hosts, derives APK URL from the version, checks byte limit and digest, package/version and installed signer, saves through the original save action, and opens Android's user-confirmed installer. No silent update. Browser and Classic UI untouched; original engine, save origin and landscape lock unchanged. One-time debug-to-release migration may require export, uninstall, install and import.
+- Source JS syntax and repository change scope verified; CI metadata fixtures added but not yet executed here. Native compilation, signed release and end-to-end device tests are pending. Next: user completes secure setup; confirm first release and in-place update before treating auto-updates as validated.

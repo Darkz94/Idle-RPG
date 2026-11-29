@@ -11,3 +11,5 @@
 - All new visual development is Modern UI only. Scope new styles to body:not(.ui-classic); preserve the existing Classic appearance and native controls. Keep the approved artwork files, original item identities and component combinations intact.
 
 - Android packaging is landscape-only (sensorLandscape), package ID com.darkz94.idlerpg. Keep mobile staging separate from the browser source; preserve Android save origin and signing identity for compatible updates. Do not claim APK availability until CI has built and verified it.
+
+- Permanent Android release key must be user-owned and stored only in secure local backup and GitHub Actions secrets. Never commit or print it, rotate the signing identity, publish debug APKs as updates, or silently install. Verify signed APK and release metadata, and require a successful device update/save-retention test before marking updater validated.
