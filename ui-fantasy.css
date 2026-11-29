@@ -39,10 +39,10 @@ body:not(.ui-classic) :is(#ui_inventory_search,#ui_inventory_quality,#ui_invento
   background:#181e23;border-color:#685439;color:#e5ddcc;
 }
 body:not(.ui-classic) #ui_inventory_match_count {color:#b3b5b4}
-body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control) {
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control):not(.item_to_trade,.book_active) {
   background:#222a30;
 }
-body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control):hover {
+body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control):not(.item_to_trade,.book_active):hover {
   background:#303337;
 }
 body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control) .item_name {color:#eee5d3}
@@ -62,7 +62,7 @@ body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipp
   pointer-events:none;
 }
 body:not(.ui-classic) #trader_inventory_div .inventory_item_control:not(.item_to_trade) {background-color:#222a30;border-color:#685439}
-body:not(.ui-classic) #trader_inventory_div .inventory_item_control:hover {background-color:#303337}
+body:not(.ui-classic) #trader_inventory_div .inventory_item_control:not(.item_to_trade):hover {background-color:#303337}
 body:not(.ui-classic) :is(#trader_cost_mult,#trade_price_div) {background:#181e23;border-color:#685439}
 body:not(.ui-classic) :is(#ui_equipment_compare,#ui_equipment_compare .ui_compare_card) {background:#1b2229;border-color:#685439;color:#e5ddcc}
 body:not(.ui-classic) #skill_list .skill_category_div,
