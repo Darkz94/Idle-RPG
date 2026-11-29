@@ -113,7 +113,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Read-only skill progression and milestone presentation is the next development. Live browser and save round-trip validation remain outstanding.
+**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Read-only skill progression and milestone presentation is shipped; crafting presentation is next. Live browser and save round-trip validation remain outstanding.
 
 
 ## Progress update — inventory increment
@@ -150,7 +150,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 1.4, 29 November 2026
+## Maintained development record — revision 1.5, 29 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -170,10 +170,11 @@ Keep both documents synchronized after every development increment.
 | 7f040e4 | Modern merchant layout and transaction controls | Shipped; source and change-scope checks passed; live validation pending |
 | a58f00d | Optional timed same-location activity queue | REMOVED; 16 simulated checks passed, but player reported no working activity options in the live game |
 | f36e52a | Remove activity queue and restore pre-queue UI | Source rollback; original engine and bundle unchanged; live confirmation pending |
+| 4fa8c34 | Read-only skill cards and existing milestone details | Shipped; nine data/structure checks and ten simulated integration checks passed; live validation pending |
 
 ### Next actions
 
-1. Implement read-only skill progression and existing milestone presentation, without modifying original values or formulas.
+1. Validate the shipped read-only skill progression UI; next implement read-only crafting interface improvements without changing recipes or formulas.
 2. Finish dedicated inventory artwork and pinning review; verify equipment comparisons in the live game.
 3. Confirm desktop/mobile, combat, merchant and inventory functionality; verify a save export/import round trip.
 4. Continue remaining priorities subject to the original-balance protection rule. No further queue work.
@@ -210,3 +211,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - The player reported that the activity queue did not offer functioning activities and requested its removal because it does not fit the existing game. Removed the script, stylesheet and HTML integration by restoring the exact pre-queue game UI. No other shipped UI feature is removed.
 - Verified all 37 original src/dist files have identical Git blob hashes to the initial import. No original stats, formulas, costs, bonuses, XP requirements, rewards, drop rates, earnings, or unlock requirements were changed. The trial used separate browser-local storage; the unused queue preference may remain but is no longer read. Existing game saves are not modified.
 - Protected original gameplay balance and prohibited queue reintroduction without explicit approval in AGENTS.md and this roadmap. Next: read-only existing skill milestones. Live deployment and browser confirmation remain pending.
+
+### Skill progression presentation — 4fa8c34
+
+- Modern UI skill cards display the next milestone level and a Details button. The details panel reads existing rendered skill names, XP, effects, bonuses, earned rewards and next-milestone labels; unrevealed rewards remain hidden. No additional progression calculations or reward grants are introduced.
+- Original skill-bar child order, width calculations, category and max-level filters are retained. The details panel updates when original game values change and closes in Classic mode. No activity queue is reintroduced.
+- Nine snapshot/data/structure checks and ten simulated DOM integration checks passed, including updates, new skills, capped skills, idempotence, original child order, Classic closure and blocking. All original engine and bundle files remain unchanged; full browser and save round-trip validation remains pending.
+- Next: read-only crafting interface improvements; inventory artwork/pinning and live validation remain outstanding.
