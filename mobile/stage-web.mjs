@@ -1,0 +1,18 @@
+import { cpSync, readFileSync, readdirSync, rmSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const here=dirname(fileURLToPath(import.meta.url));
+export function stageWeb(root,out,icons) {
+  if(resolve(out)!==resolve(root,"mobile","www"))throw Error("Unsafe output path");
+  rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
+  for(const name of ["index.html","style.css","help.html","changelog.html","favicon.ico","LICENSE","dist","resources","locales","assets",...readdirSync(root).filter(x=>/^ui-[a-z-]+\.css$/.test(x))])cpSync(join(root,name),join(out,name),{recursive:true});
+  const font=join(out,"android-font");mkdirSync(font);
+  for(const name of ["material-icons.css","material-icons.woff2","material-icons.woff"])cpSync(join(icons,"iconfont",name),join(font,name));
+  cpSync(join(icons,"LICENSE"),join(font,"LICENSE"));
+  const path=join(out,"index.html"),original=readFileSync(path,"utf8");
+  if(!original.includes("https://fonts.googleapis.com/icon?family=Material+Icons")||!/<\/head>/i.test(original))throw Error("Source anchors missing");
+  writeFileSync(path,original.replace("https://fonts.googleapis.com/icon?family=Material+Icons","android-font/material-icons.css").replace(/<\/head>/i,'<script type="module" src="android-export.js"></script>\n</head>').replace("https://miktaew.github.io/yet-another-idle-rpg-dev/favicon.ico","favicon.ico"));
+  for(const name of ["dist/bundle.js","locales/english.js","resources/js/ui-artwork.js","assets/modern/item-manifest.json"])if(!existsSync(join(out,name)))throw Error("Missing asset: "+name);
+  for(const item of JSON.parse(readFileSync(join(out,"assets/modern/item-manifest.json"),"utf8")).items)if(!/^[a-z0-9-]+\.png$/.test(item.file)||!existsSync(join(out,"assets/modern/items",item.file)))throw Error("Missing icon: "+item.file);
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))stageWeb(resolve(here,".."),join(here,"www"),join(here,"node_modules/material-icons"));

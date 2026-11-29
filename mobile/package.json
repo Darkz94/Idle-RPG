@@ -1,0 +1,22 @@
+{
+  "name": "idle-rpg-android",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepare:web": "node stage-web.mjs && esbuild native-export.mjs --bundle --format=esm --platform=browser --target=es2022 --outfile=www/android-export.js",
+    "android:sync": "npm run prepare:web && cap sync android && node configure-android.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3",
+    "@capacitor/filesystem": "7.0.0",
+    "@capacitor/share": "7.0.0",
+    "material-icons": "1.13.14"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "esbuild": "0.25.12"
+  }
+}

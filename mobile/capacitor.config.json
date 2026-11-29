@@ -1,0 +1,12 @@
+{
+  "appId": "com.darkz94.idlerpg",
+  "appName": "Idle RPG",
+  "webDir": "www",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
