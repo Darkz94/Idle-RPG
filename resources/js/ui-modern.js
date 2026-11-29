@@ -35,7 +35,7 @@
       apply();
       persist();
     });
-    footer.appendChild(toggle);
+    footer.insertBefore(toggle, document.getElementById("repo_link"));
 
     const navigation = document.createElement("nav");
     navigation.id = "ui_mobile_nav";

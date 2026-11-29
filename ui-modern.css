@@ -167,8 +167,9 @@ body:not(.ui-classic) #bottom_panel_div {
   align-items: center;
 }
 #ui_mode_toggle {
-  margin-left: auto;
-  margin-right: 12px;
+  margin: 0 8px;
+  flex: 0 0 auto;
+  align-self: center;
   border: 1px solid #b38f52;
   border-radius: 6px;
   background: #26384b;
@@ -385,4 +386,37 @@ body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="mythical"] {
 @media (max-width: 390px) {
   body:not(.ui-classic) #ui_inventory_match_count { flex-basis: 39px; font-size: 10px; }
   body:not(.ui-classic) #ui_inventory_quality { flex-basis: 92px; }
+}
+
+
+/* Shared footer: keep the theme switch and original links in separate flex slots. */
+#bottom_panel_div {
+  box-sizing: border-box;
+  align-items: center;
+  gap: 3px;
+  padding-right: 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#bottom_panel_div > * { flex-shrink: 0; }
+#bottom_panel_div > .repo_link,
+#bottom_panel_div > .financial_link {
+  position: static;
+  right: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+}
+#bottom_panel_div > .repo_link { margin-left: auto; }
+#bottom_panel_div > .repo_link img,
+#bottom_panel_div > .financial_link img {
+  display: block;
+  max-height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+#bottom_panel_div > #ui_mode_toggle {
+  margin: 0 8px;
+  flex-shrink: 0;
+  align-self: center;
 }
