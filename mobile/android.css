@@ -133,7 +133,9 @@ body.ui-classic #bottom_panel_div {
   right: 3vw;
   left: auto;
   box-sizing: border-box;
-  max-width: 34vw;
+  max-width: 48vw;
+  max-height: 27dvh;
+  overflow: auto;
   padding: 7px;
   font-size: 13px;
 }

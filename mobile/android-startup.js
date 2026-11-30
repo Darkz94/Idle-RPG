@@ -1,10 +1,21 @@
-/* Android startup guard: the shared Modern CSS can reveal Play before the game
-   attaches its handlers. Only show Play after the engine's fade_in readiness
-   marker. If initialization stalls, expose a clear reload action instead. */
+/* Android startup guard and diagnostics. Do not show Play until the game marks
+   the control ready. If initialization stalls, expose useful startup details. */
 (() => {
   "use strict";
 
   const timeoutMs = 20000;
+  const startupErrors = [];
+  const describe = (value) => String(value ?? "unknown error").replace(/\s+/g, " ").slice(0, 180);
+
+  window.addEventListener("error", (event) => {
+    const detail = event instanceof ErrorEvent
+      ? `${event.message || "JavaScript error"}${event.filename ? ` (${event.filename.split("/").pop()}:${event.lineno || 0})` : ""}`
+      : `Could not load ${event.target?.src || event.target?.href || event.target?.tagName || "page resource"}`;
+    startupErrors.push(describe(detail));
+  }, true);
+  window.addEventListener("unhandledrejection", (event) => {
+    startupErrors.push(describe(`Startup promise: ${event.reason?.message || event.reason}`));
+  });
 
   function waitForControls() {
     const button = document.getElementById("loading_screen_play_button");
@@ -22,7 +33,11 @@
       timedOut = true;
       status.classList.remove("loading_screen_status_good");
       status.classList.add("loading_screen_status_warnings");
-      status.textContent = "The game did not finish loading. Tap RELOAD to try again.";
+      const progress = document.getElementById("loading_screen_loading_progress")?.textContent?.trim();
+      const bundle = document.querySelector('script[src*="dist/bundle.js"]');
+      const diagnostic = startupErrors[0]
+        || `No startup progress (page ${document.readyState}; ${progress ? `last step: ${progress}` : "game bundle did not report a loading step"}; game API ${typeof window.run === "function" ? "available" : "not loaded"}; bundle ${bundle ? "present" : "missing"}).`;
+      status.textContent = `Startup stopped: ${diagnostic} Tap RELOAD to retry.`;
       button.textContent = "RELOAD";
       button.setAttribute("aria-label", "Reload game");
       button.classList.remove("none_display");
