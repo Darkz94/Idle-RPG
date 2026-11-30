@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12216)
+Total output lines: 397
+
 Warning: truncated output (original token count: 12725)
 Total output lines: 407
 
@@ -250,12 +253,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 - Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
 - Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing import and local storage schema are retained. Browser and app saves are separate. No extra offline progression.
-- GitHub Actions builds a signed debug APK on relevant main pushes and manual dispatch. Checks APK signature, package ID and manifes…725 tokens truncated… One-time debug-to-release migration may require export, uninstall, install and import.
-- Source JS syntax and repository change scope verified; CI metadata fixtures added but not yet executed here. Native compilation, signed release and end-to-end device tests are pending. Next: user completes secure setup; confirm first release and in-place update before treating auto-updates as validated.
-
-### First-release signing setup repair
-
-- Windows PowerShell treated `gh release view` returning `release not found` as a terminating error before secrets upload. The script now uses a successful JSON release-list query: an empty list permits first-time setup, while an existing release still requires signer continuity. Authentication/API failures abort. The repaired setup succeeded with the existing local keystore, and Android build 4 was permanently signed and published from d44bbbcc. Reuse the same backed-up keystore forever; do not create a replacement.
+- GitHub Actions builds a signed debug APK on relev…216 tokens truncated…e repaired setup succeeded with the existing local keystore, and Android build 4 was permanently signed and published from d44bbbcc. Reuse the same backed-up keystore forever; do not create a replacement.
 
 ### Android landscape viewport sizing — a573a2c6
 
@@ -388,9 +386,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - **Pending:** Colette to check readability, inventory scrolling and save retention in both landscape orientations. Physical-device validation remains outstanding.
 - **Next priority:** Review signed build 25 on the phone and adjust from device feedback before beginning the separate Modern redesign.
 
-### Android Classic landscape reflow — build 26 in progress
+### Android Classic landscape reflow — build 26
 
-- **Status:** Implementation in progress; not yet pushed or released.
-- Android Classic now allocates more fixed-canvas width to Hero/Inventory and item rows use 19 px text with larger touch targets. Inventory sort and category controls are laid out in separate grid rows to prevent overlap.
-- The message log is being converted into a compact collapsed drawer. A labeled, keyboard/touch accessible toggle will reveal the existing message list and category filters without changing their actions.
-- Changes are scoped to Android staging and `body.ui-classic`; the browser Modern interface and game data/actions remain unchanged. Device review in both landscape orientations and save retention will remain pending until the APK is installed.
+- **Status:** Shipped in signed Android build 26. Commit `36879fe6aaa28dc70f2680eeec36ef8adf15c3c3`; CI run `46427766033` passed; release tag `android-26`.
+- Android Classic now gives Hero/Inventory a 620 px canvas lane (previously 500 px), increases inventory item text to 19 px with larger touch targets, and lays sorting and category filters out in dedicated grid rows. The message log starts as a compact “Messages +” drawer and expands to show the existing log and category filters. The Android Classic canvas fit uses the wider 1800 px composition, with scaling still constrained by the phone's available landscape width and height.
+- Changes are scoped to Android staging and `body.ui-classic`; browser Modern UI, game data, saves and existing actions remain unchanged. `mobile/stage-web.mjs` advances Android asset cache keys to v11/v3.
+- **Verification:** `npm run prepare:web` passed and CI `npm test` passed 10/10. CI also built and verified the signed APK package, landscape orientation, permanent signing certificate, release metadata and checksum. APK SHA-256: `72dc8fe5278d4b11b394f93516edee7b254dc5aa2d9125b6459ea2f443bfa43e`. APK: https://github.com/Darkz94/Idle-RPG/releases/download/android-26/Idle-RPG-Android-v0.5.5.30-android.26.apk.
+- **Pending:** Check build 26 on the phone in both landscape orientations. Confirm the inventory controls are readable, scroll works, the Messages drawer opens and closes, and the existing save remains. Physical-device validation is not complete.
