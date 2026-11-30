@@ -167,3 +167,207 @@ body:not(.ui-classic) {
   #loading_screen_version_info { top: 75dvh; }
   #loading_screen_status { top: 70dvh; }
 }
+
+/* Android Modern UI readability pass. Keep the outer dashboard panels fixed;
+   add room only to the compact text rows, tabs and controls. Classic UI is
+   intentionally excluded so its original native layout remains unchanged. */
+body:not(.ui-classic) #main_content {
+  font-size: 17px;
+}
+
+body:not(.ui-classic) #basic_character_info_div {
+  height: 176px;
+}
+
+body:not(.ui-classic) #main_content :is(
+  #character_level_div,
+  #character_stats_div .stat_name,
+  #character_stats_div .stat_value,
+  #character_xp_value,
+  #character_stamina_value,
+  #character_mana_value,
+  #character_health_value,
+  #effects_div,
+  #time_div,
+  #weather_div,
+  #location_description_div,
+  #location_actions_div,
+  #combat_div,
+  #inventory_sorting_div > div,
+  #inventory_control_div > div,
+  #inventory_content_div .inventory_item_control,
+  #inventory_content_div .equipped_item_control,
+  #inventory_content_div .item_name,
+  #inventory_content_div .item_additional_content,
+  #inventory_content_div .item_value,
+  #inventory_content_div .item_use_button,
+  #inventory_content_div .equip_item_button,
+  #inventory_content_div .unequip_item_button,
+  #journal_control_div .journal_control_button,
+  #quest_hiding_div,
+  #skill_hiding_div,
+  #skill_sorting_buttons > div,
+  #skill_and_stance_control_div > div,
+  #skill_list .skill_bar_text,
+  #skill_list,
+  #message_box_div,
+  #message_controls > div
+) {
+  font-size: 15px;
+}
+
+body:not(.ui-classic) #character_stats_div .stat_slot_div {
+  height: 32px;
+}
+
+body:not(.ui-classic) #character_level_div {
+  min-height: 32px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+body:not(.ui-classic) :is(
+  #character_xp_div,
+  #character_stamina_div,
+  #character_mana_div,
+  #character_health_div,
+  #character_xp_bar_max,
+  #character_stamina_bar_max,
+  #character_mana_bar_max,
+  #character_healthbar_max,
+  #character_xp_value,
+  #character_stamina_value,
+  #character_mana_value,
+  #character_health_value
+) {
+  height: 22px;
+}
+
+body:not(.ui-classic) :is(
+  #character_xp_value,
+  #character_stamina_value,
+  #character_mana_value,
+  #character_health_value
+) {
+  line-height: 22px;
+}
+
+body:not(.ui-classic) #time_and_weather_div {
+  min-height: 44px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+body:not(.ui-classic) #location_description_div {
+  line-height: 1.5;
+}
+
+body:not(.ui-classic) #inventory_content_div .inventory_item_control,
+body:not(.ui-classic) #inventory_content_div .equipped_item_control {
+  min-height: 44px;
+  line-height: 1.35;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+body:not(.ui-classic) #inventory_content_div {
+  height: calc(100% - 147px);
+}
+
+body:not(.ui-classic) #inventory_sorting_div {
+  bottom: 44px;
+}
+
+body:not(.ui-classic) #ui_inventory_toolbar {
+  min-height: 40px;
+}
+
+body:not(.ui-classic) #ui_inventory_search,
+body:not(.ui-classic) #ui_inventory_quality {
+  height: 34px;
+  font-size: 14px;
+}
+
+body:not(.ui-classic) #ui_inventory_match_count {
+  font-size: 13px;
+}
+
+body:not(.ui-classic) #inventory_sorting_div > div,
+body:not(.ui-classic) #inventory_control_div > div,
+body:not(.ui-classic) #journal_control_div .journal_control_button,
+body:not(.ui-classic) #skill_sorting_buttons > div,
+body:not(.ui-classic) #skill_and_stance_control_div > div,
+body:not(.ui-classic) #message_controls > div,
+body:not(.ui-classic) #ui_mobile_nav button {
+  min-height: 36px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+body:not(.ui-classic) #journal_control_div {
+  min-height: 44px;
+}
+
+body:not(.ui-classic) #journal_content_div {
+  height: calc(100% - 45px);
+}
+
+body:not(.ui-classic) #skill_hiding_div,
+body:not(.ui-classic) #quest_hiding_div {
+  min-height: 32px;
+  line-height: 1.35;
+}
+
+body:not(.ui-classic) #skill_list_div,
+body:not(.ui-classic) #stance_list_div,
+body:not(.ui-classic) #magic_list_div {
+  height: calc(100% - 42px);
+}
+
+body:not(.ui-classic) #skill_list {
+  height: calc(100% - 44px);
+}
+
+body:not(.ui-classic) #skill_list .skill_bar_text {
+  min-height: 34px;
+  padding: 7px 6px;
+}
+
+body:not(.ui-classic) #character_control_div {
+  min-height: 39px;
+}
+
+body:not(.ui-classic) #inventory_control_div {
+  height: 38px;
+}
+
+body:not(.ui-classic) #message_controls > div,
+body:not(.ui-classic) #location_actions_div button,
+body:not(.ui-classic) #combat_div button,
+body:not(.ui-classic) #combat_div [role="button"] {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  body:not(.ui-classic) #ui_mobile_nav button {
+    min-height: 48px;
+    font-size: clamp(13px, 3.2vw, 16px);
+  }
+
+  body:not(.ui-classic) #basic_character_info_div {
+    height: 176px;
+  }
+
+  body:not(.ui-classic) #inventory_content_div {
+    height: calc(100% - 147px);
+  }
+
+  body:not(.ui-classic) #inventory_sorting_div {
+    bottom: 44px;
+  }
+
+  body:not(.ui-classic) #message_box_div {
+    height: calc(100% - 70px);
+  }
+}

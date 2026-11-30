@@ -35,7 +35,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=3/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=4/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
@@ -61,4 +61,15 @@ test("Classic Android uses layout zoom so dynamic skill rows remain visible",()=
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
  assert.match(css,/body\.ui-classic #main_content[\s\S]*zoom: var\(--android-classic-scale/);
  assert.doesNotMatch(css,/body\.ui-classic #main_content[\s\S]*transform: scale\(var\(--android-classic-scale/);
+});
+
+test("Android typography grows only Modern UI text and compact controls",()=>{
+ const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
+ const readability=css.split("/* Android Modern UI readability pass.").at(-1);
+ assert.match(css,/body:not\(\.ui-classic\) #main_content\s*\{\s*font-size: 17px;/);
+ assert.match(css,/body:not\(\.ui-classic\) #inventory_content_div \.inventory_item_control[\s\S]*min-height: 44px/);
+ assert.match(css,/body:not\(\.ui-classic\) #character_stats_div \.stat_slot_div\s*\{\s*height: 32px/);
+ assert.match(css,/body:not\(\.ui-classic\) #skill_list \.skill_bar_text\s*\{\s*min-height: 34px/);
+ assert.doesNotMatch(css,/body\.ui-classic[^}]*font-size:/);
+ assert.doesNotMatch(readability,/body:not\(\.ui-classic\) #(?:journal_div|skills_and_stances_div|message_log_div)\s*\{[^}]*height:/);
 });
