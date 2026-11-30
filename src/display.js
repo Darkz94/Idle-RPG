@@ -2337,12 +2337,7 @@ function create_location_choices({location, category, is_combat = false}) {
                     job_tooltip_content = `Available from ${location.activities[key].availability_time.start} to ${location.activities[key].availability_time.end} <br>`;
                 }
                 if(location.activities[key].availability_seasons) {
-                    if(location.activities[key].availability_seasons.length === 3) {
-                        const unavailable_seasons = seasons.filter(x => !location.activities[key].availability_seasons.includes(x));
-                        job_tooltip_content += `Not available during ${unavailable_seasons.toString().replaceAll(",",", ")} <br>`;
-                    } else {
-                        job_tooltip_content += `Available during ${location.activities[key].availability_seasons.toString().replaceAll(",",", ")} <br>`;
-                    }
+                    job_tooltip_content += `Available during ${location.activities[key].availability_seasons.toString().replaceAll(",",", ")} <br>`;
                 }
             }
             const {gathering_time_needed} =  location.activities[key].getActivityEfficiency();
@@ -2373,12 +2368,7 @@ function create_location_choices({location, category, is_combat = false}) {
             if(location.activities[key].availability_seasons) {
                 const activity_tooltip = document.createElement("div");
                 activity_tooltip.classList.add("job_tooltip");
-                if(location.activities[key].availability_seasons.length === 3) {
-                    const unavailable_seasons = seasons.filter(x => !location.activities[key].availability_seasons.includes(x));
-                    insert_HTML(activity_tooltip, `Not available during ${unavailable_seasons.toString().replaceAll(",",", ")} <br>`);
-                } else {
-                    insert_HTML(activity_tooltip, `Available during ${location.activities[key].availability_seasons.toString().replaceAll(",",", ")} <br>`);
-                }
+                insert_HTML(activity_tooltip, `Available during ${location.activities[key].availability_seasons.toString().replaceAll(",",", ")} <br>`);
                 activity_div.appendChild(activity_tooltip);
             }
 
@@ -3446,12 +3436,12 @@ function create_gathering_tooltip(location_activity) {
 
     //TODO mayhap extract to its own method
     if(location_activity.availability_seasons) {
-        if(location_activity.availability_seasons.length === 3) {
-            const unavailable_seasons = seasons.filter(x => !location_activity.availability_seasons.includes(x));
-            tooltip_content += `Not available during ${unavailable_seasons.join(", ")} <br>`;
-        } else {
-            tooltip_content += `Available during ${location_activity.availability_seasons.join(", ")} <br>`;
-        }
+        tooltip_content += `Available during ${location_activity.availability_seasons.join(", ")} <br>`;
+    }
+
+    const required_tool_type = activities[location_activity.activity_name].required_tool_type;
+    if(required_tool_type) {
+        tooltip_content += `Requires an equipped ${required_tool_type.replaceAll("_", " ")} <br>`;
     }
 
     for(let i = 0; i < activities[location_activity.activity_name].base_skills_names.length; i++) {
