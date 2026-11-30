@@ -50,6 +50,60 @@ function installAndroidLayout() {
   installMessageDrawer();
   document.addEventListener("DOMContentLoaded", installMessageDrawer, {once:true});
 
+  // Desktop hover handlers place tooltips from mousemove events. Android taps
+  // can arrive without mousemove, leaving those fixed overlays at (0, 0).
+  // After the WebView applies its sticky :hover state, move the active tooltip
+  // beside the touch and clamp it to the visible screen.
+  const tooltipSelector = [
+    ".item_tooltip", ".job_tooltip", ".location_tooltip", ".recipe_tooltip",
+    ".race_choice_tooltip", ".stat_tooltip", ".character_bar_tooltip",
+    ".skill_tooltip", ".stance_tooltip", ".location_type_tooltip",
+    ".bestiary_entry_tooltip", ".anthology_entry_tooltip",
+    ".active_effect_tooltip", "#effects_tooltip", "#export_button_tooltip",
+  ].join(",");
+
+  document.addEventListener("touchstart", (event) => {
+    const touch = event.changedTouches?.[0];
+    if (!touch) return;
+    const x = touch.clientX;
+    const y = touch.clientY;
+
+    window.setTimeout(() => {
+      const active = [...document.querySelectorAll(tooltipSelector)].filter((tooltip) => {
+        const style = getComputedStyle(tooltip);
+        return style.display !== "none" && style.visibility !== "hidden";
+      });
+      if (!active.length) return;
+
+      const target = document.elementFromPoint(x, y) || event.target;
+      const tooltip = active.find((candidate) => candidate.parentElement?.contains(target))
+        || active.sort((a, b) => Number(getComputedStyle(b).zIndex || 0) - Number(getComputedStyle(a).zIndex || 0))[0];
+      if (!tooltip) return;
+
+      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const viewportHeight = window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight;
+      const gutter = 10;
+      tooltip.style.position = "fixed";
+      tooltip.style.boxSizing = "border-box";
+      tooltip.style.maxWidth = `${Math.max(120, viewportWidth - gutter * 2)}px`;
+      tooltip.style.maxHeight = `${Math.max(80, Math.floor(viewportHeight * 0.58))}px`;
+      tooltip.style.overflow = "auto";
+      tooltip.style.zIndex = "3000";
+
+      const width = Math.min(tooltip.getBoundingClientRect().width || tooltip.scrollWidth, viewportWidth - gutter * 2);
+      const height = Math.min(tooltip.getBoundingClientRect().height || tooltip.scrollHeight, viewportHeight - gutter * 2);
+      let left = x + 14;
+      if (left + width > viewportWidth - gutter) left = x - width - 14;
+      left = Math.max(gutter, Math.min(left, viewportWidth - width - gutter));
+
+      let top = y + 14;
+      if (top + height > viewportHeight - gutter) top = y - height - 14;
+      top = Math.max(gutter, Math.min(top, viewportHeight - height - gutter));
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }, 32);
+  }, {passive:true});
+
   const fit = () => {
     const width = root.clientWidth || window.innerWidth;
     const height = window.visualViewport?.height || root.clientHeight || window.innerHeight;

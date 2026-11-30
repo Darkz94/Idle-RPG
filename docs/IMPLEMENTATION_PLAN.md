@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12206)
+Total output lines: 401
+
 Warning: truncated output (original token count: 12216)
 Total output lines: 397
 
@@ -252,13 +255,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 ### Landscape-only Android delivery — b9e366b
 
 - Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
-- Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing import and local storage schema are retained. Browser and app saves are separate. No extra offline progression.
-- GitHub Actions builds a signed debug APK on relev…216 tokens truncated…e repaired setup succeeded with the existing local keystore, and Android build 4 was permanently signed and published from d44bbbcc. Reuse the same backed-up keystore forever; do not create a replacement.
-
-### Android landscape viewport sizing — a573a2c6
-
-- A 1536 x 692 device screenshot of Android build 4 showed the fixed 950 px loading title enlarged and cropped because the high-density landscape WebView was laying out the page at phone width. Lower loading controls were also positioned outside the short landscape viewport.
-- Android staging now replaces only the APK copy of the viewport with a 1024 px logical width, loads a dedicated `mobile/android.css`, and enables WebView wide-viewport overview fitting. The Android-only stylesheet scales and repositions the loading title, author, progress, status and play controls and reduces the footer to 44 px. The repository browser `index.html`, browser viewport, Classic appearance, game engine, saves, stats and formulas are unchanged.
+- Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing import and local storage schema are retained. Browser and app saves are separate. …206 tokens truncated…ting. The Android-only stylesheet scales and repositions the loading title, author, progress, status and play controls and reduces the footer to 44 px. The repository browser `index.html`, browser viewport, Classic appearance, game engine, saves, stats and formulas are unchanged.
 - Verification passed: all three Node packaging/update tests; full `npm run prepare:web`; exact staged viewport, Android stylesheet, native scripts and local font checks; Capacitor Android generation/sync; copied Java source and `sensorLandscape` manifest inspection. CI run 46307879326 then compiled, signed and verified Android build 5 and published the APK, checksum and update metadata.
 - Device screenshots confirmed the loading-size correction. They also showed Android's status bar over the Modern tab row and the Classic fixed-width dashboard extending past the right edge. Those remaining problems are addressed separately in de51ba55.
 
@@ -393,3 +390,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Changes are scoped to Android staging and `body.ui-classic`; browser Modern UI, game data, saves and existing actions remain unchanged. `mobile/stage-web.mjs` advances Android asset cache keys to v11/v3.
 - **Verification:** `npm run prepare:web` passed and CI `npm test` passed 10/10. CI also built and verified the signed APK package, landscape orientation, permanent signing certificate, release metadata and checksum. APK SHA-256: `72dc8fe5278d4b11b394f93516edee7b254dc5aa2d9125b6459ea2f443bfa43e`. APK: https://github.com/Darkz94/Idle-RPG/releases/download/android-26/Idle-RPG-Android-v0.5.5.30-android.26.apk.
 - **Pending:** Check build 26 on the phone in both landscape orientations. Confirm the inventory controls are readable, scroll works, the Messages drawer opens and closes, and the existing save remains. Physical-device validation is not complete.
+
+### Android touch pop-up positioning — build 27 in progress
+
+- **Status:** Implementation in progress; release pending.
+- Android touch events now reposition the visible tooltip near the touched control instead of relying on desktop `mousemove` state. The active popup is clamped inside the visible viewport, with a maximum height and scrolling for long details. The selector covers item, equipment, activity, location, recipe, skill, stance, stat, bestiary, effects and export tooltips.
+- The change is Android-only. Existing popup contents and game actions are unchanged; browser behavior remains unchanged. Local staging and 11/11 package tests passed. Signed CI build and physical-device review are pending.

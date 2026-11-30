@@ -40,7 +40,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=3/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=4/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
  assert.equal(readFileSync(join(out,"android-startup.js"),"utf8"),"startup guard");
@@ -94,6 +94,15 @@ test("Android message panel has an accessible collapsed drawer toggle",()=>{
  assert.match(layout,/android_message_toggle/);
  assert.match(layout,/aria-expanded/);
  assert.match(layout,/android-log-collapsed/);
+});
+
+test("Android touch popups are moved beside the touch and clamped to the viewport",()=>{
+ const layout=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android-layout.mjs"),"utf8");
+ assert.match(layout,/document\.addEventListener\("touchstart"/);
+ assert.match(layout,/tooltipSelector/);
+ assert.match(layout,/viewportWidth - width - gutter/);
+ assert.match(layout,/viewportHeight - height - gutter/);
+ assert.match(layout,/tooltip\.style\.maxHeight/);
 });
 
 test("Android update checks remain available in Classic UI",()=>{
