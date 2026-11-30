@@ -36,7 +36,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=6/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=7/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
@@ -83,6 +83,7 @@ test("Android Play stays hidden until ready and offers a reload if startup stall
  const startup=readFileSync(join(dir,"..","android-startup.js"),"utf8");
  assert.match(css,/#loading_screen_play_button:not\(\.fade_in\)[\s\S]*display: none !important/);
  assert.match(css,/#loading_screen_play_button\.fade_in[\s\S]*touch-action: manipulation/);
+ assert.match(css,/#loading_screen\[style\*="visibility: hidden"\] #loading_screen_play_button[\s\S]*visibility: hidden !important/);
  assert.match(startup,/const timeoutMs = 20000/);
  assert.match(startup,/Startup stopped:/);
  assert.match(startup,/unhandledrejection/);

@@ -118,6 +118,16 @@ body.ui-classic #bottom_panel_div {
   -webkit-tap-highlight-color: rgba(229, 221, 204, .28);
 }
 
+/* The shared Modern stylesheet forces this button visible. Once the game hides
+   its loading screen, suppress the child button as well so it cannot float over
+   the live game panels. */
+#loading_screen[style*="visibility: hidden"] #loading_screen_play_button {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 #loading_screen_version_info {
   position: fixed;
   top: 77dvh;
