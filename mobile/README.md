@@ -6,7 +6,7 @@ The APK bundles the existing compiled game, assets, Modern and Classic UI and lo
 
 ## Build / download
 
-GitHub Actions > Build Android APK > Run workflow, or push a game asset change to main. Download the Idle-RPG-Android-APK artifact ZIP after a successful build, extract Idle-RPG-Android.apk and install it. A GitHub sign-in may be required. Android may require allowing installs from your file manager. Check the SHA256SUMS.txt. Before permanent signing is configured, test APK only. After signing is configured, verified release APKs also appear in GitHub Releases. No Play Store distribution.
+GitHub Actions > Build Android APK > Run workflow, or push a game asset change to main. Download the Idle-RPG-Android-APK artifact ZIP after a successful build; its APK filename includes the app version and Android build number, for example `Idle-RPG-Android-v0.5.5.30-android.21.apk`. Check the SHA256SUMS.txt. Before permanent signing is configured, test APK only. After signing is configured, verified versioned APK releases also appear in GitHub Releases. No Play Store distribution.
 
 Local build from mobile/: npm install; npm test; npm run prepare:web; npx cap add android (first time); npm run android:sync; cd android; ./gradlew assembleDebug. Do not commit generated native project, www, build outputs or signing keys. Exact top-level dependency versions are fixed; CI includes its resolved lockfile with each artifact (lockfile not yet committed).
 

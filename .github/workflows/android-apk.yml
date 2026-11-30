@@ -98,6 +98,7 @@ jobs:
             ./gradlew assembleDebug --no-daemon
           fi
       - name: Prepare APK output
+        id: apk
         env:
           RELEASE: ${{ steps.signing.outputs.release }}
           KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
@@ -110,23 +111,32 @@ jobs:
           else
             cp android/app/build/outputs/apk/debug/app-debug.apk output/Idle-RPG-Android.apk
           fi
+          version_name=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging output/Idle-RPG-Android.apk | sed -n "s/^package: .* versionName='\([^']*\)'.*/\1/p")
+          [[ "$version_name" =~ ^[0-9.]+-android\.[0-9]+$ ]]
+          apk_name="Idle-RPG-Android-v${version_name}.apk"
+          mv output/Idle-RPG-Android.apk "output/$apk_name"
+          echo "apk_name=$apk_name" >> "$GITHUB_OUTPUT"
       - name: Verify APK
+        env:
+          APK_NAME: ${{ steps.apk.outputs.apk_name }}
         run: |
           mkdir -p output
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs output/Idle-RPG-Android.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging output/Idle-RPG-Android.apk | grep -F "package: name='com.darkz94.idlerpg'"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree output/Idle-RPG-Android.apk AndroidManifest.xml | grep -E 'screenOrientation.*0x6$'
-          (cd output && sha256sum Idle-RPG-Android.apk > SHA256SUMS.txt)
+          test -n "$APK_NAME"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "output/$APK_NAME"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "output/$APK_NAME" | grep -F "package: name='com.darkz94.idlerpg'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "output/$APK_NAME" AndroidManifest.xml | grep -E 'screenOrientation.*0x6$'
+          (cd output && sha256sum "$APK_NAME" > SHA256SUMS.txt)
           cp package-lock.json output/build-package-lock.json
       - name: Create verified release metadata
         if: steps.signing.outputs.release == 'true'
         env:
           CERT_SHA256: ${{ secrets.ANDROID_RELEASE_CERT_SHA256 }}
+          APK_NAME: ${{ steps.apk.outputs.apk_name }}
         run: |
           set -euo pipefail
-          actual=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs output/Idle-RPG-Android.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          actual=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "output/$APK_NAME" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
           test "$actual" = "$CERT_SHA256"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging output/Idle-RPG-Android.apk > "$RUNNER_TEMP/idle-rpg-badging.txt"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "output/$APK_NAME" > "$RUNNER_TEMP/idle-rpg-badging.txt"
           node release-metadata.mjs "$RUNNER_TEMP/idle-rpg-badging.txt"
       - name: Remove temporary signing material
         if: always()
@@ -161,4 +171,7 @@ jobs:
             gh release download --repo "$GITHUB_REPOSITORY" --pattern idle-rpg-update.json --dir "$RUNNER_TEMP/previous-release"
             python -c 'import json,sys; old,new=(json.load(open(p)) for p in sys.argv[1:]); assert old["certificateSha256"]==new["certificateSha256"], "Signing key changed"; assert old["versionCode"]<new["versionCode"], "Release is not newer"' "$RUNNER_TEMP/previous-release/idle-rpg-update.json" idle-rpg-update.json
           fi
-          gh release create "$tag" Idle-RPG-Android.apk idle-rpg-update.json SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Idle RPG Android build $GITHUB_RUN_NUMBER" --notes "Permanently signed landscape Android build. Install over your existing permanently signed copy. Back up your save before updating." --latest
+          apk_name=$(python -c 'import json; print(json.load(open("idle-rpg-update.json"))["apkFileName"])')
+          test -f "$apk_name"
+          cp "$apk_name" Idle-RPG-Android.apk
+          gh release create "$tag" "$apk_name" Idle-RPG-Android.apk idle-rpg-update.json SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Idle RPG Android build $GITHUB_RUN_NUMBER" --notes "Permanently signed landscape Android build. Install over your existing permanently signed copy. Back up your save before updating." --latest

@@ -56,9 +56,12 @@ public class IdleRpgUpdater extends Plugin {
         }finally{c.disconnect();}
         JSONObject m=new JSONObject(new String(out.toByteArray(),StandardCharsets.UTF_8));
         long v=m.getLong("versionCode"),size=m.getLong("size");
+        String versionName=m.getString("versionName");
+        String apkFileName=m.getString("apkFileName");
         if(m.getInt("schema")!=1||!APP.equals(m.getString("packageId"))||v<1||v>2100000000||size<1||size>MAX||
           !m.getString("sha256").matches("[a-f0-9]{64}")||!m.getString("certificateSha256").matches("[a-f0-9]{64}")||
-          !m.getString("versionName").matches("[0-9.]+-android\\."+v))throw new IOException("Invalid manifest");
+          !versionName.matches("[0-9.]+-android\\."+v)||
+          !apkFileName.equals("Idle-RPG-Android-v"+versionName+".apk"))throw new IOException("Invalid manifest");
         return m;
     }
     @PluginMethod public void check(PluginCall call){
@@ -86,7 +89,7 @@ public class IdleRpgUpdater extends Plugin {
                 File dir=new File(getContext().getCacheDir(),"apk-updates");
                 if(!dir.isDirectory()&&!dir.mkdirs())throw new IOException("Cache unavailable");
                 file=new File(dir,"update.apk");MessageDigest digest=MessageDigest.getInstance("SHA-256");
-                HttpURLConnection c=open(REPO+"download/android-"+v+"/Idle-RPG-Android.apk");
+                HttpURLConnection c=open(REPO+"download/android-"+v+"/"+m.getString("apkFileName"));
                 long total=0;int previous=-1;
                 try(InputStream in=c.getInputStream();FileOutputStream out=new FileOutputStream(file)){
                     byte[] b=new byte[32768];int n;
