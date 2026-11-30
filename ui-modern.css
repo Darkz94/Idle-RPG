@@ -420,3 +420,24 @@ body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="mythical"] {
   flex-shrink: 0;
   align-self: center;
 }
+
+
+/* Loading screen recovery: keep Play visible on browser sizes where the original
+   fixed-position control can be placed behind the status panel. */
+#loading_screen_play_button {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: fixed !important;
+  z-index: 1000;
+  left: 50%;
+  top: clamp(520px, 65vh, 660px);
+  transform: translateX(-50%);
+  color: #e5ddcc;
+  background: rgba(34, 49, 67, .92);
+  cursor: pointer;
+  pointer-events: auto;
+}
+@media (max-height: 760px) {
+  #loading_screen_play_button { top: 520px; }
+}
