@@ -19,7 +19,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  const root=mkdtempSync(join(tmpdir(),"idle-rpg-")),out=join(root,"mobile","www"),icons=join(root,"mobile","icons");
  const put=(p,v="test")=>{mkdirSync(dirname(p),{recursive:true});writeFileSync(p,v)};
  try{
- const original='<head><link href="https://fonts.googleapis.com/icon?family=Material+Icons"></head>';
+ const original='<head><link href="https://fonts.googleapis.com/icon?family=Material+Icons"><script src="resources/js/ui-modern.js?v=2" defer></script></head><body onload = "prepareGame()"></body>';
  const viewport='<meta name="viewport" content="width=device-width, initial-scale=1">';
  const source=original.replace("<head>","<head>"+viewport);
  put(join(root,"index.html"),source);
@@ -36,7 +36,9 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=8/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=9/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
+ assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
@@ -66,27 +68,17 @@ test("Classic Android uses layout zoom so dynamic skill rows remain visible",()=
  assert.doesNotMatch(css,/body\.ui-classic #main_content[\s\S]*transform: scale\(var\(--android-classic-scale/);
 });
 
-test("Android typography grows only Modern UI text and compact controls",()=>{
+test("Android package uses Classic styling and retains the original fitted canvas",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
- const readability=css.split("/* Android Modern UI readability pass.").at(-1);
- assert.match(css,/body:not\(\.ui-classic\) #main_content\s*\{\s*font-size: 17px;/);
- assert.match(css,/body:not\(\.ui-classic\) #inventory_content_div \.inventory_item_control[\s\S]*min-height: 44px/);
- assert.match(css,/body:not\(\.ui-classic\) #character_stats_div \.stat_slot_div\s*\{\s*height: 32px/);
- assert.match(css,/body:not\(\.ui-classic\) #skill_list \.skill_bar_text\s*\{\s*min-height: 34px/);
- assert.doesNotMatch(css,/body\.ui-classic[^}]*font-size:/);
- assert.doesNotMatch(readability,/body:not\(\.ui-classic\) #(?:journal_div|skills_and_stances_div|message_log_div)\s*\{[^}]*height:/);
+ assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*zoom: var\(--android-classic-scale/);
+ assert.doesNotMatch(css,/body:not\(\.ui-classic\)/);
 });
 
-test("Android Modern Hero and inventory use the compact responsive layout",()=>{
- const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
- const compact=css.split("/* Compact Android Modern Hero/inventory layout.").at(-1);
- assert.match(css,/body:not\(\.ui-classic\) #basic_character_info_div\s*\{[\s\S]*height: 98px/);
- assert.match(css,/body:not\(\.ui-classic\) #character_xp_div \{ left: 8px; top: 29px; \}/);
- assert.match(css,/body:not\(\.ui-classic\) #character_stamina_div \{ right: 8px; top: 29px; \}/);
- assert.match(css,/body:not\(\.ui-classic\) #inventory_content_div \.inventory_item_control,[\s\S]*display: flex/);
- assert.match(css,/body:not\(\.ui-classic\) #inventory_content_div \.item_additional_content\s*\{[\s\S]*white-space: nowrap/);
- assert.match(css,/body:not\(\.ui-classic\) #bottom_panel_div \{ height: 40px; \}/);
- assert.doesNotMatch(compact,/body\.ui-classic/);
+test("Android update checks remain available in Classic UI",()=>{
+ const updater=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","native-update.mjs"),"utf8");
+ assert.doesNotMatch(updater,/body\.ui-classic #android_update_row/);
+ assert.doesNotMatch(updater,/!modern\(\)/);
+ assert.match(updater,/const show=\(\)=>\{if\(!dialog\.open\)/);
 });
 
 test("Android Play stays hidden until ready and offers a reload if startup stalls",()=>{

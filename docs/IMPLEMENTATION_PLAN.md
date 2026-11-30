@@ -376,11 +376,16 @@ Before implementation, review this file and the Word roadmap. For each developme
 - **Pending:** Colette's review of the local preview, especially on the phone in both landscape orientations. No regressions or rollbacks observed in this local browser review.
 - **Next priority:** Gather review feedback, adjust if needed, then decide separately whether to publish. Android packaging and release status are unchanged.
 
-### Android APK Modern layout integration — 30 November 2026
+### Android Modern layout — withdrawn from APK after player review
 
-- **Status:** Shipped in signed Android build 23 for phone testing. Source commit `dcd05e89dee48cf66fbfa3d9cf22fd8562b3ab16`; CI run `46413742580` passed; release tag `android-23`.
-- `mobile/android.css` now overrides the shared Modern layout for the APK: compact two-column status bars, compact Hero height allocation, internal inventory scrolling, aligned single-row item names/actions/prices, smaller toolbar and inventory controls, and a 40 px footer. Short landscape viewports have a tighter rule set. All additions are scoped to `body:not(.ui-classic)` so Classic Android sizing/controls retain their existing rules.
-- `mobile/stage-web.mjs` advances the Android CSS resource cache key from `v=7` to `v=8`; this is only an asset cache key, not the game/app/release version. The Android test now checks the staged key and Modern-only compact rules.
-- **Verification:** `npm run prepare:web` completed; staged `mobile/www` receives the current `ui-layout.css`, Android overrides and Android script. Local and CI `npm test` passed 8/8, including staging, landscape configuration, Classic preservation and compact Android Modern rules. CI built the release APK and verified package `com.darkz94.idlerpg`, landscape orientation, permanent signing certificate, metadata and checksum. APK SHA-256: `a79e484ab46ec8339ae05cae7e5c89216df549e44af0b8f6646f6b60f2459c1c`.
-- **Pending:** Colette to install and review on the phone in both landscape orientations, and confirm the existing save remains. Physical-device review and a save round trip have not been performed here. No game data, controls, actions, save origin or package identity changed.
-- **Next priority:** Test the signed build 23 APK from GitHub Releases. Android build code advanced through the existing release workflow; the game version remains `0.5.5.30` and gameplay data is unchanged.
+- The player reported that Modern in the Android APK hid the inventory and made scrolling unusable. The compact Android Modern layout from build 23 is withdrawn. Browser Modern remains available and is to be redesigned using the current Classic layout as its reference.
+- No game data, controls, actions, save origin, package identity or browser interface changes are part of the Classic APK restoration.
+
+### Android Classic-only APK restoration — 30 November 2026
+
+- **Status:** Source change implemented and package checks pass; signed APK build is pending.
+- Android staging now writes `ui-classic` on the staged body and omits the Modern UI navigation/bootstrap script. The Android stylesheet contains only the original Classic canvas fitting and loading-screen adjustments; Modern-specific compact/readability overrides were removed from the APK stylesheet. Browser source and browser Modern/Classic selection are unchanged.
+- The Android updater remains usable from Classic Settings and retains the same certificate, version, checksum and manual-install validation. Game engine, save origin, gameplay data and Android package identity are unchanged.
+- **Verification:** `npm run prepare:web` completed and staged the Android page with `class="ui-classic"` and without `resources/js/ui-modern.js`. `npm test` passed 8/8, including the Classic-only staging check, Classic viewport fitting, updater availability in Classic and APK metadata checks. `git diff --check` passed. Physical-device layout and save retention have not yet been checked.
+- **Pending:** Build and verify a signed Android APK, then test it on the phone in both landscape orientations and confirm inventory scrolling and the existing save.
+- **Next priority:** Publish the signed Classic-only APK for device review. After the APK is confirmed usable, redesign Modern separately from the Classic layout reference.
