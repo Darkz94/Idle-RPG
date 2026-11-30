@@ -784,3 +784,222 @@
   }
   body:not(.ui-classic) #message_box_div { height: calc(100% - 62px); }
 }
+
+/* Compact Modern dashboard for phone-sized viewports in either orientation.
+   Keep the original engine nodes and controls; Classic UI never receives these rules. */
+@media (max-width: 1100px) {
+  body:not(.ui-classic) { padding-bottom: 0; overflow-y: hidden; }
+  body:not(.ui-classic) #main_content {
+    height: calc(100dvh - 106px);
+    margin-top: 62px;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  body:not(.ui-classic) #global_content { height: 100%; min-height: 0; gap: 6px; }
+  body:not(.ui-classic) #basic_character_info_div {
+    height: 104px;
+    min-height: 104px;
+    padding: 4px 8px;
+  }
+  body:not(.ui-classic) #character_name_field {
+    top: 5px;
+    left: 50%;
+    width: min(48%, 220px);
+    height: 22px;
+    font-size: 14px;
+  }
+  body:not(.ui-classic) :is(#character_xp_div,#character_stamina_div,#character_mana_div,#character_health_div) {
+    position: absolute;
+    box-sizing: border-box;
+    width: calc(50% - 16px);
+    height: 21px;
+    margin: 0;
+  }
+  body:not(.ui-classic) #character_xp_div { left: 8px; top: 34px; }
+  body:not(.ui-classic) #character_stamina_div { right: 8px; top: 34px; }
+  body:not(.ui-classic) #character_mana_div { left: 8px; top: 63px; }
+  body:not(.ui-classic) #character_health_div { right: 8px; top: 63px; }
+  body:not(.ui-classic) :is(#character_xp_bar_max,#character_stamina_bar_max,#character_mana_bar_max,#character_healthbar_max) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 21px;
+    margin: 0;
+  }
+  body:not(.ui-classic) :is(#character_xp_value,#character_stamina_value,#character_mana_value,#character_health_value) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 21px;
+    line-height: 21px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  body:not(.ui-classic) #inventory_combat_switch_selection { flex: 0 0 40px; }
+  body:not(.ui-classic) #character_div {
+    flex: 0 0 auto;
+    height: min(24vh, 210px);
+    min-height: 165px;
+    max-height: none;
+  }
+  body:not(.ui-classic) #inventory_div {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 185px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  body:not(.ui-classic) #ui_inventory_toolbar {
+    top: 24px;
+    left: 5px;
+    right: 5px;
+    height: 31px;
+    gap: 3px;
+  }
+  body:not(.ui-classic) #ui_inventory_search,
+  body:not(.ui-classic) #ui_inventory_quality { height: 27px; padding-top: 3px; padding-bottom: 3px; }
+  body:not(.ui-classic) #ui_inventory_quality { flex: 0 1 104px; min-width: 72px; }
+  body:not(.ui-classic) #ui_inventory_match_count { flex-basis: 42px; font-size: 10px; }
+  body:not(.ui-classic) #ui_inventory_clear { flex-basis: 24px; height: 25px; }
+  body:not(.ui-classic) #inventory_content_div {
+    box-sizing: border-box;
+    height: calc(100% - 126px);
+    min-height: 30px;
+    margin-top: 35px;
+    padding: 2px 4px;
+    overflow: auto;
+  }
+  body:not(.ui-classic) #inventory_content_div .inventory_item_control,
+  body:not(.ui-classic) #inventory_content_div .equipped_item_control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+    margin: 2px 0;
+    padding: 3px 5px 3px 2px;
+    overflow: hidden;
+  }
+  body:not(.ui-classic) #inventory_content_div .inventory_item,
+  body:not(.ui-classic) #inventory_content_div .equipped_item {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    gap: 4px;
+    justify-content: flex-start;
+  }
+  body:not(.ui-classic) #inventory_content_div .inventory_item_control::before,
+  body:not(.ui-classic) #inventory_content_div .equipped_item_control::before {
+    box-sizing: border-box;
+    flex: 0 0 22px;
+    float: none;
+    width: 22px;
+    height: 24px;
+    margin: 0 2px 0 0;
+    font-size: 16px;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_fav_div { flex: 0 0 18px; }
+  body:not(.ui-classic) #inventory_content_div :is(.inventory_item_name,.equipped_item_name) {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_additional_content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    float: none;
+    width: auto;
+    flex: 0 0 auto;
+    max-width: min(42vw, 168px);
+    min-width: 0;
+    white-space: nowrap;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_value {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 38px;
+    padding-left: 4px;
+    font-size: 11px;
+  }
+  body:not(.ui-classic) #inventory_content_div :is(.item_use_button,.equip_item_button,.unequip_item_button) {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    float: none;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_auto_use_button {
+    flex: 0 0 auto;
+    height: auto;
+    width: auto;
+    padding: 1px 3px;
+    margin: 0;
+    float: none;
+    font-size: 10px;
+  }
+
+  body:not(.ui-classic) #bottom_panel_div {
+    height: 40px;
+    gap: 3px;
+    padding: 0 6px;
+  }
+  body:not(.ui-classic) #bottom_panel_div .sl_button {
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  body:not(.ui-classic) #bottom_panel_div .game_info { width: 34px; height: 34px; }
+  body:not(.ui-classic) #bottom_panel_div > #ui_mode_toggle { margin: 0 3px; padding: 5px 7px; font-size: 11px; }
+  body:not(.ui-classic) #bottom_panel_div > .repo_link img,
+  body:not(.ui-classic) #bottom_panel_div > .financial_link img { max-height: 26px; }
+}
+
+/* Landscape phones have limited vertical room; spend more of it on the item list. */
+@media (max-width: 1100px) and (orientation: landscape) {
+  body:not(.ui-classic) #main_content { height: calc(100dvh - 98px); margin-top: 58px; padding-bottom: 0; }
+  body:not(.ui-classic) #basic_character_info_div { height: 94px; min-height: 94px; }
+  body:not(.ui-classic) #character_xp_div,
+  body:not(.ui-classic) #character_stamina_div { top: 31px; }
+  body:not(.ui-classic) #character_mana_div,
+  body:not(.ui-classic) #character_health_div { top: 59px; }
+  body:not(.ui-classic) #inventory_combat_switch_selection { flex-basis: 36px; height: 36px; }
+  body:not(.ui-classic) #switch_to_inventory,
+  body:not(.ui-classic) #switch_to_combat { line-height: 34px; }
+  body:not(.ui-classic) #inventory_div { min-height: 170px; }
+}
+
+@media (max-width: 1100px) and (orientation: landscape) and (max-height: 500px) {
+  body:not(.ui-classic) #main_content { height: calc(100dvh - 82px); margin-top: 46px; }
+  body:not(.ui-classic) #basic_character_info_div { height: 78px; min-height: 78px; }
+  body:not(.ui-classic) #character_name_field { top: 3px; height: 19px; }
+  body:not(.ui-classic) #character_xp_div,
+  body:not(.ui-classic) #character_stamina_div { top: 26px; }
+  body:not(.ui-classic) #character_mana_div,
+  body:not(.ui-classic) #character_health_div { top: 51px; }
+  body:not(.ui-classic) #inventory_combat_switch_selection { flex-basis: 32px; height: 32px; }
+  body:not(.ui-classic) #character_div { height: 150px; min-height: 135px; }
+  body:not(.ui-classic) #switch_to_inventory,
+  body:not(.ui-classic) #switch_to_combat { line-height: 30px; }
+  body:not(.ui-classic) #inventory_div { min-height: 140px; }
+  body:not(.ui-classic) #inventory_sorting_div > div,
+  body:not(.ui-classic) #inventory_control_div > div { padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* The Modern theme keeps the opening Play control visible during startup; once
+   the engine hides its loading screen, remove that overlay from the live game. */
+body:not(.ui-classic) #loading_screen[style*="visibility: hidden"] #loading_screen_play_button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

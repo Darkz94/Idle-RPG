@@ -36,7 +36,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=7/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=8/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
@@ -75,6 +75,18 @@ test("Android typography grows only Modern UI text and compact controls",()=>{
  assert.match(css,/body:not\(\.ui-classic\) #skill_list \.skill_bar_text\s*\{\s*min-height: 34px/);
  assert.doesNotMatch(css,/body\.ui-classic[^}]*font-size:/);
  assert.doesNotMatch(readability,/body:not\(\.ui-classic\) #(?:journal_div|skills_and_stances_div|message_log_div)\s*\{[^}]*height:/);
+});
+
+test("Android Modern Hero and inventory use the compact responsive layout",()=>{
+ const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
+ const compact=css.split("/* Compact Android Modern Hero/inventory layout.").at(-1);
+ assert.match(css,/body:not\(\.ui-classic\) #basic_character_info_div\s*\{[\s\S]*height: 98px/);
+ assert.match(css,/body:not\(\.ui-classic\) #character_xp_div \{ left: 8px; top: 29px; \}/);
+ assert.match(css,/body:not\(\.ui-classic\) #character_stamina_div \{ right: 8px; top: 29px; \}/);
+ assert.match(css,/body:not\(\.ui-classic\) #inventory_content_div \.inventory_item_control,[\s\S]*display: flex/);
+ assert.match(css,/body:not\(\.ui-classic\) #inventory_content_div \.item_additional_content\s*\{[\s\S]*white-space: nowrap/);
+ assert.match(css,/body:not\(\.ui-classic\) #bottom_panel_div \{ height: 40px; \}/);
+ assert.doesNotMatch(compact,/body\.ui-classic/);
 });
 
 test("Android Play stays hidden until ready and offers a reload if startup stalls",()=>{
