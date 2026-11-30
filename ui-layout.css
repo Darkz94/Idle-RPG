@@ -716,9 +716,25 @@
     font-size: 12px;
     padding: 7px 1px;
   }
-  body:not(.ui-classic) #time_and_weather_div { display: flex; justify-content: space-between; gap: 5px; }
-  body:not(.ui-classic) #time_div { flex: 1; min-width: 0; width: auto; }
-  body:not(.ui-classic) #weather_div { flex: 0 0 auto; width: auto; }
+  body:not(.ui-classic) #time_and_weather_div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  body:not(.ui-classic) #time_div {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  body:not(.ui-classic) #weather_div {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    line-height: 1.35;
+  }
   body:not(.ui-classic) #location_div { height: 320px; }
   body:not(.ui-classic) #location_name_div { max-width: calc(100% - 106px); }
   body:not(.ui-classic) #location_types_div { left: auto; right: 4px; }
