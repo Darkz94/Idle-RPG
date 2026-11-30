@@ -311,3 +311,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Advanced the browser asset cache versions for the current UI and bundle so a new page load fetches the updated files instead of reusing stale cached assets.
 - The normal player workflow is now: save in-game, open the current game URL again, and click Play when the loading screen appears. Android remains parked.
 - The cache-busting change is presentation/deployment-only; game rules, saves, formulas and progression are unchanged.
+
+
+### Browser loading-screen Play control recovery — 725ec5f / 28a7575
+
+- Fixed the Modern browser loading screen so the Play control is always visible, above the loading overlay, and clickable across large and short browser viewports. The original game initialization, save data and Play click handlers remain unchanged.
+- Advanced the Modern stylesheet and bundle cache versions so the correction is fetched by a fresh page load. Android remains parked.
+- Next: confirm the player can enter the game, then continue Step 4 artwork/catalogue work.
