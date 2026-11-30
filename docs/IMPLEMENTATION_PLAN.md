@@ -114,7 +114,7 @@ long idle runs remain bounded in memory.
 4. Ship via a normal GitHub commit; retain simple rollback point.
 5. Observe issues before beginning the next system.
 
-**Current scope (29 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging, permanent signing and the native updater are active. Android build 5 corrected loading scale, but device screenshots showed system-bar overlap in Modern and horizontal overflow in Classic. Commit de51ba55 adds Android safe-area handling, touch-target protection, short-landscape Modern panel sizing and proportional Classic width fitting. CI run 46309351517 compiled, signed and verified Android build 6 from fe71ea44 and published its APK, checksum and update metadata. Physical-device validation remains pending.
+**Current scope (30 November 2026):** P0 UI foundation, inventory search and quality filtering, read-only equipment comparison and merchant layout improvements are shipped. The trial activity queue has been removed at the player's request. All 37 original src/dist files were verified byte-identical to the initial import. Modern skill bars are retained; the redundant details row and popup have been removed at player request because native hover tooltips already show the information. Native auto-use has explicit ON/OFF labels. The player approved the 12 starter inventory artworks and reprioritised the Modern-only art overhaul. The starter artwork and fantasy palette are shipped; remaining inventory and UI artwork is next, before crafting. Landscape-only Android packaging, permanent signing and the native updater are active. CI run 46309351517 compiled, signed and verified Android build 6, but physical-device validation then exposed a regression: the Classic width-only transform extended the lower dashboard under the footer and dynamically added activity skills did not appear. Commit ffc7a713 replaces it with width-and-height-aware layout zoom, moves Android safe-area padding to the root view and adds regression coverage. The replacement signed APK build is pending CI verification.
 
 
 ## Progress update — inventory increment
@@ -151,7 +151,7 @@ quests, skills, save export/import and the Classic UI toggle. Source-level
 checks alone cannot guarantee browser-perfect layout.
 
 
-## Maintained development record — revision 2.2, 29 November 2026
+## Maintained development record — revision 2.3, 30 November 2026
 
 The editable Word companion is [Idle-RPG-Development-Roadmap.docx](Idle-RPG-Development-Roadmap.docx).
 Keep both documents synchronized after every development increment.
@@ -178,10 +178,11 @@ Keep both documents synchronized after every development increment.
 | b9e366b | Capacitor Android packaging and landscape-only APK workflow | Configured; source/simulated checks passed; compilation and device validation pending |
 | a573a2c6 | Android loading and logical viewport fit | Android build 5 signed, verified and published; device screenshots confirmed the loading fix but exposed remaining system-bar overlap and Classic horizontal scrolling |
 | de51ba55 / fe71ea44 | Android Modern safe area and Classic width fit | Android build 6 compiled, signed, verified and published in run 46309351517; physical-device recheck pending |
+| ffc7a713 | Restore Android Classic activity skills and full-height fit | Five Node tests and Android staging passed; local Gradle compile blocked only by restricted dependency download; replacement CI build pending |
 
 ### Next actions
 
-Android priority: install signed Android build 6 over build 5 and confirm that Modern tabs respond below the status bar and Classic no longer scrolls horizontally. Also verify both landscape rotations, update installation, save retention, offline startup and footer controls. Keep the permanent key backup secure and unchanged.
+Android priority: wait for the replacement signed build from ffc7a713, then install it over build 6. Start an activity and confirm the Classic activity-skill category and bars appear and update; confirm the full Classic canvas stays above the footer without page scrolling and Modern tabs respond below the status bar. Also verify both landscape rotations, save retention, offline startup and footer controls. Keep the permanent key backup secure and unchanged.
 
 1. Validate the fantasy palette, starter icons, native item actions and hover tooltips in the live game; compare Classic with its previous baseline.
 2. Catalogue the remaining inventory items and equipment component combinations; produce the next approved artwork batch. Review pinning and equipment comparisons.
@@ -280,4 +281,12 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Android 15 edge-to-edge enforcement placed the system status bar and cutout over the WebView. `MainActivity` now applies system-bar and display-cutout insets to the WebView before forwarding cleared insets, keeping Modern navigation outside the phone's reserved touch area in both landscape rotations.
 - Classic retains its original controls and 1650 x 806 fixed canvas. An Android-only adapter calculates a width scale from the safe WebView size, transforms the entire canvas as one unit and preserves sufficient vertical page height. This removes horizontal scrolling while keeping original event handlers and allowing vertical scrolling when the short screen cannot show the complete dashboard at a readable size.
 - Verification passed: all four Node packaging/update tests, including scale boundaries and staged adapter checks; full Android web preparation; Capacitor sync; copied Java, viewport, stylesheet, adapter and `sensorLandscape` inspection; no changes to browser `index.html`, original engine, saves, stats or formulas. CI run 46309351517 compiled, signed and verified Android build 6 from fe71ea44 and published the APK, checksum and update metadata.
-- Next: install build 6 over build 5 and verify Modern top-tab taps, selected-panel scrolling, Classic full-width fit, footer buttons, both rotations, update flow and save retention on the same device.
+- Device validation: build 6 did fit Classic to the phone width, but its lower panel still extended beneath the fixed footer and the Classic activity skill category/bars no longer appeared after doing an activity. The status bar also remained over the upper content. Superseded by the focused correction below.
+
+### Android Classic skill-panel regression repair — ffc7a713
+
+- Replaced the Classic canvas compositor transform with CSS layout zoom. This retains the original 1650 × 806 positions and handlers while allowing skill categories and bars inserted after an activity starts to participate in layout and repaint normally.
+- The adapter now chooses the smaller of the safe width and available height scales, reserving the 52 px footer and gutter. The complete Classic canvas therefore fits above the footer without horizontal or vertical page scrolling.
+- Android system-bar and display-cutout insets now pad the root content view rather than the WebView child, so both UI modes receive the safe viewport before layout. Android stylesheet/adapter cache versions were advanced for in-place updates.
+- Passed all five Node packaging/update tests, including width/height scale boundaries, staged cache versions and a regression assertion for layout zoom. `npm run prepare:web` passed and staged the expected viewport, stylesheet and adapter. Capacitor sync passed and copied the updated Java source. A local Gradle build could not download Gradle because this workspace blocks that host; the signed GitHub Actions compile and release remain pending. Browser files, game engine, saves, skills, XP, stats and formulas are unchanged.
+- Next: CI build and signature verification, then device-test Classic skill rendering after starting an activity, full-canvas fit, Modern tab touch/safe area, both rotations and save retention.
