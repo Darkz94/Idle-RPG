@@ -441,3 +441,19 @@ body:not(.ui-classic) #inventory_content_div [data-ui-quality-tier="mythical"] {
 @media (max-height: 760px) {
   #loading_screen_play_button { top: 520px; }
 }
+
+
+/* Mobile loading screen: keep the Play target inside the visible phone viewport. */
+@media (max-width: 600px) {
+  #loading_screen_play_button {
+    top: min(60vh, calc(100dvh - 96px)) !important;
+    width: min(180px, 62vw);
+    min-height: 56px;
+    padding: 6px 4px;
+    box-sizing: border-box;
+    font-size: 44px;
+    line-height: 1.1;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(229, 221, 204, .28);
+  }
+}
