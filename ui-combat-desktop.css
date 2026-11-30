@@ -1,0 +1,35 @@
+/* Modern desktop only; preserve native counters and enemy DOM/state. */
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #ui_combat_area_summary {
+  display:none;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary:has(> #combat_div[style*="display: block"]) #ui_combat_area_summary {
+  position:absolute;box-sizing:border-box;left:6px;right:6px;bottom:5px;
+  min-height:34px;padding:6px 8px;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;
+  border:1px solid #685439;border-radius:5px;background:#22282d;color:#e5ddcc;
+  font:600 12px/1.35 system-ui,sans-serif;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary:has(> #combat_div[style*="display: block"]) #location_description_div {
+  box-sizing:border-box;max-height:calc(100% - 90px);overflow-y:auto;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #ui_combat_area_summary :is(#clear_count_div,#enemy_count_div) {
+  position:static;inset:auto;padding:0;width:auto;min-width:0;font:inherit;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #ui_combat_area_summary #enemy_count_content {
+  box-sizing:border-box;width:auto;padding:0;color:inherit;text-align:right;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #ui_combat_area_summary #enemies_left_div {
+  width:auto;margin-left:4px;color:#d4b478;font-variant-numeric:tabular-nums;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #combat_div {
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #enemies_div {
+  box-sizing:border-box;width:100%;padding:2px 2px 3px;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #enemies_div .enemy_div:has(> div[style*="display: none"]) {
+  display:none;
+}
+body:not(.ui-classic) #global_content.ui-desktop-combat-summary #enemies_div :is(.enemy_name,.enemy_stats) {
+  box-sizing:border-box;width:100%;
+}
