@@ -318,3 +318,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Fixed the Modern browser loading screen so the Play control is always visible, above the loading overlay, and clickable across large and short browser viewports. The original game initialization, save data and Play click handlers remain unchanged.
 - Advanced the Modern stylesheet and bundle cache versions so the correction is fetched by a fresh page load. Android remains parked.
 - Next: confirm the player can enter the game, then continue Step 4 artwork/catalogue work.
+
+
+### Browser mobile Play control recovery
+- **Status:** Completed 30 November 2026
+- **Change:** Repositioned the loading-screen Play control inside the phone viewport, added a larger touch target, and changed it to a semantic button so mobile browsers can activate it reliably.
+- **Commits:** 84cc92b, 07198c7
