@@ -38,6 +38,174 @@ body.ui-classic #bottom_panel_div {
   overflow-y: hidden;
 }
 
+/* Larger Android Classic layout: give the Hero/inventory column more room,
+   keep the world and journal columns clear, and shorten the mostly-empty log. */
+body.ui-classic #basic_character_info_div,
+body.ui-classic #character_div,
+body.ui-classic #inventory_combat_switch_selection,
+body.ui-classic #inventory_div,
+body.ui-classic #inventory_control_div,
+body.ui-classic #character_combat_stats,
+body.ui-classic #character_combat_management {
+  width: 500px;
+}
+
+body.ui-classic #main_content {
+  font-size: 16px;
+}
+
+body.ui-classic #character_name_field {
+  left: 190px;
+  width: 120px;
+  font-size: 19px;
+}
+
+body.ui-classic #character_health_div,
+body.ui-classic #character_stamina_div,
+body.ui-classic #character_mana_div,
+body.ui-classic #character_xp_div,
+body.ui-classic #character_health_value,
+body.ui-classic #character_health_text,
+body.ui-classic #character_xp_value,
+body.ui-classic #character_mana_value,
+body.ui-classic #character_stamina_value {
+  width: 440px;
+}
+
+body.ui-classic #character_healthbar_max,
+body.ui-classic #character_mana_bar_max,
+body.ui-classic #character_stamina_bar_max,
+body.ui-classic #character_xp_bar_max,
+body.ui-classic #character_healthbar_current,
+body.ui-classic #character_mana_bar_current,
+body.ui-classic #character_stamina_bar_current,
+body.ui-classic #character_xp_bar_current {
+  height: 19px;
+}
+
+body.ui-classic #character_health_value,
+body.ui-classic #character_xp_value,
+body.ui-classic #character_mana_value,
+body.ui-classic #character_stamina_value {
+  font-size: 18px;
+  line-height: 20px;
+}
+
+body.ui-classic #character_stats_div {
+  width: 460px;
+  font-size: 16px;
+}
+
+body.ui-classic .stat_slot_div {
+  box-sizing: border-box;
+  height: 24px;
+  padding-top: 2px;
+  font-size: 16px;
+}
+
+body.ui-classic .stat_name { width: 125px; }
+body.ui-classic .stat_value { width: 78px; }
+
+body.ui-classic #inventory_div {
+  height: 400px;
+  top: 379px;
+}
+
+body.ui-classic #inventory_content_div {
+  box-sizing: border-box;
+  width: 490px;
+  height: 320px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: auto;
+}
+
+body.ui-classic .inventory_item_control,
+body.ui-classic .equipped_item_control {
+  box-sizing: border-box;
+  width: 480px;
+  min-height: 28px;
+  padding: 4px 5px;
+  font-size: 17px;
+  line-height: 20px;
+}
+
+body.ui-classic .inventory_item { font-size: 17px; }
+
+body.ui-classic .inventory_item_control .item_use_button,
+body.ui-classic .inventory_item_control .equip_item_button,
+body.ui-classic .inventory_item_control .unequip_item_button,
+body.ui-classic .inventory_item_control .item_auto_use_button {
+  min-height: 24px;
+  padding: 2px 4px;
+  font-size: 15px;
+}
+
+body.ui-classic #inventory_combat_switch_selection {
+  width: 500px;
+  font-size: 22px;
+}
+
+body.ui-classic #switch_to_inventory,
+body.ui-classic #switch_to_combat {
+  min-height: 30px;
+  font-size: 22px;
+}
+
+body.ui-classic #location_related_div,
+body.ui-classic #combat_div,
+body.ui-classic #location_div,
+body.ui-classic #time_and_location {
+  left: 510px;
+  width: 410px;
+}
+
+body.ui-classic #location_description_div { width: 398px; font-size: 16px; }
+body.ui-classic #location_types_div { left: 302px; }
+body.ui-classic .enemy_name,
+body.ui-classic .enemy_stats,
+body.ui-classic #attack_stats { width: 410px; }
+
+body.ui-classic #journal_div,
+body.ui-classic #skills_and_stances_div {
+  left: 920px;
+  width: 400px;
+}
+
+body.ui-classic #message_log_div {
+  left: 1330px;
+  width: 320px;
+  height: 600px;
+  padding-right: 0;
+}
+
+body.ui-classic #message_box_div,
+body.ui-classic #message_controls {
+  box-sizing: border-box;
+  width: 320px;
+}
+
+body.ui-classic #message_box_div {
+  height: 560px;
+  overflow: auto;
+  font-size: 16px;
+}
+
+body.ui-classic #journal_content_div,
+body.ui-classic #quests_header,
+body.ui-classic .quest_div,
+body.ui-classic #skills_and_stances_div,
+body.ui-classic .skill_bar_text,
+body.ui-classic #location_actions_div {
+  font-size: 16px;
+}
+
+body.ui-classic .message_control_button {
+  min-width: 34px;
+  padding: 4px 3px;
+  font-size: 15px;
+}
+
 #loading_screen {
   box-sizing: border-box;
   height: calc(100% - 44px);

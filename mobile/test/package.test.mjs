@@ -36,7 +36,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=9/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=10/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
@@ -72,6 +72,15 @@ test("Android package uses Classic styling and retains the original fitted canva
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
  assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*zoom: var\(--android-classic-scale/);
  assert.doesNotMatch(css,/body:not\(\.ui-classic\)/);
+});
+
+test("Android Classic gives inventory and text more screen space",()=>{
+ const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
+ assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*height: 400px;\s*top: 379px;/);
+ assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 490px;[\s\S]*height: 320px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 480px;[\s\S]*font-size: 17px/);
+ assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 320px;[\s\S]*height: 600px/);
+ assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 16px/);
 });
 
 test("Android update checks remain available in Classic UI",()=>{
