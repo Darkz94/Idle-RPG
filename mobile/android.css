@@ -104,6 +104,20 @@ body.ui-classic #bottom_panel_div {
   font-size: 42px;
 }
 
+/* The shared Modern stylesheet intentionally brings the mobile Play control
+   above overlays. On Android, keep it hidden until show_play_button() marks it
+   with fade_in; otherwise a slow or failed startup displays a dead button. */
+#loading_screen_play_button:not(.fade_in) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#loading_screen_play_button.fade_in {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(229, 221, 204, .28);
+}
+
 #loading_screen_version_info {
   position: fixed;
   top: 77dvh;

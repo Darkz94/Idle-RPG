@@ -8,13 +8,14 @@ export function stageWeb(root,out,icons) {
   for(const name of ["index.html","style.css","help.html","changelog.html","favicon.ico","LICENSE","dist","resources","locales","assets",...readdirSync(root).filter(x=>/^ui-[a-z-]+\.css$/.test(x))])cpSync(join(root,name),join(out,name),{recursive:true});
   cpSync(join(root,"mobile","android.css"),join(out,"android.css"));
   cpSync(join(root,"mobile","android-layout.mjs"),join(out,"android-layout.js"));
+  cpSync(join(root,"mobile","android-startup.js"),join(out,"android-startup.js"));
   const font=join(out,"android-font");mkdirSync(font);
   for(const name of ["material-icons.css","material-icons.woff2","material-icons.woff"])cpSync(join(icons,"iconfont",name),join(font,name));
   cpSync(join(icons,"LICENSE"),join(font,"LICENSE"));
   const path=join(out,"index.html"),original=readFileSync(path,"utf8");
   const viewport='<meta name="viewport" content="width=device-width, initial-scale=1">';
   if(!original.includes(viewport)||!original.includes("https://fonts.googleapis.com/icon?family=Material+Icons")||!/<\/head>/i.test(original))throw Error("Source anchors missing");
-  writeFileSync(path,original.replace(viewport,'<meta name="viewport" content="width=1024, user-scalable=no">').replace("https://fonts.googleapis.com/icon?family=Material+Icons","android-font/material-icons.css").replace(/<\/head>/i,'<link rel="stylesheet" href="android.css?v=4">\n<script type="module" src="android-layout.js?v=2"></script>\n<script type="module" src="android-export.js"></script>\n<script type="module" src="android-update.js"></script>\n</head>').replace("https://miktaew.github.io/yet-another-idle-rpg-dev/favicon.ico","favicon.ico"));
+  writeFileSync(path,original.replace(viewport,'<meta name="viewport" content="width=1024, user-scalable=no">').replace("https://fonts.googleapis.com/icon?family=Material+Icons","android-font/material-icons.css").replace(/<\/head>/i,'<link rel="stylesheet" href="android.css?v=5">\n<script src="android-startup.js?v=1"></script>\n<script type="module" src="android-layout.js?v=2"></script>\n<script type="module" src="android-export.js"></script>\n<script type="module" src="android-update.js"></script>\n</head>').replace("https://miktaew.github.io/yet-another-idle-rpg-dev/favicon.ico","favicon.ico"));
   for(const name of ["dist/bundle.js","locales/english.js","resources/js/ui-artwork.js","assets/modern/item-manifest.json"])if(!existsSync(join(out,name)))throw Error("Missing asset: "+name);
   for(const item of JSON.parse(readFileSync(join(out,"assets/modern/item-manifest.json"),"utf8")).items)if(!/^[a-z0-9-]+\.png$/.test(item.file)||!existsSync(join(out,"assets/modern/items",item.file)))throw Error("Missing icon: "+item.file);
 }

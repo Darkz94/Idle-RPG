@@ -25,6 +25,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  put(join(root,"index.html"),source);
  put(join(root,"mobile/android.css"),"android-only");
  put(join(root,"mobile/android-layout.mjs"),"export const staged=true;");
+ put(join(root,"mobile/android-startup.js"),"startup guard");
  for(const p of ["style.css","ui-fantasy.css","help.html","changelog.html","favicon.ico","LICENSE","dist/bundle.js","locales/english.js","resources/js/ui-artwork.js","assets/modern/items/test.png"])put(join(root,p));
  put(join(root,"assets/modern/item-manifest.json"),JSON.stringify({items:[{file:"test.png"}]}));
  for(const p of ["iconfont/material-icons.css","iconfont/material-icons.woff2","iconfont/material-icons.woff","LICENSE"])put(join(icons,p));
@@ -35,10 +36,12 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=4/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=5/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=1/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
+ assert.equal(readFileSync(join(out,"android-startup.js"),"utf8"),"startup guard");
  assert.ok(existsSync(join(out,"assets/modern/items/test.png")));
  assert.throws(()=>stageWeb(root,root,icons),/Unsafe/);
  rmSync(join(root,"assets/modern/items/test.png"));
@@ -72,4 +75,15 @@ test("Android typography grows only Modern UI text and compact controls",()=>{
  assert.match(css,/body:not\(\.ui-classic\) #skill_list \.skill_bar_text\s*\{\s*min-height: 34px/);
  assert.doesNotMatch(css,/body\.ui-classic[^}]*font-size:/);
  assert.doesNotMatch(readability,/body:not\(\.ui-classic\) #(?:journal_div|skills_and_stances_div|message_log_div)\s*\{[^}]*height:/);
+});
+
+test("Android Play stays hidden until ready and offers a reload if startup stalls",()=>{
+ const dir=dirname(new URL(import.meta.url).pathname);
+ const css=readFileSync(join(dir,"..","android.css"),"utf8");
+ const startup=readFileSync(join(dir,"..","android-startup.js"),"utf8");
+ assert.match(css,/#loading_screen_play_button:not\(\.fade_in\)[\s\S]*display: none !important/);
+ assert.match(css,/#loading_screen_play_button\.fade_in[\s\S]*touch-action: manipulation/);
+ assert.match(startup,/const timeoutMs = 20000/);
+ assert.match(startup,/The game did not finish loading\. Tap RELOAD to try again\./);
+ assert.match(startup,/window\.location\.reload\(\)/);
 });
