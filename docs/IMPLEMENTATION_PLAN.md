@@ -304,3 +304,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Updated the browser source and deployed bundle. Static checks passed for CSS wrapping rules, seasonal wording, tool guidance, bundle output and preservation of the Village fishing configuration.
 - Live desktop browser inspection confirmed the current status bar uses the same current_game_time source as the season checks. Live narrow-viewport and save round-trip validation remain pending after Pages deployment. Android remains parked.
 - Next: validate the deployed browser build on a narrow phone viewport, then continue Step 4 artwork/catalogue work.
+
+
+### Browser cache-busting for simpler updates — c6f3664
+
+- Advanced the browser asset cache versions for the current UI and bundle so a new page load fetches the updated files instead of reusing stale cached assets.
+- The normal player workflow is now: save in-game, open the current game URL again, and click Play when the loading screen appears. Android remains parked.
+- The cache-busting change is presentation/deployment-only; game rules, saves, formulas and progression are unchanged.
