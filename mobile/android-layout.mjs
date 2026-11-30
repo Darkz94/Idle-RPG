@@ -4,11 +4,25 @@
 
 export const CLASSIC_CANVAS_WIDTH = 1650;
 export const CLASSIC_CANVAS_HEIGHT = 806;
+export const CLASSIC_FOOTER_HEIGHT = 52;
+export const CLASSIC_VIEWPORT_GUTTER = 8;
 
-export function classicScale(viewportWidth, canvasWidth = CLASSIC_CANVAS_WIDTH) {
+export function classicScale(
+  viewportWidth,
+  viewportHeight = Number.POSITIVE_INFINITY,
+  canvasWidth = CLASSIC_CANVAS_WIDTH,
+  canvasHeight = CLASSIC_CANVAS_HEIGHT,
+) {
   if (!Number.isFinite(viewportWidth) || viewportWidth <= 0) return 1;
   if (!Number.isFinite(canvasWidth) || canvasWidth <= 0) throw new RangeError("canvasWidth must be positive");
-  return Math.min(1, Math.max(0.25, (viewportWidth - 8) / canvasWidth));
+  if (!Number.isFinite(canvasHeight) || canvasHeight <= 0) throw new RangeError("canvasHeight must be positive");
+
+  const widthScale = (viewportWidth - CLASSIC_VIEWPORT_GUTTER) / canvasWidth;
+  const heightScale = Number.isFinite(viewportHeight) && viewportHeight > 0
+    ? (viewportHeight - CLASSIC_FOOTER_HEIGHT - CLASSIC_VIEWPORT_GUTTER) / canvasHeight
+    : 1;
+
+  return Math.min(1, Math.max(0.25, Math.min(widthScale, heightScale)));
 }
 
 function installAndroidLayout() {
@@ -16,14 +30,16 @@ function installAndroidLayout() {
 
   const fit = () => {
     const width = root.clientWidth || window.innerWidth;
-    const scale = classicScale(width);
+    const height = window.visualViewport?.height || root.clientHeight || window.innerHeight;
+    const scale = classicScale(width, height);
     root.style.setProperty("--android-classic-scale", scale.toFixed(5));
-    root.style.setProperty("--android-classic-page-height", `${Math.ceil(CLASSIC_CANVAS_HEIGHT * scale + 52)}px`);
+    root.style.setProperty("--android-classic-page-height", `${Math.ceil(CLASSIC_CANVAS_HEIGHT * scale + CLASSIC_FOOTER_HEIGHT)}px`);
   };
 
   fit();
   window.addEventListener("resize", fit, {passive: true});
   window.addEventListener("orientationchange", fit, {passive: true});
+  window.visualViewport?.addEventListener("resize", fit, {passive: true});
 
   if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
 }

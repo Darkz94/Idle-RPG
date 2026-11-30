@@ -35,8 +35,9 @@ body:not(.ui-classic) :is(
   touch-action: manipulation;
 }
 
-/* Classic keeps the original 1650 x 806 fixed canvas. Fitting that canvas as
-   one unit removes horizontal scrolling without rewriting its working layout. */
+/* Classic keeps the original 1650 x 806 fixed canvas. CSS zoom performs a
+   real layout scale, rather than a compositor-only transform, so skill rows
+   inserted after an activity starts remain painted and touchable. */
 body.ui-classic {
   width: 100%;
   min-width: 0;
@@ -51,8 +52,7 @@ body.ui-classic #main_content {
   top: 4px;
   width: 1650px;
   height: 806px;
-  transform: scale(var(--android-classic-scale, .615));
-  transform-origin: top left;
+  zoom: var(--android-classic-scale, .615);
 }
 
 body.ui-classic #bottom_panel_div {

@@ -35,8 +35,8 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=2/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=3/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
  assert.ok(existsSync(join(out,"assets/modern/items/test.png")));
@@ -45,12 +45,20 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.throws(()=>stageWeb(root,out,icons),/Missing icon/);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
-test("Classic Android canvas fits phone width without enlarging",()=>{
- assert.equal(classicScale(1658),1);
- assert.equal(classicScale(1024),1016/1650);
- assert.equal(classicScale(4000),1);
- assert.equal(classicScale(100),0.25);
- assert.equal(classicScale(Number.NaN),1);
- assert.throws(()=>classicScale(1024,0),/positive/);
+test("Classic Android canvas fits phone width and height without enlarging",()=>{
+ assert.equal(classicScale(1658,866),1);
+ assert.equal(classicScale(1024,1000),1016/1650);
+ assert.equal(classicScale(1024,480),(480-52-8)/806);
+ assert.equal(classicScale(4000,4000),1);
+ assert.equal(classicScale(100,100),0.25);
+ assert.equal(classicScale(Number.NaN,480),1);
+ assert.throws(()=>classicScale(1024,480,0),/positive/);
+ assert.throws(()=>classicScale(1024,480,1650,0),/positive/);
  assert.equal(CLASSIC_CANVAS_HEIGHT,806);
+});
+
+test("Classic Android uses layout zoom so dynamic skill rows remain visible",()=>{
+ const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
+ assert.match(css,/body\.ui-classic #main_content[\s\S]*zoom: var\(--android-classic-scale/);
+ assert.doesNotMatch(css,/body\.ui-classic #main_content[\s\S]*transform: scale\(var\(--android-classic-scale/);
 });

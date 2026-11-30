@@ -1,6 +1,7 @@
 package com.darkz94.idlerpg;
 import android.os.Bundle;
 import android.webkit.WebSettings;
+import android.view.View;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -11,7 +12,8 @@ public class MainActivity extends BridgeActivity {
   registerPlugin(IdleRpgUpdater.class);
   super.onCreate(savedInstanceState);
   WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-  ViewCompat.setOnApplyWindowInsetsListener(bridge.getWebView(), (view, windowInsets) -> {
+  View content=findViewById(android.R.id.content);
+  ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
    int safeTypes=WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
    Insets safe=windowInsets.getInsets(safeTypes);
    view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
