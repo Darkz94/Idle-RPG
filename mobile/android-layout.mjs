@@ -2,7 +2,7 @@
    and its event handlers while fitting the complete fixed-width layout into
    the phone's safe landscape width. */
 
-export const CLASSIC_CANVAS_WIDTH = 1650;
+export const CLASSIC_CANVAS_WIDTH = 1800;
 export const CLASSIC_CANVAS_HEIGHT = 806;
 export const CLASSIC_FOOTER_HEIGHT = 52;
 export const CLASSIC_VIEWPORT_GUTTER = 8;
@@ -27,6 +27,28 @@ export function classicScale(
 
 function installAndroidLayout() {
   const root = document.documentElement;
+
+  const installMessageDrawer = () => {
+    const panel = document.getElementById("message_log_div");
+    if (!panel || document.getElementById("android_message_toggle")) return;
+
+    panel.classList.add("android-log-collapsed");
+    const toggle = document.createElement("button");
+    toggle.id = "android_message_toggle";
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "message_box_div message_controls");
+    toggle.textContent = "Messages +";
+    toggle.addEventListener("click", () => {
+      const expanded = panel.classList.toggle("android-log-collapsed") === false;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "Messages −" : "Messages +";
+    });
+    panel.insertBefore(toggle, panel.firstChild);
+  };
+
+  installMessageDrawer();
+  document.addEventListener("DOMContentLoaded", installMessageDrawer, {once:true});
 
   const fit = () => {
     const width = root.clientWidth || window.innerWidth;

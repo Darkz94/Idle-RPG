@@ -36,11 +36,11 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=10/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=11/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=2/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=3/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
  assert.equal(readFileSync(join(out,"android-startup.js"),"utf8"),"startup guard");
@@ -51,8 +51,9 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  }finally{rmSync(root,{recursive:true,force:true});}
 });
 test("Classic Android canvas fits phone width and height without enlarging",()=>{
- assert.equal(classicScale(1658,866),1);
- assert.equal(classicScale(1024,1000),1016/1650);
+ assert.equal(classicScale(1808,866),1);
+ assert.equal(classicScale(1808,1000),1);
+ assert.equal(classicScale(1024,1000),1016/1800);
  assert.equal(classicScale(1024,480),(480-52-8)/806);
  assert.equal(classicScale(4000,4000),1);
  assert.equal(classicScale(100,100),0.25);
@@ -71,16 +72,28 @@ test("Classic Android uses layout zoom so dynamic skill rows remain visible",()=
 test("Android package uses Classic styling and retains the original fitted canvas",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
  assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*zoom: var\(--android-classic-scale/);
+ assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*width: 1800px/);
  assert.doesNotMatch(css,/body:not\(\.ui-classic\)/);
 });
 
 test("Android Classic gives inventory and text more screen space",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
  assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*height: 400px;\s*top: 379px;/);
- assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 490px;[\s\S]*height: 320px;[\s\S]*overflow-y: auto/);
- assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 480px;[\s\S]*font-size: 17px/);
+ assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*position: absolute;/);
+ assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 610px;[\s\S]*height: 294px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 600px;[\s\S]*font-size: 19px/);
+ assert.match(css,/body\.ui-classic #inventory_sorting_div\s*\{[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+ assert.match(css,/body\.ui-classic #inventory_control_div\s*\{[\s\S]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
  assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 320px;[\s\S]*height: 600px/);
+ assert.match(css,/android-log-collapsed/);
  assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 16px/);
+});
+
+test("Android message panel has an accessible collapsed drawer toggle",()=>{
+ const layout=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android-layout.mjs"),"utf8");
+ assert.match(layout,/android_message_toggle/);
+ assert.match(layout,/aria-expanded/);
+ assert.match(layout,/android-log-collapsed/);
 });
 
 test("Android update checks remain available in Classic UI",()=>{

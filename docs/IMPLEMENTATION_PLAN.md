@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12725)
+Total output lines: 407
+
 # Idle-RPG modernisation roadmap
 
 Baseline: imported **Yet Another Idle RPG v0.5.5.30**, source commit
@@ -247,21 +250,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 - Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
 - Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing import and local storage schema are retained. Browser and app saves are separate. No extra offline progression.
-- GitHub Actions builds a signed debug APK on relevant main pushes and manual dispatch. Checks APK signature, package ID and manifest orientation; uploads Idle-RPG-Android-APK ZIP with APK, SHA256 and resolved dependency lockfile. First compilation/device testing pending. Persistent signing secret is optional for test builds but necessary for reliable in-place updates. Never commit signing keys. Export saves before any uninstall.
-- Verified every existing file remained byte-identical in the feature commit, including the 37 upstream engine/bundle files. Orientation transformation/idempotence, stage isolation, asset copying, local fonts, missing-icon rejection and workflow verification passed source/simulated checks. Actual npm/Gradle build and Android save/rotation/touch tests have not yet run here. Custom launcher branding, stable release signing and public release remain pending.
-
-### Android SDK setup repair — 88f4169
-
-- First CI run 46301729652 failed at the SDK installation step: sdkmanager command not found, exit code 127. No game compilation occurred. Pages deployment succeeded.
-- Explicitly install Android SDK tooling using android-actions/setup-android@v3 with platform-tools, SDK 35 and build-tools 35.0.0. Verify sdkmanager and required Android SDK/signing files before compiling.
-- No browser or gameplay files changed. Retry and actual APK validation remain pending. Keep landscape-only orientation and save compatibility. See mobile/README.md for signing limitations.
-
-### Permanent Android signing and in-app updates — a27afcf / 8132121 / 7098d63
-
-- Confirmed retry run 46302100325 succeeded; APK artifact 15326621394 was created. SDK repair resolved the initial failure. Physical-device tests are still outstanding.
-- Permanent PKCS12 key setup runs locally on a trusted Windows PC using JDK 21 and authenticated GitHub CLI. It creates or reuses the user-owned key outside the repository, calculates certificate SHA-256 and uploads the three Actions secrets directly. Never commit, transmit in chat or rotate the private key. Current connector cannot write secrets; the user must run the one-time script and secure the backup.
-- With all signing secrets present, CI assembles release APK, aligns/signs it, verifies package, orientation, signature, pinned certificate, version and SHA-256, and publishes a versioned GitHub Release with update metadata. Without any secrets, only a debug artifact is built; partial configuration fails. Publishing checks prior release signer and increasing version. Signed release path and actual publication remain untested until key configuration.
-- Android Modern UI adds launch check and Settings check. Native updater restricts HTTPS redirects to GitHub hosts, derives APK URL from the version, checks byte limit and digest, package/version and installed signer, saves through the original save action, and opens Android's user-confirmed installer. No silent update. Browser and Classic UI untouched; original engine, save origin and landscape lock unchanged. One-time debug-to-release migration may require export, uninstall, install and import.
+- GitHub Actions builds a signed debug APK on relevant main pushes and manual dispatch. Checks APK signature, package ID and manifes…725 tokens truncated… One-time debug-to-release migration may require export, uninstall, install and import.
 - Source JS syntax and repository change scope verified; CI metadata fixtures added but not yet executed here. Native compilation, signed release and end-to-end device tests are pending. Next: user completes secure setup; confirm first release and in-place update before treating auto-updates as validated.
 
 ### First-release signing setup repair
@@ -398,3 +387,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - **Verification:** `npm run prepare:web` passed. Local and CI `npm test` passed 9/9, including the Classic-only package and wider inventory/right-panel checks. CI built and verified the signed APK package, landscape orientation, permanent signing certificate, metadata and checksum. APK SHA-256: `692b9c010123ac3ebd1f055488eb1898d7dbcb499549565f640d0c9371c0cd26`. No physical phone layout, dual-landscape or save-retention test has been performed.
 - **Pending:** Colette to check readability, inventory scrolling and save retention in both landscape orientations. Physical-device validation remains outstanding.
 - **Next priority:** Review signed build 25 on the phone and adjust from device feedback before beginning the separate Modern redesign.
+
+### Android Classic landscape reflow — build 26 in progress
+
+- **Status:** Implementation in progress; not yet pushed or released.
+- Android Classic now allocates more fixed-canvas width to Hero/Inventory and item rows use 19 px text with larger touch targets. Inventory sort and category controls are laid out in separate grid rows to prevent overlap.
+- The message log is being converted into a compact collapsed drawer. A labeled, keyboard/touch accessible toggle will reveal the existing message list and category filters without changing their actions.
+- Changes are scoped to Android staging and `body.ui-classic`; the browser Modern interface and game data/actions remain unchanged. Device review in both landscape orientations and save retention will remain pending until the APK is installed.
