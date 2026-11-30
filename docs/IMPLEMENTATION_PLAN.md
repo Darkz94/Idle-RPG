@@ -324,3 +324,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - **Status:** Completed 30 November 2026
 - **Change:** Repositioned the loading-screen Play control inside the phone viewport, added a larger touch target, and changed it to a semantic button so mobile browsers can activate it reliably.
 - **Commits:** 84cc92b, 07198c7
+
+## Android Modern UI text readability — shipped, device check pending (30 November 2026)
+
+- Commit `1be3d29af79c3ad9dc02746a048ac9701c0ba6de` increases Android Modern UI text for the small statistics, inventory, location/activity, quest, skill, and event controls. Compact stat rows, inventory rows, filters, tabs, and skill bars receive additional height/padding. The small character summary panel grows by 10 px; the large dashboard panels retain their existing dimensions. Classic UI is excluded.
+- The change is isolated to `mobile/android.css`; `mobile/stage-web.mjs` advances the Android stylesheet cache key to `v=4`. Browser source/layout, game engine, saves, and gameplay values are unchanged.
+- Local `npm test` passed 6/6; `git diff --check` passed. GitHub Actions run `46395695694` passed packaging, Android build, permanent signing, APK identity/orientation/signer verification, checksum generation, and release metadata validation. Signed Android build 16 is published at https://github.com/Darkz94/Idle-RPG/releases/tag/android-16. APK SHA-256: `4460ee0de983b49dc39a31fe1e6a91245d1ca0cd14a3f3868ff88b7855ceef9b`.
+- Physical-device validation remains pending. Next: accept the in-app update, confirm the larger text is comfortable and fits the compact controls in landscape, check panels scroll where needed, and confirm the existing save remains available after updating.
