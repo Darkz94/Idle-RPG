@@ -339,3 +339,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - The fix is scoped to Android staging and Android CSS; the browser game, Classic UI, save data, gameplay values and formulas are unchanged. Offline play and save persistence improvements remain separate follow-up work.
 - CI run `46398612954` passed the packaging tests, Android compilation, permanent signing, package/orientation/signer verification and release metadata checks. Release: https://github.com/Darkz94/Idle-RPG/releases/tag/android-17. APK SHA-256: `afa7ffb5b8f12fadafbc827d6038b1ad4963f3d4b2b75b523c9e7f8dd0a4cc03`.
 - **Next:** accept the in-app update. On the phone, confirm startup reaches “Ready — tap PLAY to continue,” then tap Play. If startup stalls, test RELOAD and share what the status reports. Save retention and offline behavior are not part of this release and remain to be addressed separately.
+
+### Android startup diagnostics — build 18
+
+- **Status:** Diagnostic build shipped; startup remains unverified on the player's phone. Commit `35b6492206a8cd1cf449632251ca03531610bd78`.
+- The phone screenshot after build 17 still showed an empty loading-progress area and the Android recovery message. Build 17 prevented a misleading Play button but did not repair the game engine startup. Build 18 records uncaught JavaScript errors, unhandled promise failures, and failed page-resource loads; if startup stalls, the recovery message now includes the first captured error or whether the game bundle reported progress/API availability.
+- CI run `46401154505` passed packaging checks, Android compilation, signing and APK verification. Release: https://github.com/Darkz94/Idle-RPG/releases/tag/android-18. Physical-device startup is still pending; the next step is to read the diagnostic shown by the APK and fix the reported failure. No offline progression or save-format changes are included.
