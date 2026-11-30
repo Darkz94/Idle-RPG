@@ -383,9 +383,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Android Classic-only APK restoration — 30 November 2026
 
-- **Status:** Source change implemented and package checks pass; signed APK build is pending.
+- **Status:** Shipped in signed Android build 24 for player testing. Source commit `994643fddc1e41f570a0d65e87d79089991f23b2`; CI run `46416871486` passed; release tag `android-24`.
 - Android staging now writes `ui-classic` on the staged body and omits the Modern UI navigation/bootstrap script. The Android stylesheet contains only the original Classic canvas fitting and loading-screen adjustments; Modern-specific compact/readability overrides were removed from the APK stylesheet. Browser source and browser Modern/Classic selection are unchanged.
 - The Android updater remains usable from Classic Settings and retains the same certificate, version, checksum and manual-install validation. Game engine, save origin, gameplay data and Android package identity are unchanged.
-- **Verification:** `npm run prepare:web` completed and staged the Android page with `class="ui-classic"` and without `resources/js/ui-modern.js`. `npm test` passed 8/8, including the Classic-only staging check, Classic viewport fitting, updater availability in Classic and APK metadata checks. `git diff --check` passed. Physical-device layout and save retention have not yet been checked.
-- **Pending:** Build and verify a signed Android APK, then test it on the phone in both landscape orientations and confirm inventory scrolling and the existing save.
-- **Next priority:** Publish the signed Classic-only APK for device review. After the APK is confirmed usable, redesign Modern separately from the Classic layout reference.
+- **Verification:** `npm run prepare:web` completed and staged the Android page with `class="ui-classic"` and without `resources/js/ui-modern.js`. Local and CI `npm test` passed 8/8, including the Classic-only staging check, Classic viewport fitting, updater availability in Classic and APK metadata checks. CI built the signed APK and verified package `com.darkz94.idlerpg`, landscape orientation, permanent signing certificate, metadata and checksum. APK SHA-256: `d6d3a6fe13517acbb970066eb1a362658968077f94a610fc865b41455ae3e45f`.
+- **Pending:** Colette to test build 24 on the phone in both landscape orientations, confirm inventory scrolls, and verify the existing save remains. Physical-device review has not yet been performed.
+- **Next priority:** Review signed build 24 on the phone. After the Classic APK is confirmed usable, redesign Modern separately from the Classic layout reference.
