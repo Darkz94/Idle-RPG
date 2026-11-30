@@ -295,3 +295,12 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 - Player reported the clear/group counter overlapping the fourth enemy when six enemies were present, and requested moving it to the room/location box. The original native counters are now relocated to the bottom of the location panel in Modern desktop UI (minimum width 1101 px). The room description has reserved space, the enemy list independently scrolls and unused enemy slots do not leave blank rows. The original counter elements and engine updates are preserved. Switching to Classic or narrow layout restores original placement. Android native WebView is explicitly excluded.
 - Simulated DOM/source checks passed; Chromium layout fixture passed six- and eight-enemy scrolling, no overlap with description or list, live counter update, combat visibility, Classic switch and viewport transitions. All 37 original src/dist files are byte-identical to the preceding snapshot. Full live game and actual user-screen validation remain pending. No changes to combat formulas, enemy count, XP, stats, save format or Android signing.
+
+
+### Browser status bar and seasonal activity clarity — a4615d9 / 82ba83c / 134533d
+
+- Fixed the Modern mobile/smaller-viewport time-and-weather row so the date, season and time wrap inside their flex column while the temperature remains a non-wrapping, separate column. Classic UI and Android-only files are untouched.
+- Corrected seasonal activity wording to say which seasons an activity is available in. Village fishing remains configured for Spring, Summer and Autumn; no season, formula, progression or save rule was changed. Gathering tool requirements are now shown directly in the tooltip, including the required equipped fishing pole.
+- Updated the browser source and deployed bundle. Static checks passed for CSS wrapping rules, seasonal wording, tool guidance, bundle output and preservation of the Village fishing configuration.
+- Live desktop browser inspection confirmed the current status bar uses the same current_game_time source as the season checks. Live narrow-viewport and save round-trip validation remain pending after Pages deployment. Android remains parked.
+- Next: validate the deployed browser build on a narrow phone viewport, then continue Step 4 artwork/catalogue work.
