@@ -392,9 +392,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Android Classic readability and inventory spacing — 30 November 2026
 
-- **Status:** Implemented locally after Colette approved the screenshot-based layout plan; signed APK build is pending.
+- **Status:** Shipped in signed Android build 25 for phone testing. Source commit `ab8c1d284eec9cdb24aeead75ae8d5f8d028a697`; CI run `46422764160` passed; release tag `android-25`.
 - The Android Classic Hero/inventory column grows from 400 to 500 CSS px. Inventory rows and item actions use larger text and touch height, and the scrollable item viewport grows. Status bars and stat labels are enlarged. The mostly empty message panel is narrowed to 320 px and shortened to 600 px; its message list and existing category controls remain accessible. World and journal columns move right to accommodate the wider inventory. This is Android-only; browser CSS and the Modern UI are unchanged.
 - `mobile/stage-web.mjs` advances the staged Android stylesheet key to `v=10`. No game data, formulas, save origin, package identity, controls or actions change.
-- **Verification:** `npm run prepare:web` passed. `npm test` passed 9/9, including the Classic-only package and wider inventory/right-panel checks. `git diff --check` passed. No physical phone layout, dual-landscape or save-retention test has been performed.
-- **Pending:** Build and verify a signed APK, then have Colette check readability, inventory scrolling and save retention in both landscape orientations.
-- **Next priority:** Publish the signed Android Classic layout update for phone review. Adjust from Colette's device feedback before beginning the separate Modern redesign.
+- **Verification:** `npm run prepare:web` passed. Local and CI `npm test` passed 9/9, including the Classic-only package and wider inventory/right-panel checks. CI built and verified the signed APK package, landscape orientation, permanent signing certificate, metadata and checksum. APK SHA-256: `692b9c010123ac3ebd1f055488eb1898d7dbcb499549565f640d0c9371c0cd26`. No physical phone layout, dual-landscape or save-retention test has been performed.
+- **Pending:** Colette to check readability, inventory scrolling and save retention in both landscape orientations. Physical-device validation remains outstanding.
+- **Next priority:** Review signed build 25 on the phone and adjust from device feedback before beginning the separate Modern redesign.
