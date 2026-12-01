@@ -114,6 +114,7 @@ import { get_current_temperature_smoothed, is_raining } from "./weather.js";
 import { Pathfinder, speed_modifiers_from_skills } from "./pathfinding.js";
 import { translationManager } from "./translation.js";
 import { characterCreator } from "./character_creation.js";
+import { formatOfflineProgress, getOfflineProgressSeconds, MAX_OFFLINE_PROGRESS_SECONDS } from "./offline_progress.mjs";
 
 const save_key = "save data";
 const dev_save_key = "dev save data";
@@ -242,6 +243,10 @@ let time_variance_accumulator = 0;
 let time_adjustment = 0;
 let start_date;
 let end_date;
+let offline_catchup_ticks_remaining = 0;
+let offline_catchup_ticks_total = 0;
+let offline_catchup_skipped_reason = "";
+let offline_catchup_was_capped = false;
 
 let current_dialogue;
 const active_effects = {};
@@ -3406,6 +3411,7 @@ function create_save() {
         save_data["current time"] = current_game_time;
         save_data["language"] = language;
         save_data.saved_at = get_date();
+        save_data.saved_at_epoch = Date.now();
         save_data.total_playtime = total_playtime;
         save_data.total_deaths = total_deaths;
         save_data.total_crafting_attempts = total_crafting_attempts;
@@ -3720,7 +3726,7 @@ function save_progress() {
 }
 
 //core function for loading
-function load(save_data) {
+function load(save_data, {allowOfflineCatchup = false} = {}) {
     try{
         //single loading method
         
@@ -5117,6 +5123,28 @@ function load(save_data) {
             start_reading(save_data.is_reading);
         }
 
+        if(allowOfflineCatchup && window.__IDLERPG_ANDROID_APP__) {
+            const elapsedSeconds = getOfflineProgressSeconds(save_data.saved_at_epoch);
+            offline_catchup_ticks_remaining = 0;
+            offline_catchup_ticks_total = 0;
+            offline_catchup_was_capped = false;
+            offline_catchup_skipped_reason = "";
+
+            if(elapsedSeconds > 0 && current_location?.parent_location) {
+                offline_catchup_skipped_reason = "Offline progress was paused because the last save was in combat. Combat does not run while the app is closed.";
+            } else if(elapsedSeconds > 0) {
+                offline_catchup_ticks_remaining = elapsedSeconds * tickrate;
+                offline_catchup_ticks_total = offline_catchup_ticks_remaining;
+                offline_catchup_was_capped = Date.now() - save_data.saved_at_epoch > MAX_OFFLINE_PROGRESS_SECONDS * 1000;
+            }
+
+            // Older saves have no absolute timestamp. Set a baseline now so a
+            // later launch will only count time since this compatible migration.
+            if(!Number.isSafeInteger(save_data.saved_at_epoch) || save_data.saved_at_epoch <= 0 || save_data.saved_at_epoch > Date.now()) {
+                save_to_localStorage({key: is_on_dev() ? dev_save_key : save_key});
+            }
+        }
+
         if(any_warnings) {
             set_loading_screen_warnings_warning();
         }
@@ -5136,10 +5164,13 @@ function load(save_data) {
  */
 function load_from_file(save_string) {
     try{
+        const importedSave = JSON.parse(atob(save_string));
+        importedSave.saved_at_epoch = Date.now();
+        const serializedSave = JSON.stringify(importedSave);
         if(is_on_dev()) {
-            localStorage.setItem(dev_save_key, atob(save_string));
+            localStorage.setItem(dev_save_key, serializedSave);
         } else {
-            localStorage.setItem(save_key, atob(save_string));
+            localStorage.setItem(save_key, serializedSave);
         }        
         window.location.reload(false);
     } catch (error) {
@@ -5156,15 +5187,15 @@ function load_from_localstorage() {
     try{
         if(is_on_dev()) {
             if(localStorage.getItem(dev_save_key)){
-                load(JSON.parse(localStorage.getItem(dev_save_key)));
+                load(JSON.parse(localStorage.getItem(dev_save_key)), {allowOfflineCatchup: true});
                 log_message("Loaded dev save. If you want to use save from live version, import it through options panel or manually");
             } else {
                 //no need to check if it should import or do a fresh start (in case it's a result of hard reset), as that's already handled elsewhere
-                load(JSON.parse(localStorage.getItem(save_key)));
+                load(JSON.parse(localStorage.getItem(save_key)), {allowOfflineCatchup: true});
                 log_message("Dev save was not found. Loaded live version save.");
             }
         } else {
-            load(JSON.parse(localStorage.getItem(save_key)));
+            load(JSON.parse(localStorage.getItem(save_key)), {allowOfflineCatchup: true});
         }
     } catch(error) {
         is_loading_error = true;
@@ -5179,7 +5210,9 @@ function load_backup() {
     try{
         if(is_on_dev()) {
             if(localStorage.getItem(dev_backup_key)){
-                localStorage.setItem(dev_save_key, localStorage.getItem(dev_backup_key));
+                const backupSave = JSON.parse(localStorage.getItem(dev_backup_key));
+                backupSave.saved_at_epoch = Date.now();
+                localStorage.setItem(dev_save_key, JSON.stringify(backupSave));
                 window.location.reload(false);
             } else {
                 console.log("Can't load backup as there is none yet.");
@@ -5187,7 +5220,9 @@ function load_backup() {
             }
         } else {
             if(localStorage.getItem(backup_key)){
-                localStorage.setItem(save_key, localStorage.getItem(backup_key));
+                const backupSave = JSON.parse(localStorage.getItem(backup_key));
+                backupSave.saved_at_epoch = Date.now();
+                localStorage.setItem(save_key, JSON.stringify(backupSave));
                 window.location.reload(false);
             } else {
                 console.log("Can't load backup as there is none yet.")
@@ -5204,7 +5239,9 @@ function load_other_release_save() {
     try{
         if(is_on_dev()) {
             if(localStorage.getItem(save_key)){
-                localStorage.setItem(dev_save_key, localStorage.getItem(save_key));
+                const otherSave = JSON.parse(localStorage.getItem(save_key));
+                otherSave.saved_at_epoch = Date.now();
+                localStorage.setItem(dev_save_key, JSON.stringify(otherSave));
                 window.location.reload(false);
             } else {
                 console.log("There are no saves on the other release.")
@@ -5212,7 +5249,9 @@ function load_other_release_save() {
             }
         } else {
             if(localStorage.getItem(dev_save_key)){
-                localStorage.setItem(save_key, localStorage.getItem(dev_save_key));
+                const otherSave = JSON.parse(localStorage.getItem(dev_save_key));
+                otherSave.saved_at_epoch = Date.now();
+                localStorage.setItem(save_key, JSON.stringify(otherSave));
                 window.location.reload(false);
             } else {
                 console.log("There are no saves on the other release.");
@@ -5286,12 +5325,57 @@ function update_effect_durations({time_in_minutes = 1, is_travel}) {
     return were_stats_updated;
 }
 
+function complete_offline_catchup() {
+    const processedSeconds = Math.floor(offline_catchup_ticks_total / tickrate);
+    const capText = offline_catchup_was_capped ? " (8-hour limit reached)" : "";
+
+    document.getElementById("offline_catchup_overlay")?.remove();
+    offline_catchup_ticks_total = 0;
+    offline_catchup_was_capped = false;
+    save_counter = 0;
+    backup_counter = 0;
+
+    log_message(`Offline progress applied for ${formatOfflineProgress(processedSeconds)}${capText}.`, "activity_finished");
+    save_to_localStorage({key: is_on_dev() ? dev_save_key : save_key});
+}
+
+function update_offline_catchup_overlay() {
+    let overlay = document.getElementById("offline_catchup_overlay");
+    if(!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "offline_catchup_overlay";
+        overlay.className = "offline-catchup-overlay";
+        overlay.setAttribute("role", "status");
+        overlay.setAttribute("aria-live", "polite");
+        document.body.appendChild(overlay);
+    }
+    overlay.textContent = `Catching up game progress… ${formatOfflineProgress(Math.ceil(offline_catchup_ticks_remaining / tickrate))} remaining`;
+}
+
 function update() {
+    const tick_delay = offline_catchup_ticks_remaining > 0 ? 0 : 1000/tickrate - time_adjustment;
     setTimeout(() => {
+        const batch_size = offline_catchup_ticks_remaining > 0 ? 100 : 1;
+        for(let i = 0; i < batch_size; i++) {
+            const was_catching_up = offline_catchup_ticks_remaining > 0;
+            update_game_tick();
+            if(!was_catching_up || offline_catchup_ticks_remaining === 0) {
+                break;
+            }
+        }
+        update();
+    }, tick_delay);
+}
+
+function update_game_tick() {
+        const is_offline_catchup_tick = offline_catchup_ticks_remaining > 0;
         end_date = Date.now();
         //basically when previous tick ends, used for timer smoothing
+        const elapsedSincePreviousTick = end_date - start_date;
 
-        time_variance_accumulator += ((end_date - start_date) - 1000/tickrate);
+        if(!is_offline_catchup_tick) {
+            time_variance_accumulator += (elapsedSincePreviousTick - 1000/tickrate);
+        }
         //duration of previous tick, minus time it was supposed to take
         //important to keep it between setting end_date and start_date, so they are 2 completely separate values
 
@@ -5301,6 +5385,20 @@ function update() {
         so before this assignment, start_date is when previous tick started
         and end_date is when previous_tick ended
         */
+
+        let didDetectOfflineGap = false;
+        if(!is_offline_catchup_tick && window.__IDLERPG_ANDROID_APP__ && !current_location?.parent_location) {
+            const totalElapsedSeconds = getOfflineProgressSeconds(end_date - elapsedSincePreviousTick, end_date);
+            const missedSeconds = Math.max(0, totalElapsedSeconds - 1);
+            if(missedSeconds > 0) {
+                didDetectOfflineGap = true;
+                offline_catchup_ticks_remaining = missedSeconds * tickrate;
+                offline_catchup_ticks_total = totalElapsedSeconds * tickrate;
+                offline_catchup_was_capped = elapsedSincePreviousTick > MAX_OFFLINE_PROGRESS_SECONDS * 1000;
+                update_offline_catchup_overlay();
+                log_message(`Catching up offline progress for ${formatOfflineProgress(missedSeconds)}...`, "activity_finished");
+            }
+        }
 
         let were_stats_updated = false;
         const prev_day = current_game_time.day;
@@ -5606,7 +5704,7 @@ function update() {
                     log_message(`"${sounds[Math.floor(Math.random()*sounds.length)]}"`, "background");
                 }
             }
-            if (current_activity && Math.random() < 1/100) {
+            if (!is_offline_catchup_tick && current_activity && Math.random() < 1/100) {
                 sounds = activities[current_activity.activity_name].getBackgroundNoises();
                 if(sounds.length > 0){
                     log_message(`"${sounds[Math.floor(Math.random()*sounds.length)]}"`, "background");
@@ -5659,7 +5757,7 @@ function update() {
         }
         
         save_counter += 1;
-        if(save_counter >= save_period*tickrate) {
+        if(!is_offline_catchup_tick && !didDetectOfflineGap && save_counter >= save_period*tickrate) {
             save_counter = 0;
             if(is_on_dev()) {
                 save_to_localStorage({key: dev_save_key});
@@ -5670,7 +5768,7 @@ function update() {
         } //save in regular intervals, irl time independent from tickrate
 
         backup_counter += 1;
-        if(backup_counter >= backup_period*tickrate) {
+        if(!is_offline_catchup_tick && !didDetectOfflineGap && backup_counter >= backup_period*tickrate) {
             backup_counter = 0;
             let saved_at;
             if(is_on_dev()) {
@@ -5716,9 +5814,19 @@ function update() {
             }
         }
 
-        total_playtime += 1/tickrate;
-        update();
-    }, 1000/tickrate - time_adjustment);
+        if(!is_offline_catchup_tick) {
+            total_playtime += 1/tickrate;
+        }
+
+        if(is_offline_catchup_tick) {
+            offline_catchup_ticks_remaining--;
+            if(offline_catchup_ticks_remaining % (60 * tickrate) === 0) {
+                update_offline_catchup_overlay();
+            }
+            if(offline_catchup_ticks_remaining === 0) {
+                complete_offline_catchup();
+            }
+        }
     //uses time_adjustment based on time_variance_accumulator for more precise overall stabilization
     //(instead of only stabilizing relative to previous tick, it stabilizes relative to sum of deviations)
     //probably completely unnecessary lol, but hey, it sounds cool
@@ -5731,6 +5839,17 @@ function run() {
 
     if(current_location.parent_location) {
         start_combat();
+    }
+
+    if(offline_catchup_ticks_remaining > 0) {
+        update_offline_catchup_overlay();
+        log_message(`Catching up offline progress for ${formatOfflineProgress(Math.floor(offline_catchup_ticks_total / tickrate))}...`, "activity_finished");
+    }
+
+    if(offline_catchup_skipped_reason) {
+        log_message(offline_catchup_skipped_reason, "activity_finished");
+        save_to_localStorage({key: is_on_dev() ? dev_save_key : save_key});
+        offline_catchup_skipped_reason = "";
     }
     
     update_displayed_health();

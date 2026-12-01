@@ -3,6 +3,10 @@
 (() => {
   "use strict";
 
+  // The bundled game uses this marker to keep Android-only offline behavior
+  // out of the browser build.
+  window.__IDLERPG_ANDROID_APP__ = true;
+
   const timeoutMs = 20000;
   const startupErrors = [];
   const describe = (value) => String(value ?? "unknown error").replace(/\s+/g, " ").slice(0, 180);

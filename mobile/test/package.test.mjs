@@ -39,7 +39,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=13/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=3/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=4/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
@@ -136,4 +136,13 @@ test("Android Play stays hidden until ready and offers a reload if startup stall
  assert.match(startup,/unhandledrejection/);
  assert.match(startup,/game bundle did not report a loading step/);
  assert.match(startup,/window\.location\.reload\(\)/);
+});
+
+test("offline catch-up overlay blocks accidental taps and shows progress",()=>{
+ const root=dirname(new URL(import.meta.url).pathname);
+ const css=readFileSync(join(root,"..","android.css"),"utf8");
+ const main=readFileSync(join(root,"..","..","src","main.js"),"utf8");
+ assert.match(css,/\.offline-catchup-overlay\s*\{[\s\S]*position: fixed;[\s\S]*inset: 0;[\s\S]*pointer-events: all;/);
+ assert.match(main,/Catching up game progress…/);
+ assert.match(main,/offline_catchup_overlay/);
 });
