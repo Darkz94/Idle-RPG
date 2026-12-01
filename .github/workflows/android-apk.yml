@@ -24,6 +24,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    # Browser-only UI releases can update shared HTML/assets without rebuilding or publishing an APK.
+    # Use [skip android] in the commit message for those explicitly browser-only changes.
+    if: ${{ !contains(github.event.head_commit.message, '[skip android]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     outputs:

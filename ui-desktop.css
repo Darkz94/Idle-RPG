@@ -1,0 +1,479 @@
+/* Browser Modern desktop presentation. The game nodes and handlers stay intact. */
+#ui_desktop_header,
+#ui_desktop_nav { display: none; }
+
+@media (min-width: 1101px) {
+  body:not(.ui-classic) {
+    --ui-bg: #101817;
+    --ui-panel: #1a2929;
+    --ui-panel-raised: #203333;
+    --ui-border: #3e5652;
+    --ui-gold: #d5b16d;
+    --ui-text: #edf1e8;
+    --ui-muted: #b8c5bb;
+    margin: 0;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 64% 0%, #20342f 0%, #101817 68%);
+    color: var(--ui-text);
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  }
+
+  body:not(.ui-classic) #ui_desktop_header {
+    position: fixed;
+    z-index: 90;
+    inset: 0 0 auto 0;
+    box-sizing: border-box;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 25px;
+    border-bottom: 1px solid #314542;
+    background: rgba(16, 25, 24, .97);
+    box-shadow: 0 4px 18px rgba(0,0,0,.2);
+  }
+  body:not(.ui-classic) .ui_brand_mark {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #b9955a;
+    border-radius: 11px;
+    background: #253a34;
+    color: #e8d19a;
+    font-size: 19px;
+  }
+  body:not(.ui-classic) .ui_brand_text { display: grid; gap: 1px; }
+  body:not(.ui-classic) .ui_brand_text strong {
+    color: #f1e6cb;
+    font: 600 20px/1.15 Georgia, "Times New Roman", serif;
+  }
+  body:not(.ui-classic) .ui_brand_text small {
+    color: #92a399;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  body:not(.ui-classic) #ui_desktop_nav {
+    position: fixed;
+    z-index: 90;
+    inset: 68px auto 45px 0;
+    box-sizing: border-box;
+    width: 205px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 23px 12px 16px;
+    overflow-y: auto;
+    border-right: 1px solid #2f4240;
+    background: rgba(16, 25, 24, .96);
+  }
+  body:not(.ui-classic) .ui_nav_label {
+    margin: 0 10px 7px;
+    color: #82958d;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .09em;
+  }
+  body:not(.ui-classic) .ui_nav_label_secondary { margin-top: 2px; }
+  body:not(.ui-classic) .ui_nav_divider {
+    height: 1px;
+    margin: 12px 6px 9px;
+    background: #2d3d3f;
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #c1cbc4;
+    cursor: pointer;
+    text-align: left;
+    font: 500 14px/1.25 system-ui, sans-serif;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item > span:first-child {
+    width: 24px;
+    flex: 0 0 24px;
+    color: #91a59a;
+    text-align: center;
+    font-size: 17px;
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item:hover {
+    border-color: #40534c;
+    background: #1b2a27;
+    color: #f0e4c8;
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item[aria-pressed="true"] {
+    border-color: #8c7345;
+    background: #28342c;
+    color: #f1e6cc;
+    font-weight: 700;
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item[aria-pressed="true"]::before {
+    position: absolute;
+    inset: 8px auto 8px -1px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #d2ad68;
+    content: "";
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item[aria-pressed="true"] > span:first-child { color: #e1c98f; }
+  body:not(.ui-classic) .ui_desktop_nav_utility { min-height: 42px; }
+
+  body:not(.ui-classic) #ui_mobile_nav { display: none !important; }
+  body:not(.ui-classic) #main_content {
+    position: fixed;
+    inset: 68px 0 45px 205px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(118px, auto) minmax(260px, 1fr) minmax(250px, 1fr);
+    align-content: stretch;
+    gap: 13px;
+    width: auto;
+    height: auto;
+    max-width: none;
+    margin: 0;
+    padding: 17px 20px 19px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  body:not(.ui-classic) #main_content::before { content: none; }
+  body:not(.ui-classic) #global_content { display: contents; }
+  body:not(.ui-classic) #global_content > .box_div,
+  body:not(.ui-classic) #main_content > #message_log_div,
+  body:not(.ui-classic) #global_content > #inventory_combat_switch_selection {
+    position: relative;
+    inset: auto;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1c2c2d, #172425);
+    box-shadow: inset 0 1px rgba(255,255,255,.035), 0 5px 16px rgba(0,0,0,.18);
+    color: var(--ui-text);
+  }
+  body:not(.ui-classic) #basic_character_info_div { grid-area: status; width: auto; height: 118px; min-height: 118px; padding: 2px 0; }
+  body:not(.ui-classic) #time_and_location { grid-area: time; width: auto; height: 118px; min-height: 118px; }
+  body:not(.ui-classic) #location_div { grid-area: location; width: auto; height: auto; min-height: 260px; padding: 14px; }
+  body:not(.ui-classic) #location_related_div { grid-area: actions; width: auto; height: auto; min-height: 250px; overflow: auto; }
+  body:not(.ui-classic) #journal_div { grid-area: journal; width: auto; height: auto; min-height: 260px; overflow: hidden; }
+  body:not(.ui-classic) #skills_and_stances_div { grid-area: skills; width: auto; height: auto; min-height: 250px; overflow: hidden; }
+  body:not(.ui-classic) #message_log_div { grid-area: messages; width: auto; height: auto; min-height: 250px; padding: 8px; overflow: hidden; }
+  body:not(.ui-classic) #character_div { grid-area: character; width: auto; height: auto; min-height: 300px; overflow: hidden; }
+  body:not(.ui-classic) #combat_div { grid-area: fight; width: auto; height: auto; min-height: 300px; overflow: auto; }
+  body:not(.ui-classic) #character_combat_management,
+  body:not(.ui-classic) #inventory_div { grid-area: management; width: auto; height: auto; min-height: 140px; overflow: auto; }
+  body:not(.ui-classic) #inventory_combat_switch_selection {
+    grid-area: switch;
+    width: auto;
+    height: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  body:not(.ui-classic) :is(#switch_to_inventory,#switch_to_combat) {
+    box-sizing: border-box;
+    flex: 1 1 50%;
+    width: auto;
+    min-width: 0;
+    float: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    line-height: 42px;
+    font-size: 14px;
+  }
+
+  /* Overview reuses the existing location, action, journal and skill panels. */
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #main_content {
+    grid-template-areas:
+      "status status status status time time time time time time time time"
+      "location location location location location location location journal journal journal journal journal"
+      "actions actions actions actions actions actions actions skills skills skills skills skills";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#location_div):not(#location_related_div):not(#journal_div):not(#skills_and_stances_div) {
+    display: none !important;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #message_log_div { display: none !important; }
+
+  /* Explore focuses on the active location, its combat area, actions and messages. */
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #main_content {
+    grid-template-rows: minmax(118px, auto) minmax(280px, 1fr) minmax(260px, 1fr);
+    grid-template-areas:
+      "status status status status time time time time time time time time"
+      "location location location location location location location fight fight fight fight fight"
+      "actions actions actions actions actions actions actions messages messages messages messages messages";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#location_div):not(#location_related_div):not(#combat_div) { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #message_log_div { display:block; }
+
+  /* Combat keeps native enemy rows, character attack controls, zone actions and log. */
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #main_content {
+    grid-template-rows: minmax(118px, auto) minmax(120px, auto) minmax(145px, auto) minmax(290px, 1fr) minmax(210px, .7fr);
+    grid-template-areas:
+      "status status status status time time time time time time time time"
+      "location location location location location location location location location location location location"
+      "management management management management management management management management management switch switch switch"
+      "fight fight fight fight fight fight fight fight actions actions actions actions"
+      "messages messages messages messages messages messages messages messages messages messages messages messages";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#location_div):not(#location_related_div):not(#combat_div):not(#character_combat_management):not(#inventory_div):not(#inventory_combat_switch_selection) { display: none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #location_div { min-height: 120px; overflow: visible; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #location_description_div { max-height: 42px; overflow: auto; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #message_log_div { display: block; }
+  body:not(.ui-classic).ui-combat-inventory[data-ui-desktop-tab="combat"] #inventory_div { min-height: 430px; }
+
+  /* Character, skills, inventory, journal and messages each receive a focused page. */
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #main_content {
+    grid-template-rows: minmax(118px, auto) minmax(450px, 1fr);
+    grid-template-areas: "status status status status time time time time time time time time" "detail detail detail detail detail detail detail detail detail detail detail detail";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #character_div { grid-area: detail; }
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #skills_and_stances_div { grid-area: detail; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div { grid-area: detail; }
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #journal_div { grid-area: detail; }
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #message_log_div { grid-area: detail; }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#character_div),
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#skills_and_stances_div),
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#inventory_div),
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #global_content > :not(#basic_character_info_div):not(#time_and_location):not(#journal_div),
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #global_content > :not(#basic_character_info_div):not(#time_and_location),
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #message_log_div { display: none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #global_content > :not(#basic_character_info_div):not(#time_and_location) { display: none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #character_div { min-height: 450px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #skills_and_stances_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #journal_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #message_log_div { min-height: 450px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_combat_switch_selection,
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #inventory_combat_switch_selection { display: none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #character_combat_management,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #character_combat_management { display: none !important; }
+
+  /* Shared panel and control treatment; native actions and current game values remain. */
+  body:not(.ui-classic) .box_div { border-color: #3e5652; border-radius: 14px; }
+  body:not(.ui-classic) :is(#location_name_div,#journal_control_div,#skill_and_stance_control_div) {
+    color: #e7d19b;
+    border-color: #66563a;
+  }
+  body:not(.ui-classic) :is(#time_and_weather_div,#money_div) {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-color: #40534d;
+    background: rgba(22, 35, 33, .9);
+    color: #dce4da;
+    font-size: 14px;
+  }
+  body:not(.ui-classic) #character_name_field {
+    border-color: #8b7045;
+    border-radius: 7px;
+    background: #26362f;
+    color: #e7d19b;
+    font-size: 17px;
+  }
+  body:not(.ui-classic) :is(#character_xp_div,#character_stamina_div,#character_mana_div,#character_health_div) { width: calc(100% - 28px); }
+  body:not(.ui-classic) :is(#character_xp_bar_max,#character_stamina_bar_max,#character_mana_bar_max,#character_healthbar_max) { border-radius: 6px; }
+  body:not(.ui-classic) :is(#character_xp_value,#character_stamina_value,#character_mana_value,#character_health_value) { font-size: 13px; }
+  body:not(.ui-classic) .activable_buttons > div,
+  body:not(.ui-classic) .sl_button,
+  body:not(.ui-classic) .options_button,
+  body:not(.ui-classic) .character_control_button,
+  body:not(.ui-classic) .inventory_control_button,
+  body:not(.ui-classic) .journal_control_button,
+  body:not(.ui-classic) .skill_stance_control_button,
+  body:not(.ui-classic) .message_control_button {
+    border-radius: 7px;
+    font-size: 14px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  body:not(.ui-classic) .active_selection_button { background-color: #34443a; color: #fff0cf; }
+  body:not(.ui-classic) :is(.action_travel,.start_dialogue,.start_trade,.start_game_action,.dialogue_textline,.end_dialogue_button,.dialogue_trade,.backstep_dialogue_button,.start_activity,.activity_unavailable) {
+    box-sizing: border-box;
+    min-height: 38px;
+    padding: 8px 10px;
+    border-radius: 7px;
+  }
+  body:not(.ui-classic) #inventory_content_div { padding: 5px 6px; }
+  body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control) {
+    min-height: 40px;
+    margin: 4px 0;
+    padding: 7px 7px 7px 3px;
+    border: 1px solid #40534c;
+    border-radius: 8px;
+    background: rgba(23, 39, 37, .78);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  body:not(.ui-classic) #inventory_content_div :is(.inventory_item_control,.equipped_item_control):hover {
+    border-color: #b9955a;
+    background: #263730;
+  }
+  body:not(.ui-classic) #inventory_content_div .item_name { color: #f0f2e9; }
+  body:not(.ui-classic) #inventory_content_div .item_slot,
+  body:not(.ui-classic) #inventory_content_div .item_category { color: #a9cdb7; }
+  body:not(.ui-classic) #inventory_content_div .item_count { color: #e7c581; }
+  body:not(.ui-classic) #ui_inventory_toolbar {
+    top: 38px;
+    left: 10px;
+    right: 10px;
+    height: 42px;
+    gap: 7px;
+  }
+  body:not(.ui-classic) #ui_inventory_search,
+  body:not(.ui-classic) #ui_inventory_quality { height: 36px; font-size: 14px; padding: 6px 10px; }
+  body:not(.ui-classic) #ui_inventory_quality { min-width: 115px; }
+  body:not(.ui-classic) #ui_inventory_match_count { flex-basis: 64px; font-size: 12px; }
+  body:not(.ui-classic) #ui_inventory_clear { width: 32px; height: 34px; flex-basis: 32px; }
+  body:not(.ui-classic) #inventory_content_div { margin-top: 48px; height: calc(100% - 128px); overflow: auto; }
+  body:not(.ui-classic) #character_content_div { height: calc(100% - 52px); overflow: auto; }
+  body:not(.ui-classic) #character_control_div { bottom: 4px; height: 38px; }
+  body:not(.ui-classic) #journal_content_div { height: calc(100% - 46px); overflow: auto; }
+  body:not(.ui-classic) #skills_and_stances_content_div { height: calc(100% - 48px); overflow: hidden; }
+  body:not(.ui-classic) :is(#skill_list_div,#stance_list_div,#magic_list_div) { height: 100%; }
+  body:not(.ui-classic) #skill_list { height: calc(100% - 56px); overflow: auto; }
+  body:not(.ui-classic) #message_box_div { box-sizing: border-box; width: 100%; height: calc(100% - 55px); overflow: auto; }
+  body:not(.ui-classic) #message_controls { box-sizing: border-box; left: 0; bottom: 0; width: 100%; display: flex; flex-wrap: wrap; gap: 3px; }
+  body:not(.ui-classic) #message_controls > div { float: none; flex: 1 1 auto; min-width: 50px; margin: 0; padding: 5px; }
+  body:not(.ui-classic) #location_description_div { box-sizing: border-box; width: 100%; max-width: none; max-height: calc(100% - 42px); overflow: auto; }
+  body:not(.ui-classic) #location_types_div { display: flex; flex-wrap: wrap; gap: 5px; }
+  body:not(.ui-classic) #location_related_div #location_actions_div { box-sizing: border-box; width: 100%; height: 100%; overflow: auto; }
+  body:not(.ui-classic) #character_combat_management #attack_stats,
+  body:not(.ui-classic) #combat_div :is(.enemy_name,.enemy_stats) { box-sizing: border-box; width: 100%; }
+  body:not(.ui-classic) #character_combat_management #character_stance_name { box-sizing: border-box; width: min(100%, 420px); border-color: #53665c; border-radius: 8px; }
+  body:not(.ui-classic) #character_combat_management #character_attack_bar,
+  body:not(.ui-classic) #combat_div .enemy_attack_bar { border-radius: 6px; }
+  body:not(.ui-classic) #combat_div .enemy_div { box-sizing: border-box; min-height: 70px; border-radius: 8px; outline: 1px solid #465a51; overflow: hidden; }
+  body:not(.ui-classic) #inventory_sorting_div { bottom: 38px; height: 30px; }
+  body:not(.ui-classic) #inventory_control_div { bottom: 4px; height: 30px; }
+  body:not(.ui-classic) #inventory_sorting_div > div,
+  body:not(.ui-classic) #inventory_control_div > div { padding: 6px 3px; font-size: 13px; }
+
+  body:not(.ui-classic) :is(.item_tooltip,.job_tooltip,.location_tooltip,.recipe_tooltip,.stat_tooltip,.skill_tooltip,.stance_tooltip,.active_effect_tooltip,.bestiary_entry_tooltip,.anthology_entry_tooltip,.race_choice_tooltip,#effects_tooltip,#temperature_tooltip,#location_description_tooltip,#export_button_tooltip) {
+    z-index: 1200;
+    box-sizing: border-box;
+    max-width: min(460px, calc(100vw - 32px));
+    padding: 11px 13px;
+    border: 1px solid #9b8252;
+    border-radius: 11px;
+    background: rgba(23, 34, 32, .98);
+    box-shadow: 0 12px 36px rgba(0,0,0,.55);
+    color: #f1f1e8;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  body:not(.ui-classic) #options_panel {
+    z-index: 1400;
+    box-sizing: border-box;
+    max-width: min(720px, calc(100vw - 32px));
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
+    border: 1px solid #90794f;
+    border-radius: 14px;
+    background: #192624;
+    color: #ecf0e7;
+    box-shadow: 0 16px 44px rgba(0,0,0,.55);
+  }
+  body:not(.ui-classic) #options_choices { box-sizing: border-box; padding: 53px 18px 16px; }
+  body:not(.ui-classic) #close_options {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #806d49;
+    border-radius: 9px;
+    background: #26362f;
+    color: #f0e1bf;
+    outline: 0;
+    font-size: 26px;
+    line-height: 38px;
+  }
+  body:not(.ui-classic) #hero_creation_panel { z-index: 1300; }
+  body:not(.ui-classic) #options_panel .options_choice {
+    min-height: 42px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(101,127,113,.3);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  body:not(.ui-classic) #options_panel :is(input,select,button) { accent-color: #c7a160; }
+  body:not(.ui-classic) :is(.item_tooltip,.job_tooltip,.location_tooltip,.recipe_tooltip,.stat_tooltip,.skill_tooltip,.stance_tooltip,.active_effect_tooltip,.bestiary_entry_tooltip,.anthology_entry_tooltip,#effects_tooltip,#temperature_tooltip,#location_description_tooltip) { overflow-wrap: anywhere; }
+  body:not(.ui-classic) :is(button,[role="button"],.inventory_control_button,.journal_control_button,.character_control_button,.skill_stance_control_button,.message_control_button):focus-visible {
+    outline: 2px solid #e0c27f !important;
+    outline-offset: 2px;
+  }
+  body:not(.ui-classic) #bottom_panel_div {
+    z-index: 90;
+    box-sizing: border-box;
+    height: 45px;
+    gap: 5px;
+    padding: 0 10px;
+    border-top: 1px solid #344944;
+    background: #111b1a;
+  }
+  body:not(.ui-classic) #bottom_panel_div .sl_button {
+    min-width: 62px;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid #40534c;
+    background: #1e302b;
+    color: #e6e8dd;
+    text-align: center;
+  }
+  body:not(.ui-classic) #ui_mode_toggle {
+    border-color: #987b4c;
+    background: #25372f;
+    color: #f1e6cc;
+    font-size: 13px;
+  }
+  body:not(.ui-classic) #bottom_panel_div > .repo_link,
+  body:not(.ui-classic) #bottom_panel_div > .financial_link { opacity: .78; }
+  body:not(.ui-classic) ::-webkit-scrollbar { width: 10px; height: 10px; }
+  body:not(.ui-classic) ::-webkit-scrollbar-track { border-radius: 8px; background: #111d1b; }
+  body:not(.ui-classic) ::-webkit-scrollbar-thumb { border: 2px solid #111d1b; border-radius: 8px; background: #52645b; }
+
+  @media (max-height: 760px) {
+    body:not(.ui-classic) #main_content { padding-top: 12px; padding-bottom: 12px; gap: 10px; }
+    body:not(.ui-classic) #main_content { grid-template-rows: minmax(104px, auto) minmax(210px, 1fr) minmax(210px, 1fr); }
+    body:not(.ui-classic)[data-ui-desktop-tab="combat"] #main_content { grid-template-rows: minmax(104px, auto) minmax(110px, auto) minmax(115px, auto) minmax(230px, 1fr) minmax(170px, .7fr); }
+    body:not(.ui-classic) #basic_character_info_div,
+    body:not(.ui-classic) #time_and_location { height: 104px; min-height: 104px; }
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1280px) {
+  body:not(.ui-classic) #ui_desktop_nav { width: 178px; padding-right: 8px; padding-left: 8px; }
+  body:not(.ui-classic) #main_content { left: 178px; padding-right: 13px; padding-left: 13px; gap: 10px; }
+  body:not(.ui-classic) .ui_desktop_nav_item { gap: 8px; padding-right: 7px; padding-left: 7px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.ui-classic) #ui_desktop_nav *, body:not(.ui-classic) #bottom_panel_div *, body:not(.ui-classic) .box_div * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

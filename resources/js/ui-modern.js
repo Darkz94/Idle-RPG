@@ -1,47 +1,134 @@
-/* Idle-RPG UI foundation v1: UI-only preferences, outside the game save. */
+/* Idle-RPG UI shell: presentation-only navigation for the browser Modern UI. */
 (() => {
   "use strict";
   const KEY = "idle-rpg.ui.v1";
-  const TABS = [
+  const MOBILE_TABS = [
     ["hero", "Hero"],
     ["world", "Explore"],
     ["skills", "Skills"],
     ["journal", "Journal"],
     ["log", "Events"]
   ];
-  let preference = {modern: true, tab: "world"};
+  const DESKTOP_TABS = [
+    ["overview", "Overview", "⌂"],
+    ["explore", "Explore", "⌖"],
+    ["combat", "Combat", "⚔"],
+    ["character", "Character", "♙"],
+    ["skills", "Skills", "✧"],
+    ["inventory", "Inventory", "▤"],
+    ["journal", "Journal", "☷"],
+    ["messages", "Messages", "◉"]
+  ];
+  let preference = {modern: true, tab: "world", desktopTab: "overview"};
+  let classicPanelDisplay = null;
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) || "{}");
     if (typeof stored.modern === "boolean") preference.modern = stored.modern;
-    if (TABS.some(([id]) => id === stored.tab)) preference.tab = stored.tab;
+    if (MOBILE_TABS.some(([id]) => id === stored.tab)) preference.tab = stored.tab;
+    if (DESKTOP_TABS.some(([id]) => id === stored.desktopTab)) preference.desktopTab = stored.desktopTab;
   } catch (_) { /* storage can be unavailable; use safe defaults */ }
 
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(preference)); }
-    catch (_) { /* preference persistence is optional */ }
+    catch (_) { /* presentation preferences are optional */ }
+  }
+
+  function readPanelDisplay() {
+    return {
+      inventory: getComputedStyle(document.documentElement).getPropertyValue("--inventory_div_display").trim(),
+      combat: getComputedStyle(document.documentElement).getPropertyValue("--character_combat_div_display").trim()
+    };
+  }
+
+  function restorePanelDisplay() {
+    if (!classicPanelDisplay) return;
+    document.documentElement.style.setProperty("--inventory_div_display", classicPanelDisplay.inventory || "block");
+    document.documentElement.style.setProperty("--character_combat_div_display", classicPanelDisplay.combat || "none");
   }
 
   function init() {
     const footer = document.getElementById("bottom_panel_div");
     const main = document.getElementById("main_content");
     if (!footer || !main) return;
+    classicPanelDisplay = readPanelDisplay();
 
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.id = "ui_mode_toggle";
     toggle.title = "Switch between the refreshed layout and the original appearance";
     toggle.addEventListener("click", () => {
+      if (preference.modern) restorePanelDisplay();
+      else classicPanelDisplay = readPanelDisplay();
       preference.modern = !preference.modern;
       apply();
       persist();
     });
     footer.insertBefore(toggle, document.getElementById("repo_link"));
 
-    const navigation = document.createElement("nav");
-    navigation.id = "ui_mobile_nav";
-    navigation.setAttribute("aria-label", "Game sections");
-    const buttons = new Map();
-    for (const [id, name] of TABS) {
+    const header = document.createElement("header");
+    header.id = "ui_desktop_header";
+    header.innerHTML = '<span class="ui_brand_mark" aria-hidden="true">✦</span>' +
+      '<span class="ui_brand_text"><strong>Yet Another Idle RPG</strong><small>ADVENTURER’S CHRONICLE</small></span>';
+
+    const desktopNav = document.createElement("nav");
+    desktopNav.id = "ui_desktop_nav";
+    desktopNav.setAttribute("aria-label", "Game sections");
+    const desktopButtons = new Map();
+    const sectionLabel = document.createElement("div");
+    sectionLabel.className = "ui_nav_label";
+    sectionLabel.textContent = "ADVENTURER";
+    desktopNav.appendChild(sectionLabel);
+    for (const [id, name, icon] of DESKTOP_TABS) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ui_desktop_nav_item";
+      button.dataset.uiDesktopTab = id;
+      button.title = name;
+      button.setAttribute("aria-label", name);
+      button.innerHTML = '<span aria-hidden="true">' + icon + '</span><span>' + name + '</span>';
+      button.addEventListener("click", () => {
+        preference.desktopTab = id;
+        if (id === "combat") {
+          window.switchToCombat?.();
+          document.body.classList.remove("ui-combat-inventory");
+        }
+        if (id === "inventory") window.switchToInventory?.();
+        apply();
+        persist();
+        main.scrollTop = 0;
+      });
+      desktopNav.appendChild(button);
+      desktopButtons.set(id, button);
+    }
+    document.getElementById("switch_to_inventory")?.addEventListener("click", () => {
+      document.body.classList.add("ui-combat-inventory");
+    });
+    document.getElementById("switch_to_combat")?.addEventListener("click", () => {
+      document.body.classList.remove("ui-combat-inventory");
+    });
+    const divider = document.createElement("div");
+    divider.className = "ui_nav_divider";
+    desktopNav.appendChild(divider);
+    const helpLabel = document.createElement("div");
+    helpLabel.className = "ui_nav_label ui_nav_label_secondary";
+    helpLabel.textContent = "GAME";
+    desktopNav.appendChild(helpLabel);
+    for (const [id, name, icon] of [["settings", "Settings", "⚙"], ["help", "Help", "?"]]) {
+      const source = document.getElementById(id === "settings" ? "options_button" : "help_button");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ui_desktop_nav_item ui_desktop_nav_utility";
+      button.title = name;
+      button.innerHTML = '<span aria-hidden="true">' + icon + '</span><span>' + name + '</span>';
+      button.addEventListener("click", () => source?.click());
+      desktopNav.appendChild(button);
+    }
+
+    const mobileNav = document.createElement("nav");
+    mobileNav.id = "ui_mobile_nav";
+    mobileNav.setAttribute("aria-label", "Game sections");
+    const mobileButtons = new Map();
+    for (const [id, name] of MOBILE_TABS) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = name;
@@ -51,21 +138,35 @@
         persist();
         window.scrollTo({top: 0, behavior: "auto"});
       });
-      navigation.appendChild(button);
-      buttons.set(id, button);
+      mobileNav.appendChild(button);
+      mobileButtons.set(id, button);
     }
-    document.body.appendChild(navigation);
+    document.body.insertBefore(header, main);
+    document.body.insertBefore(desktopNav, main);
+    document.body.appendChild(mobileNav);
 
     function apply() {
       document.body.classList.toggle("ui-classic", !preference.modern);
       document.body.dataset.uiTab = preference.tab;
+      document.body.dataset.uiDesktopTab = preference.desktopTab;
+      if (preference.modern && window.matchMedia("(min-width: 1101px)").matches) {
+        if (preference.desktopTab === "combat") {
+          window.switchToCombat?.();
+          document.body.classList.remove("ui-combat-inventory");
+        }
+        if (preference.desktopTab === "inventory") window.switchToInventory?.();
+      }
       toggle.textContent = preference.modern ? "Classic UI" : "Modern UI";
       toggle.setAttribute("aria-pressed", String(preference.modern));
-      for (const [id, button] of buttons) {
+      for (const [id, button] of mobileButtons) {
         button.setAttribute("aria-pressed", String(preference.tab === id));
+      }
+      for (const [id, button] of desktopButtons) {
+        button.setAttribute("aria-pressed", String(preference.desktopTab === id));
       }
     }
     apply();
+    window.matchMedia("(min-width: 1101px)").addEventListener?.("change", apply);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once: true});

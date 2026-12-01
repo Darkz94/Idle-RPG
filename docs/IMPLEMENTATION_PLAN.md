@@ -418,3 +418,13 @@ Before implementation, review this file and the Word roadmap. For each developme
 - `mobile/stage-web.mjs` advances the Android stylesheet cache key to v13. Browser UI and game logic are unchanged.
 - **Verification:** `npm run prepare:web` passed; local `npm test` passed 12/12. CI built, signed and verified the APK. SHA-256: `57f4d671d4e27d91b507e70dee8fe8de09585ee60b46a5174dd39c4bad9d77c0`. APK: https://github.com/Darkz94/Idle-RPG/releases/download/android-30/Idle-RPG-Android-v0.5.5.30-android.30.apk.
 - **Pending:** Check that XP/stamina/mana/HP bars match and stay above the level row on the phone in both landscape orientations. Physical-device validation is pending.
+
+### Browser Modern desktop redesign — implementation candidate, 1 December 2026
+
+- **Status:** Approved desktop redesign integrated locally on the current `main` baseline (`9496e806`); not yet browser-validated or published. Release commit and Pages status will be recorded after deployment.
+- Added the desktop-only navigation and Modern presentation layer for Overview, Explore, Combat, Character, Skills, Inventory, Journal and Messages. The new screen views reuse the existing game panels, information and controls. Settings, help, save/import/export, Classic mode, existing mobile tabs and combat/inventory switch remain available.
+- `ui-desktop.css` is limited to Modern browser widths above 1100 px. The Android staging page remains Classic and its packaging files are unchanged. The JS adds a separate `desktopTab` UI preference; it does not alter game saves, engine behavior, game data, stats, formulas, messages or action handlers.
+- The Android workflow now supports an explicit `[skip android]` commit marker so a browser-only update to shared source paths can deploy through Pages without running the Android build or release jobs.
+- **Checks completed so far:** `node --check resources/js/ui-modern.js` and `git diff --check` pass. Live baseline inspection confirmed GitHub Pages deploys from `main`; its latest deployment at `9496e806` succeeded. Interactive validation of the candidate is still pending.
+- **Regression / rollback:** No engine or save changes. Desktop, Classic and mobile behavior remain to be checked in browser before release.
+- **Next:** Verify all desktop views and controls, menus/popups, inventory, combat and small-screen/mobile behavior; then publish via `main` with `[skip android]` and record final deployment status here and in the Word roadmap.
