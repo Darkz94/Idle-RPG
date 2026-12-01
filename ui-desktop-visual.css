@@ -1,0 +1,237 @@
+/* Atmosphere layer for the Modern browser desktop UI. */
+@media (min-width: 1101px) {
+  body:not(.ui-classic) {
+    background:
+      radial-gradient(ellipse at 72% 3%, rgba(194, 145, 74, .13), transparent 36%),
+      radial-gradient(ellipse at 55% 90%, rgba(42, 92, 74, .16), transparent 40%),
+      #0b1413;
+  }
+
+  body:not(.ui-classic) #main_content {
+    background-image:
+      radial-gradient(ellipse at 30% 0%, rgba(93, 119, 94, .075), transparent 45%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.008) 0 1px, transparent 1px 5px);
+  }
+
+  body:not(.ui-classic) #ui_desktop_header {
+    background: linear-gradient(105deg, rgba(11, 20, 19, .99), rgba(24, 38, 33, .97));
+    border-bottom-color: rgba(210, 173, 104, .44);
+  }
+  body:not(.ui-classic) .ui_brand_mark {
+    background: linear-gradient(145deg, #42523b, #1b2a27);
+    box-shadow: 0 0 20px rgba(211, 173, 104, .16), inset 0 0 0 3px rgba(211, 173, 104, .08);
+  }
+  body:not(.ui-classic) .ui_desktop_nav_item[aria-pressed="true"] {
+    background: linear-gradient(100deg, rgba(95, 82, 52, .56), rgba(43, 60, 48, .9));
+    box-shadow: inset 0 1px rgba(255,255,255,.07), 0 5px 16px rgba(0,0,0,.14);
+  }
+
+  body:not(.ui-classic) #basic_character_info_div,
+  body:not(.ui-classic) #time_and_location {
+    border-color: rgba(192, 163, 104, .40);
+    background:
+      radial-gradient(ellipse at 88% 0%, rgba(214, 176, 106, .14), transparent 47%),
+      linear-gradient(135deg, #21322e, #14211f 80%);
+    box-shadow: inset 0 1px rgba(255,255,255,.08), 0 11px 26px rgba(0,0,0,.2);
+  }
+  body:not(.ui-classic) #basic_character_info_div::after,
+  body:not(.ui-classic) #time_and_location::after {
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(220, 190, 129, .11);
+    border-radius: 11px;
+    pointer-events: none;
+    content: "";
+  }
+  body:not(.ui-classic) #character_name_field {
+    border: 1px solid rgba(224, 190, 120, .56);
+    border-radius: 999px;
+    background: linear-gradient(100deg, rgba(94, 79, 49, .92), rgba(39, 56, 47, .96));
+    box-shadow: inset 0 1px rgba(255,255,255,.11), 0 3px 10px rgba(0,0,0,.18);
+    color: #fff0ca;
+    font-weight: 700;
+  }
+  body:not(.ui-classic) :is(#character_xp_bar_max,#character_stamina_bar_max,#character_mana_bar_max,#character_healthbar_max) {
+    overflow: hidden;
+    border: 1px solid rgba(205, 218, 198, .27);
+    border-radius: 999px;
+    background: #0d1817;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.42);
+  }
+  body:not(.ui-classic) :is(#character_xp_value,#character_stamina_value,#character_mana_value,#character_health_value) {
+    color: #fff9e9;
+    text-shadow: 0 1px 3px rgba(0,0,0,.9);
+    font-weight: 700;
+  }
+  body:not(.ui-classic) #character_xp_bar_current { box-shadow: 0 0 12px rgba(222, 181, 100, .48); }
+  body:not(.ui-classic) #character_stamina_bar_current { box-shadow: 0 0 11px rgba(110, 212, 142, .34); }
+  body:not(.ui-classic) #character_mana_bar_current { box-shadow: 0 0 11px rgba(123, 167, 255, .32); }
+  body:not(.ui-classic) #character_healthbar_current { box-shadow: 0 0 11px rgba(244, 121, 104, .32); }
+
+  body:not(.ui-classic) #time_and_weather_div {
+    position: relative;
+    z-index: 1;
+    border: 0;
+  }
+  body:not(.ui-classic) #time_div {
+    color: #f2e7cf;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    letter-spacing: .015em;
+    text-shadow: 0 2px 9px rgba(0,0,0,.42);
+  }
+  body:not(.ui-classic) #weather_div {
+    padding: 8px 12px;
+    border: 1px solid rgba(183, 204, 182, .24);
+    border-radius: 999px;
+    background: rgba(10, 22, 20, .48);
+    color: #dce7d9;
+  }
+
+  body:not(.ui-classic) #location_div {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(208, 176, 111, .53);
+    background:
+      radial-gradient(ellipse at 78% 15%, rgba(131, 163, 113, .19), transparent 36%),
+      linear-gradient(135deg, #20332e, #152220 78%);
+    box-shadow: inset 0 1px rgba(255,255,255,.1), 0 12px 28px rgba(0,0,0,.22);
+  }
+  body:not(.ui-classic) #location_div::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(90deg, rgba(12, 23, 21, .97) 0%, rgba(13, 25, 22, .86) 32%, rgba(13, 25, 22, .34) 70%, rgba(13, 25, 22, .12) 100%),
+      linear-gradient(0deg, rgba(10, 20, 18, .58), transparent 55%);
+    opacity: .94;
+    pointer-events: none;
+    content: "";
+  }
+  body:not(.ui-classic)[data-ui-location-visual="village"] #location_div::before {
+    background-image:
+      linear-gradient(90deg, rgba(12, 23, 21, .97) 0%, rgba(13, 25, 22, .86) 32%, rgba(13, 25, 22, .34) 70%, rgba(13, 25, 22, .12) 100%),
+      linear-gradient(0deg, rgba(10, 20, 18, .58), transparent 55%),
+      url("assets/modern/backgrounds/village-shack.webp");
+    background-position: center, center, center 55%;
+    background-size: cover, cover, cover;
+    background-repeat: no-repeat;
+  }
+  body:not(.ui-classic) #location_div::after {
+    position: absolute;
+    z-index: -1;
+    right: -12%;
+    bottom: -52%;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 176, 94, .2), transparent 67%);
+    filter: blur(2px);
+    pointer-events: none;
+    content: "";
+  }
+  body:not(.ui-classic) #location_div > * { position: relative; z-index: 1; }
+  body:not(.ui-classic) #location_name_div {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-bottom-color: rgba(224, 191, 126, .63);
+    color: #fff0ce;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.55);
+  }
+  body:not(.ui-classic) #location_icon_span {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(226, 193, 126, .58);
+    border-radius: 9px;
+    background: rgba(13, 27, 23, .62);
+    color: #e9cc8e;
+  }
+  body:not(.ui-classic) #location_description_div {
+    max-width: min(57%, 650px);
+    color: #e1e9dc;
+    font-size: 15px;
+    line-height: 1.62;
+    text-shadow: 0 1px 5px rgba(0,0,0,.8);
+  }
+
+  body:not(.ui-classic) :is(#journal_div,#skills_and_stances_div,#location_related_div,#character_div,#combat_div,#message_log_div) {
+    border-color: rgba(116, 148, 126, .42);
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(108, 147, 114, .095), transparent 48%),
+      linear-gradient(145deg, #1c2b29, #141f1e 78%);
+    box-shadow: inset 0 1px rgba(255,255,255,.055), 0 9px 22px rgba(0,0,0,.18);
+  }
+  body:not(.ui-classic) :is(#journal_control_div,#skill_and_stance_control_div) {
+    border-bottom-color: rgba(216, 181, 111, .39);
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.inventory_control_button,.character_control_button,.message_control_button,.activable_buttons > div) {
+    border-color: rgba(168, 142, 91, .58);
+    background: linear-gradient(145deg, rgba(45, 64, 54, .94), rgba(28, 43, 39, .96));
+    box-shadow: inset 0 1px rgba(255,255,255,.06);
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.inventory_control_button,.character_control_button,.message_control_button,.activable_buttons > div).active_selection_button {
+    border-color: #d2b16e;
+    background: linear-gradient(145deg, #70603e, #433b2d);
+    color: #fff0cb;
+    box-shadow: inset 0 1px rgba(255,255,255,.16), 0 3px 10px rgba(0,0,0,.22);
+  }
+  body:not(.ui-classic) #journal_div :is(.quest_div,.bestiary_entry,.anthology_entry) {
+    border-color: rgba(137, 167, 143, .42);
+    border-radius: 10px;
+    background: linear-gradient(105deg, rgba(22, 39, 35, .92), rgba(28, 45, 39, .78));
+    box-shadow: inset 3px 0 rgba(207, 175, 112, .48);
+  }
+  body:not(.ui-classic) #skills_and_stances_div .skill_category_div {
+    border-color: rgba(137, 167, 143, .42);
+    border-radius: 10px;
+    background: linear-gradient(105deg, rgba(22, 39, 35, .92), rgba(28, 45, 39, .78));
+  }
+  body:not(.ui-classic) #skill_list .skill_div {
+    border-color: rgba(152, 175, 151, .29);
+    border-radius: 8px;
+    background: rgba(13, 25, 23, .48);
+  }
+  body:not(.ui-classic) #skill_list .skill_bar_max {
+    overflow: hidden;
+    border-radius: 999px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.42);
+  }
+  body:not(.ui-classic) #skill_list .skill_bar_current {
+    box-shadow: 0 0 9px rgba(108, 214, 145, .48);
+  }
+  body:not(.ui-classic) #character_combat_management {
+    border-color: rgba(206, 165, 97, .5);
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(202, 146, 74, .12), transparent 55%),
+      linear-gradient(145deg, #23312c, #15211f);
+  }
+  body:not(.ui-classic) #combat_div .enemy_div {
+    border: 1px solid rgba(195, 143, 112, .42);
+    background: linear-gradient(105deg, rgba(67, 40, 35, .48), rgba(23, 36, 33, .9));
+  }
+  body:not(.ui-classic) #bottom_panel_div {
+    background: linear-gradient(100deg, #111b19, #1a2924 60%, #111a19);
+    border-top-color: rgba(207, 174, 106, .33);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
+  body:not(.ui-classic) .ui_desktop_nav_item,
+  body:not(.ui-classic) .box_div,
+  body:not(.ui-classic) #message_log_div { transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  body:not(.ui-classic) .box_div:hover,
+  body:not(.ui-classic) #message_log_div:hover { border-color: rgba(206, 176, 116, .58); }
+}
+
+@media (min-width: 1101px) and (max-width: 1450px) {
+  body:not(.ui-classic) #location_description_div { max-width: 62%; font-size: 14px; }
+}

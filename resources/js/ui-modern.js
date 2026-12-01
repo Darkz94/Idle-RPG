@@ -53,6 +53,17 @@
     combat?.classList.toggle("active_selection_button", mode === "combat");
   }
 
+  function syncLocationArtwork() {
+    const body = document.body;
+    if (!preference.modern || !window.matchMedia("(min-width: 1101px)").matches) {
+      delete body.dataset.uiLocationVisual;
+      return;
+    }
+    const name = document.getElementById("location_name_span")?.textContent?.trim().toLowerCase() || "";
+    if (/\b(village|shack|cottage|inn)\b/.test(name)) body.dataset.uiLocationVisual = "village";
+    else delete body.dataset.uiLocationVisual;
+  }
+
   function init() {
     const footer = document.getElementById("bottom_panel_div");
     const main = document.getElementById("main_content");
@@ -164,6 +175,7 @@
       document.body.classList.toggle("ui-classic", !preference.modern);
       document.body.dataset.uiTab = preference.tab;
       document.body.dataset.uiDesktopTab = preference.desktopTab;
+      syncLocationArtwork();
       if (preference.modern && window.matchMedia("(min-width: 1101px)").matches) {
         if (preference.desktopTab === "combat") {
           window.switchToCombat?.();
@@ -186,6 +198,8 @@
     }
     apply();
     window.matchMedia("(min-width: 1101px)").addEventListener?.("change", apply);
+    const locationName = document.getElementById("location_name_span");
+    if (locationName) new MutationObserver(syncLocationArtwork).observe(locationName, {subtree: true, childList: true, characterData: true});
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once: true});
