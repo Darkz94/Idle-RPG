@@ -288,10 +288,61 @@
 
   /* Shared panel and control treatment; native actions and current game values remain. */
   body:not(.ui-classic) .box_div { border-color: #3e5652; border-radius: 14px; }
-  body:not(.ui-classic) :is(#location_name_div,#journal_control_div,#skill_and_stance_control_div) {
-    color: #e7d19b;
-    border-color: #66563a;
+  body:not(.ui-classic) :is(#location_description_div,#journal_div,#skills_and_stances_div,#character_div,#combat_div,#message_log_div) {
+    color: #d7e0d8;
+    font-size: 14px;
+    line-height: 1.5;
   }
+  body:not(.ui-classic) #location_description_div { font-style: normal; }
+  body:not(.ui-classic) :is(#journal_div,#skills_and_stances_div,#character_div,#combat_div,#message_log_div) {
+    padding: 12px;
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.character_control_button,.inventory_control_button,.message_control_button,.activable_buttons > div) {
+    box-sizing: border-box;
+    border: 1px solid #425a51;
+    background: #20322e;
+    color: #dbe4dc;
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.character_control_button,.inventory_control_button,.message_control_button,.activable_buttons > div):hover {
+    border-color: #927c50;
+    background: #2b3d34;
+    color: #f2e5c8;
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.character_control_button,.inventory_control_button,.message_control_button,.activable_buttons > div).active_selection_button {
+    border-color: #a18752;
+    background: #374337;
+    color: #f3dfae;
+  }
+  body:not(.ui-classic) :is(#location_name_div,#journal_control_div,#skill_and_stance_control_div) {
+    min-height: 38px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  body:not(.ui-classic) #location_name_div { padding: 4px 8px; }
+  body:not(.ui-classic) #location_types_div > * {
+    border: 1px solid #8d7443;
+    border-radius: 999px;
+    background: rgba(39, 52, 41, .88);
+    color: #e9d49f;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .04em;
+  }
+  body:not(.ui-classic) #journal_div :is(#quests_box_div,#bestiary_box_div,#anthology_box_div,#data_box_div) { padding: 6px 4px; }
+  body:not(.ui-classic) #journal_div :is(.quest_div,.bestiary_entry,.anthology_entry) {
+    border-color: #40554d;
+    border-radius: 8px;
+    background: #172625;
+  }
+  body:not(.ui-classic) #skills_and_stances_div :is(#skill_list_div,#stance_list_div,#magic_list_div) { padding: 2px 4px; }
+  body:not(.ui-classic) #skills_and_stances_div .skill_category_div {
+    border-color: #40554d;
+    border-radius: 8px;
+    background: #172625;
+  }
+  body:not(.ui-classic) #message_log_div .message_div { border-color: #40554d; color: #cbd8cf; }
+  body:not(.ui-classic) :is(#location_name_div,#journal_control_div,#skill_and_stance_control_div) { color: #e7d19b; border-color: #66563a; }
   body:not(.ui-classic) :is(#time_and_weather_div,#money_div) {
     box-sizing: border-box;
     min-height: 40px;
