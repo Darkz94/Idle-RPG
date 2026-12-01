@@ -60,35 +60,58 @@ body.ui-classic #character_name_field {
   font-size: 19px;
 }
 
-body.ui-classic #character_health_div,
-body.ui-classic #character_stamina_div,
-body.ui-classic #character_mana_div,
-body.ui-classic #character_xp_div,
-body.ui-classic #character_health_value,
-body.ui-classic #character_health_text,
-body.ui-classic #character_xp_value,
-body.ui-classic #character_mana_value,
-body.ui-classic #character_stamina_value {
+/* Place all four status rows on the same grid. The Classic source gives the
+   health bar an extra top margin, which made it spill over the level row at
+   the larger Android type size. */
+body.ui-classic #basic_character_info_div .character_bar_parent_div {
+  position: absolute;
+  left: 30px;
   width: 560px;
+  height: 20px;
+  margin: 0;
 }
+
+body.ui-classic #character_xp_div { top: 31px; }
+body.ui-classic #character_stamina_div { top: 55px; }
+body.ui-classic #character_mana_div { top: 79px; }
+body.ui-classic #character_health_div { top: 103px; }
 
 body.ui-classic #character_healthbar_max,
 body.ui-classic #character_mana_bar_max,
 body.ui-classic #character_stamina_bar_max,
-body.ui-classic #character_xp_bar_max,
+body.ui-classic #character_xp_bar_max {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+}
+
 body.ui-classic #character_healthbar_current,
 body.ui-classic #character_mana_bar_current,
 body.ui-classic #character_stamina_bar_current,
 body.ui-classic #character_xp_bar_current {
-  height: 20px;
+  height: 100%;
 }
 
 body.ui-classic #character_health_value,
 body.ui-classic #character_xp_value,
 body.ui-classic #character_mana_value,
 body.ui-classic #character_stamina_value {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  margin: 0;
   font-size: 18px;
   line-height: 20px;
+  text-align: center;
+  pointer-events: none;
 }
 
 body.ui-classic #character_stats_div {

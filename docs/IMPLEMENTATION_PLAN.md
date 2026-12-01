@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12172)
+Total output lines: 416
+
 Warning: truncated output (original token count: 12159)
 Total output lines: 412
 
@@ -263,10 +266,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Landscape-only Android delivery — b9e366b
 
-- Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
-- Stages the original compiled game, both UI modes and loc…159 tokens truncated…d handlers while allowing skill categories and bars inserted after an activity starts to participate in layout and repaint normally.
-- The adapter now chooses the smaller of the safe width and available height scales, reserving the 52 px footer and gutter. The complete Classic canvas therefore fits above the footer without horizontal or vertical page scrolling.
-- Android system-bar and display-cutout insets now pad the root content view rather than the WebView child, so both UI modes receive the safe viewport before layout. Android stylesheet/adapter cache versions were advanced for in-place updates.
+- Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orient…172 tokens truncated…dvanced for in-place updates.
 - Passed all five Node packaging/update tests, including width/height scale boundaries, staged cache versions and a regression assertion for layout zoom. `npm run prepare:web` passed and staged the expected viewport, stylesheet and adapter. Capacitor sync passed and copied the updated Java source. A local Gradle build could not download Gradle because this workspace blocks that host; GitHub Actions run 46344564467 then compiled, permanently signed, verified and published Android build 7 from bfb917f0. The APK SHA-256 is `e28d7554a5687f38861705d52d4c05f41504572bc5ab3615ad4c4a5d498f39c4`. Browser files, game engine, saves, skills, XP, stats and formulas are unchanged.
 - Next: install build 7 over build 6 and device-test Classic skill rendering after starting an activity, full-canvas fit, Modern tab touch/safe area, both rotations and save retention.
 
@@ -408,3 +408,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - The change is scoped to Android Classic styling and staging (`android.css` cache key v12). Game data, actions and browser Modern UI are unchanged.
 - **Verification:** `npm run prepare:web` passed; local `npm test` passed 11/11. CI built, signed and verified the APK. SHA-256: `baa82ceee9fd9606926f66001accb92e4bf9d3a3f375020b50d5de47873b9747`. APK: https://github.com/Darkz94/Idle-RPG/releases/download/android-29/Idle-RPG-Android-v0.5.5.30-android.29.apk.
 - **Pending:** Check purse visibility, text readability and inventory scrolling on the phone in both landscape orientations, and confirm the existing save remains. Physical-device validation is pending.
+
+### Android Classic status bar alignment — build 30 in progress
+
+- **Status:** Implementation in progress; signed release pending.
+- XP, stamina, mana and HP are placed on one Android-only status grid with identical width/height and centered value labels. The Android override removes the legacy HP top margin that pushed it into the level row. This is presentation-only; underlying values and gameplay behavior are unchanged.
+- Local Android staging passed and 12/12 package tests passed. The browser UI is unchanged. Signed CI build and physical-device review are pending.

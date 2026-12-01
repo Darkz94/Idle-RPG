@@ -36,7 +36,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=12/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=13/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
@@ -89,6 +89,16 @@ test("Android Classic gives inventory and text more screen space",()=>{
  assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 320px;[\s\S]*height: 600px/);
  assert.match(css,/android-log-collapsed/);
  assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 16px/);
+});
+
+test("Android Classic status bars share aligned rows without overflowing the Hero panel",()=>{
+ const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
+ assert.match(css,/body\.ui-classic #basic_character_info_div \.character_bar_parent_div\s*\{[\s\S]*left: 30px;[\s\S]*width: 560px;[\s\S]*height: 20px;[\s\S]*margin: 0;/);
+ for(const [id,top] of [["character_xp_div",31],["character_stamina_div",55],["character_mana_div",79],["character_health_div",103]]) {
+  assert.match(css,new RegExp(`body\\.ui-classic #${id}\\s*\\{\\s*top: ${top}px;\\s*\\}`));
+ }
+ assert.match(css,/body\.ui-classic #character_healthbar_max,[\s\S]*width: 100%;[\s\S]*height: 20px;[\s\S]*margin: 0;[\s\S]*padding: 0;/);
+ assert.match(css,/body\.ui-classic #character_health_value,[\s\S]*width: 100%;[\s\S]*height: 20px;[\s\S]*text-align: center/);
 });
 
 test("Android message panel has an accessible collapsed drawer toggle",()=>{
