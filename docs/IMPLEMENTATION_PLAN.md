@@ -427,3 +427,12 @@ Before implementation, review this file and the Word roadmap. For each developme
 - `resources/js/ui-modern.js` stores the selected desktop section in its own UI preference. No game engine, saved game schema, data, formulas, stats, messages, or action handlers were changed. Android staging remains Classic and no APK was built or published.
 - **Checks:** `node --check resources/js/ui-modern.js`, `git diff --check`, HTML parsing, CSS brace balance, and Android workflow YAML parsing passed. Live browser review confirmed the page loads after repair; Overview, Combat navigation, Inventory data/search/filter/actions, Settings popup, and Classic-to-Modern switching worked. The Village had no active enemy encounter, so live enemy combat actions were unavailable for this review.
 - **Remaining verification:** Check a narrow/mobile browser viewport when a resizable browser is available, and check enemy combat actions in a combat zone. Android behavior remains governed by the existing separate Classic-only APK build.
+
+
+### Modern desktop visual pass — 1 December 2026
+
+- **Status:** Published on `main`. App source commit `dfb1ed16fa6e78f99d69e6dfc95dd1a282517d3e`; GitHub Pages run `46702607361` succeeded. The Android workflow run `46702609174` was skipped.
+- Added an original village/shack illustration and atmospheric location-card treatment, plus stronger depth, warmer highlights, and clearer contrast across the Modern desktop status, section, quest, skill, and combat panels. The location art follows existing location names through the Modern UI layer. The new stylesheet is scoped to Modern layouts above 1100 px; Classic styling and the existing mobile implementation remain separate.
+- No gameplay logic, saved data, stats, formulas, messages, or controls were changed. Android source, packaging, and APK releases were not changed.
+- **Verification:** Live GitHub Pages review showed the new art and styling. Overview, Combat navigation, inventory data and actions, Settings popup, and Classic-to-Modern switching were checked. `node --check resources/js/ui-modern.js`, `git diff --check`, and CSS brace balance passed. The available browser viewport could not be resized and DevTools were blocked, so a narrow/mobile viewport was not visually rechecked. The starter save has no active enemy group, so live enemy combat actions were not available in this review.
+- **Follow-up:** Check the new desktop presentation at a narrow/mobile viewport and verify active combat actions in a save/location with an enemy encounter.
