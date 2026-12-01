@@ -453,3 +453,12 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Classic mode and the existing mobile styles are retained. No game logic, save structure/data, stats, formulas, messages, Android source, APK configuration or backend data changed. No Android release was triggered.
 - **Checks:** `node --check resources/js/ui-modern.js`, CSS brace balance and whitespace checks, and stylesheet cache-reference check passed. Pages deployment succeeded. Initial live browser view showed the new artwork, but also exposed a collapsed desktop grid. After the repair, live reload hit game startup errors in this browser session (localStorage load error, null game fields and missing `prepareGame`); the corrected visual layout and game interactions could not be fully rechecked. The CSS-computed HUD position is fixed, but that is not a full visual validation. No narrow viewport or active enemy encounter was verified.
 - **Pending:** Recheck Overview, Combat, Inventory, menus/popups and mobile layout in a clean browser game session without clearing or replacing the player's saved data. Check live enemy controls in an encounter. The published implementation should be treated as an initial design pass pending this browser validation.
+
+
+## Browser startup repair and verification — 1 December 2026
+
+- **Cause:** The deployed `index.html` had been reduced to a partial 40 KB page, omitting startup controls and fields used by the game bundle. Restored the complete 110 KB page and retained desktop navigation, living-world styling, and separate browser/Android bundle selection.
+- **Data and scope:** No gameplay logic, saved-game format, save keys, or Android build configuration changed. Browser loads `browser-bundle.js`; Android staging continues to load `dist/bundle.js` when its existing startup marker is present.
+- **Verified:** Pages reports “No issues in the loading process”; required options, combat, inventory, and status fields exist; Overview and Inventory navigation, Combat selection, and Settings popup open/close worked. No new game-script errors were recorded after deployment.
+- **Release:** Commit `36697506957cb3930b036bd222b56e9cc03e2892`; Pages run `46719411543` succeeded; Android workflow was skipped. Narrow viewport and active enemy combat were not exercised. The cloud-browser profile had no existing player save.
+
