@@ -146,7 +146,7 @@ jobs:
           name: Idle-RPG-Android-APK
           path: mobile/output/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
   publish:
     needs: build
     if: github.ref == 'refs/heads/main' && needs.build.outputs.release == 'true'
