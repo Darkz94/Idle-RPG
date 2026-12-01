@@ -403,7 +403,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Browser Play overlay dismissal — local change, 1 December 2026
 
-- **Status:** Implemented locally; not committed, merged, or published.
+- **Status:** Committed on review branch `fix/browser-play-overlay` at `6118129`; not merged or published.
 - Inspection found that Modern UI CSS forces the loading-screen Play button visible, while the existing browser dismissal rule was limited to Modern mode. The shared layout CSS now hides the button whenever the loading screen is hidden, in both Modern and Classic themes. The Play button remains available until the opening screen is dismissed.
 - This CSS-only change advances the layout stylesheet cache key; no JavaScript bundle, game data, save keys, formulas, progression, or actions changed. Android packaging and release were not run; browser interaction was not tested.
 - **Next:** Review/merge the browser change, then verify the opening screen and live dashboard in Modern and Classic desktop UI. Android device validation for build 28 remains pending.
