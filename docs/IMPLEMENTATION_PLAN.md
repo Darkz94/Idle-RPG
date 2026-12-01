@@ -462,3 +462,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 - **Verified:** Pages reports “No issues in the loading process”; required options, combat, inventory, and status fields exist; Overview and Inventory navigation, Combat selection, and Settings popup open/close worked. No new game-script errors were recorded after deployment.
 - **Release:** Commit `36697506957cb3930b036bd222b56e9cc03e2892`; Pages run `46719411543` succeeded; Android workflow was skipped. Narrow viewport and active enemy combat were not exercised. The cloud-browser profile had no existing player save.
 
+
+
+### Modern desktop focused pages and live HUD — 1 December 2026
+
+- **Status:** Browser-only Modern UI implementation on `main` in commits `9719b46b731d273e288760b9c24aab123eed04b9` and `043f9240d2e1a8a926ad836aea36781382ba1fcd`. The final cache and roadmap commit follows; Pages status is checked separately.
+- Corrected the twelve-column grid conflict that squeezed Character, Skills, Inventory, Journal and Messages into one narrow column. These pages now fill the desktop content area with section headings. Inventory presents live item cards, search and quality filter, purse, sorting and category actions in a readable grid. The original status and world-time nodes are moved into the desktop header and restored to their original position in Classic and narrow layouts. Hero-name alignment was corrected after visual review.
+- **Preservation:** Existing game values, inventory handlers, combat switch, menus, saves and gameplay code remain in place. The presentation code is scoped to browser Modern desktop above 1100 px; Android source and APK configuration were not changed. Commits use `[skip android]`.
+- **Verified:** On the deployed game, Inventory and the other four focused pages measured 1110 px wide at a 1363 px viewport; inventory controls and cards rendered visibly. Combat navigation and stance/inventory controls were present in a new starter save, and Settings opened with its existing controls. Classic switching restored the original HUD parent, then Modern restored the desktop header. `node --check` and CSS brace balance passed. The starter save had no active enemy encounter. A narrow/mobile viewport was not visually exercised in the available cloud browser, so that remains a follow-up check.
