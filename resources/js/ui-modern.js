@@ -46,6 +46,13 @@
     document.documentElement.style.setProperty("--character_combat_div_display", classicPanelDisplay.combat || "none");
   }
 
+  function syncCombatSelection(mode) {
+    const inventory = document.getElementById("switch_to_inventory");
+    const combat = document.getElementById("switch_to_combat");
+    inventory?.classList.toggle("active_selection_button", mode === "inventory");
+    combat?.classList.toggle("active_selection_button", mode === "combat");
+  }
+
   function init() {
     const footer = document.getElementById("bottom_panel_div");
     const main = document.getElementById("main_content");
@@ -91,8 +98,12 @@
         if (id === "combat") {
           window.switchToCombat?.();
           document.body.classList.remove("ui-combat-inventory");
+          syncCombatSelection("combat");
         }
-        if (id === "inventory") window.switchToInventory?.();
+        if (id === "inventory") {
+          window.switchToInventory?.();
+          syncCombatSelection("inventory");
+        }
         apply();
         persist();
         main.scrollTop = 0;
@@ -101,10 +112,14 @@
       desktopButtons.set(id, button);
     }
     document.getElementById("switch_to_inventory")?.addEventListener("click", () => {
+      if (!preference.modern) return;
       document.body.classList.add("ui-combat-inventory");
+      syncCombatSelection("inventory");
     });
     document.getElementById("switch_to_combat")?.addEventListener("click", () => {
+      if (!preference.modern) return;
       document.body.classList.remove("ui-combat-inventory");
+      syncCombatSelection("combat");
     });
     const divider = document.createElement("div");
     divider.className = "ui_nav_divider";
@@ -153,8 +168,12 @@
         if (preference.desktopTab === "combat") {
           window.switchToCombat?.();
           document.body.classList.remove("ui-combat-inventory");
+          syncCombatSelection("combat");
         }
-        if (preference.desktopTab === "inventory") window.switchToInventory?.();
+        if (preference.desktopTab === "inventory") {
+          window.switchToInventory?.();
+          syncCombatSelection("inventory");
+        }
       }
       toggle.textContent = preference.modern ? "Classic UI" : "Modern UI";
       toggle.setAttribute("aria-pressed", String(preference.modern));
