@@ -400,3 +400,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - This change is Android-only; existing popup content, game actions and browser behavior remain unchanged. The staged Android layout module cache key advanced to v4.
 - **Verification:** `npm run prepare:web` passed; local `npm test` passed 11/11. CI build and publish jobs passed and verified the signed APK. SHA-256: `f195479b46382de833226b00fba04cc7ea3d18d4b2561283673fc3f1b6124591`. APK: https://github.com/Darkz94/Idle-RPG/releases/download/android-28/Idle-RPG-Android-v0.5.5.30-android.28.apk.
 - **Pending:** Install build 28 on the phone and check item, stat and skill popups in both landscape orientations. Confirm they appear by the touched item, remain readable/on-screen, and do not interfere with actions. Physical-device validation is pending.
+
+### Browser Play overlay dismissal — local change, 1 December 2026
+
+- **Status:** Implemented locally; not committed, merged, or published.
+- Inspection found that Modern UI CSS forces the loading-screen Play button visible, while the existing browser dismissal rule was limited to Modern mode. The shared layout CSS now hides the button whenever the loading screen is hidden, in both Modern and Classic themes. The Play button remains available until the opening screen is dismissed.
+- This CSS-only change advances the layout stylesheet cache key; no JavaScript bundle, game data, save keys, formulas, progression, or actions changed. Android packaging and release were not run; browser interaction was not tested.
+- **Next:** Review/merge the browser change, then verify the opening screen and live dashboard in Modern and Classic desktop UI. Android device validation for build 28 remains pending.
