@@ -594,6 +594,83 @@
     min-height: 38px;
     margin: 0;
   }
+  /* The Overview card keeps the same controls, but needs a compact reserved footer. */
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skills_and_stances_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skills_and_stances_div {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 30px;
+    gap: 5px;
+    min-height: 0;
+    padding: 9px;
+    overflow: hidden;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skills_and_stances_content_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skills_and_stances_content_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_list_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_list_div {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_list_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_list_div {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 20px 26px;
+    gap: 3px;
+    padding: 0;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_list,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_list {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 2px 3px;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_hiding_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_hiding_div {
+    position: static;
+    box-sizing: border-box;
+    width: 100%;
+    height: 20px;
+    min-height: 20px;
+    margin: 0;
+    padding: 0 3px;
+    line-height: 20px;
+    font-size: 10px;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_sorting_buttons,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_sorting_buttons {
+    position: static;
+    box-sizing: border-box;
+    width: 100%;
+    height: 26px;
+    min-height: 26px;
+    margin: 0;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_sorting_buttons > div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_sorting_buttons > div {
+    padding: 4px 2px;
+    font-size: 10px;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_and_stance_control_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_and_stance_control_div {
+    position: static;
+    inset: auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 30px;
+    min-height: 30px;
+    margin: 0;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #skill_and_stance_control_div > div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #skill_and_stance_control_div > div {
+    padding: 3px 2px;
+    font-size: 11px;
+  }
   body:not(.ui-classic)[data-ui-desktop-tab="character"] #global_content > :not(#character_div):not(#basic_character_info_div):not(#time_and_location),
   body:not(.ui-classic)[data-ui-desktop-tab="skills"] #global_content > :not(#skills_and_stances_div):not(#basic_character_info_div):not(#time_and_location),
   body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #global_content > :not(#inventory_div):not(#basic_character_info_div):not(#time_and_location),
