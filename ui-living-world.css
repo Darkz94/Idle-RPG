@@ -1,0 +1,521 @@
+/* Living World UI concept implementation. Browser Modern desktop only. */
+#ui_hero_art,
+#ui_hud_level_badge { display: none; }
+
+@media (min-width: 1101px) {
+  body:not(.ui-classic) {
+    --living-ink: #081310;
+    --living-panel: rgba(15, 31, 26, .94);
+    --living-panel-edge: rgba(214, 173, 91, .72);
+    --living-gold: #e6bd6c;
+    --living-cream: #f3e8cc;
+    --living-muted: #b4c2b5;
+    background: #081310;
+  }
+
+  body:not(.ui-classic) #ui_desktop_header {
+    height: 90px;
+    padding: 0 22px;
+    gap: 13px;
+    border-bottom: 1px solid rgba(213, 175, 101, .52);
+    background:
+      linear-gradient(90deg, rgba(9, 19, 16, .99), rgba(13, 28, 22, .97) 53%, rgba(9, 19, 16, .99)),
+      url("assets/modern/backgrounds/infested-field.webp") center 17% / cover;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  }
+  body:not(.ui-classic) .ui_brand_mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    border-color: #d5ac5d;
+    background: linear-gradient(145deg, #43543d, #162820);
+    box-shadow: 0 0 20px rgba(220, 174, 83, .25), inset 0 0 0 2px rgba(237, 202, 125, .11);
+    font-size: 22px;
+  }
+  body:not(.ui-classic) .ui_brand_text strong { font-size: 21px; letter-spacing: -.015em; }
+  body:not(.ui-classic) .ui_brand_text small { color: #b9c2ac; font-size: 9px; }
+
+  /* Use the game's live stat nodes as a single, compact top HUD. */
+  body:not(.ui-classic) #basic_character_info_div {
+    position: fixed;
+    z-index: 92;
+    top: 8px;
+    left: clamp(250px, 22vw, 350px);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(102px, 142px) minmax(250px, 1fr);
+    grid-template-rows: repeat(4, minmax(12px, 1fr));
+    align-items: center;
+    gap: 3px 14px;
+    width: clamp(440px, 44vw, 635px);
+    height: 74px;
+    min-height: 0;
+    margin: 0;
+    padding: 7px 11px;
+    overflow: hidden;
+    border: 1px solid rgba(208, 177, 107, .48);
+    border-radius: 16px;
+    background: linear-gradient(105deg, rgba(38, 46, 34, .97), rgba(13, 26, 22, .97));
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .28), inset 0 0 0 3px rgba(237, 204, 133, .045);
+  }
+  body:not(.ui-classic) #basic_character_info_div::after { inset: 4px; border-radius: 12px; }
+  body:not(.ui-classic) #character_name_div {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0 3px;
+  }
+  body:not(.ui-classic) #character_name_field {
+    box-sizing: border-box;
+    width: 100%;
+    height: 29px;
+    padding: 2px 9px;
+    border: 1px solid rgba(224, 190, 120, .7);
+    border-radius: 9px;
+    background: linear-gradient(100deg, rgba(101, 82, 48, .96), rgba(38, 56, 43, .96));
+    color: #fff0c9;
+    font: 700 16px/1.1 Georgia, "Times New Roman", serif;
+    text-align: center;
+  }
+  body:not(.ui-classic) #ui_hud_level_badge { display: inline-block; }
+  body:not(.ui-classic) #ui_hud_level_badge {
+    color: #d4dece;
+    font-size: 11px;
+    font-weight: 650;
+    text-align: center;
+  }
+  body:not(.ui-classic) :is(#character_xp_div,#character_stamina_div,#character_mana_div,#character_health_div) {
+    position: relative;
+    grid-column: 2;
+    box-sizing: border-box;
+    width: 100%;
+    height: 13px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  body:not(.ui-classic) #character_xp_div { grid-row: 1; }
+  body:not(.ui-classic) #character_stamina_div { grid-row: 2; }
+  body:not(.ui-classic) #character_mana_div { grid-row: 3; }
+  body:not(.ui-classic) #character_health_div { grid-row: 4; }
+  body:not(.ui-classic) :is(#character_xp_bar_max,#character_stamina_bar_max,#character_mana_bar_max,#character_healthbar_max) {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(202, 216, 195, .28);
+    border-radius: 999px;
+    background: rgba(5, 15, 12, .92);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .55);
+  }
+  body:not(.ui-classic) :is(#character_xp_value,#character_stamina_value,#character_mana_value,#character_health_value) {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 13px;
+    color: #fff7e4;
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 12px;
+    text-align: center;
+    text-shadow: 0 1px 2px #000;
+    white-space: nowrap;
+  }
+  body:not(.ui-classic) #time_and_location {
+    position: fixed;
+    z-index: 92;
+    top: 8px;
+    right: 16px;
+    box-sizing: border-box;
+    width: clamp(245px, 26vw, 360px);
+    height: 74px;
+    min-height: 0;
+    margin: 0;
+    border: 1px solid rgba(154, 178, 148, .33);
+    border-radius: 15px;
+    background: linear-gradient(110deg, rgba(22, 38, 30, .94), rgba(10, 22, 18, .97));
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .25), inset 0 0 0 3px rgba(236, 207, 146, .035);
+  }
+  body:not(.ui-classic) #time_and_location::after { inset: 4px; border-radius: 11px; }
+  body:not(.ui-classic) #time_and_weather_div {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 14px;
+    border: 0;
+    background: transparent;
+  }
+  body:not(.ui-classic) #time_div {
+    width: 100%;
+    color: var(--living-cream);
+    font: 600 14px/1.25 Georgia, "Times New Roman", serif;
+    letter-spacing: .01em;
+    text-shadow: 0 1px 6px #000;
+  }
+  body:not(.ui-classic) #weather_div {
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #c7d4c6;
+    font-size: 11px;
+  }
+
+  body:not(.ui-classic) #ui_desktop_nav { top: 90px; bottom: 46px; }
+  body:not(.ui-classic) #main_content {
+    inset: 90px 0 46px 205px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px 19px 18px;
+    background:
+      radial-gradient(ellipse at 28% 4%, rgba(130, 146, 92, .1), transparent 43%),
+      radial-gradient(ellipse at 100% 100%, rgba(50, 93, 61, .1), transparent 40%);
+  }
+  body:not(.ui-classic) #bottom_panel_div {
+    height: 46px;
+    min-height: 46px;
+    background: linear-gradient(90deg, #0a1511, #1b2d22 53%, #0a1511);
+    border-top: 1px solid rgba(208, 171, 93, .4);
+  }
+  body:not(.ui-classic) #global_content > .box_div,
+  body:not(.ui-classic) #main_content > #message_log_div {
+    border: 1px solid rgba(160, 178, 137, .39);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(20, 37, 30, .97), rgba(10, 24, 19, .97));
+    box-shadow: inset 0 1px rgba(245, 230, 196, .08), 0 9px 24px rgba(0, 0, 0, .28);
+  }
+
+  /* The location illustration is the stage; live descriptions and actions stay on top. */
+  body:not(.ui-classic) #location_div {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 0;
+    padding: 23px 24px 17px;
+    overflow: hidden;
+    border: 1px solid rgba(224, 183, 97, .64);
+    border-radius: 21px;
+    background: linear-gradient(135deg, #182d22, #0b1814 74%);
+    box-shadow: inset 0 1px rgba(255, 242, 201, .14), 0 14px 35px rgba(0, 0, 0, .33);
+  }
+  body:not(.ui-classic) #location_div::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(5, 17, 13, .93), rgba(7, 20, 15, .73) 34%, rgba(9, 23, 16, .08) 76%),
+      linear-gradient(0deg, rgba(3, 13, 9, .5), transparent 50%);
+    opacity: 1;
+    content: "";
+    pointer-events: none;
+  }
+  body:not(.ui-classic)[data-ui-location-visual="field"] #location_div::before {
+    background-image:
+      linear-gradient(90deg, rgba(5, 17, 13, .92), rgba(7, 20, 15, .72) 34%, rgba(9, 23, 16, .08) 76%),
+      linear-gradient(0deg, rgba(3, 13, 9, .5), transparent 50%),
+      url("assets/modern/backgrounds/infested-field.webp");
+    background-position: center, center, center 53%;
+    background-size: cover, cover, cover;
+  }
+  body:not(.ui-classic)[data-ui-location-visual="village"] #location_div::before {
+    background-image:
+      linear-gradient(90deg, rgba(5, 17, 13, .92), rgba(7, 20, 15, .72) 34%, rgba(9, 23, 16, .1) 76%),
+      linear-gradient(0deg, rgba(3, 13, 9, .48), transparent 50%),
+      url("assets/modern/backgrounds/village-shack.webp");
+    background-position: center, center, center 55%;
+    background-size: cover, cover, cover;
+  }
+  body:not(.ui-classic) #location_div::after {
+    position: absolute;
+    z-index: -1;
+    inset: auto -10% -56% 42%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(228, 169, 74, .18), transparent 68%);
+    filter: blur(2px);
+    content: "";
+    pointer-events: none;
+  }
+  body:not(.ui-classic) #location_div > :not(#ui_hero_art) { position: relative; z-index: 3; }
+  body:not(.ui-classic) #ui_hero_art {
+    position: absolute;
+    z-index: 2;
+    right: 4%;
+    bottom: -7%;
+    display: none;
+    width: auto;
+    height: 103%;
+    max-width: 47%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .52));
+    pointer-events: none;
+    user-select: none;
+    animation: living-hero-idle 4.6s ease-in-out infinite;
+  }
+  body:not(.ui-classic)[data-ui-scene-active="true"] #ui_hero_art { display: block; }
+  body:not(.ui-classic) #location_name_div {
+    width: min(57%, 630px);
+    min-height: 50px;
+    margin: 0 0 11px;
+    padding: 0 0 9px;
+    align-items: center;
+    gap: 11px;
+    border-bottom: 1px solid rgba(231, 190, 104, .55);
+    color: #fff0ce;
+    font: 700 clamp(24px, 2.05vw, 36px)/1.1 Georgia, "Times New Roman", serif;
+    text-shadow: 0 2px 9px rgba(0, 0, 0, .68);
+  }
+  body:not(.ui-classic) #location_icon_span {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 39px;
+    border: 1px solid rgba(225, 187, 107, .7);
+    border-radius: 12px;
+    background: rgba(12, 27, 21, .78);
+    color: #f0c96f;
+    font-size: 22px;
+  }
+  body:not(.ui-classic) #location_description_div {
+    box-sizing: border-box;
+    width: min(56%, 630px);
+    max-width: 630px;
+    max-height: 47%;
+    overflow: auto;
+    color: #f0eadc;
+    font-size: 15px;
+    line-height: 1.6;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .9);
+  }
+  body:not(.ui-classic) #location_types_div {
+    position: absolute !important;
+    z-index: 4 !important;
+    left: 24px;
+    bottom: 19px;
+    display: flex;
+    gap: 7px;
+  }
+  body:not(.ui-classic) #location_types_div > * {
+    padding: 6px 10px;
+    border: 1px solid rgba(227, 184, 95, .68);
+    border-radius: 999px;
+    background: rgba(10, 25, 19, .72);
+    color: #f4d58e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  body:not(.ui-classic) #journal_div,
+  body:not(.ui-classic) #skills_and_stances_div,
+  body:not(.ui-classic) #location_related_div,
+  body:not(.ui-classic) #message_log_div,
+  body:not(.ui-classic) #character_div,
+  body:not(.ui-classic) #combat_div,
+  body:not(.ui-classic) #inventory_div {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px;
+    border: 1px solid rgba(127, 160, 126, .45);
+    border-radius: 17px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(176, 143, 72, .11), transparent 40%),
+      linear-gradient(145deg, rgba(22, 39, 31, .98), rgba(12, 25, 20, .98));
+    box-shadow: inset 0 1px rgba(255, 245, 212, .07), 0 8px 22px rgba(0, 0, 0, .25);
+  }
+  body:not(.ui-classic) #journal_control_div,
+  body:not(.ui-classic) #skill_and_stance_control_div,
+  body:not(.ui-classic) #character_control_div,
+  body:not(.ui-classic) #message_controls {
+    border-color: rgba(222, 185, 105, .45);
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.inventory_control_button,.character_control_button,.message_control_button,.activable_buttons > div) {
+    border-color: rgba(199, 158, 83, .52);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(45, 68, 53, .97), rgba(22, 40, 31, .98));
+    color: #e9e5d8;
+    box-shadow: inset 0 1px rgba(255, 250, 226, .07);
+    transition: background-color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.inventory_control_button,.character_control_button,.message_control_button,.activable_buttons > div):hover {
+    border-color: #f0c96f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .24);
+  }
+  body:not(.ui-classic) :is(.journal_control_button,.skill_stance_control_button,.inventory_control_button,.character_control_button,.message_control_button,.activable_buttons > div).active_selection_button {
+    border-color: #f0c96f;
+    background: linear-gradient(135deg, #80663b, #4d432e 72%, #2a3b2c);
+    color: #fff1c8;
+    box-shadow: 0 0 14px rgba(228, 181, 82, .2), inset 0 1px rgba(255, 250, 226, .2);
+  }
+  body:not(.ui-classic) #journal_div :is(.quest_div,.bestiary_entry,.anthology_entry) {
+    border: 1px solid rgba(139, 168, 135, .46);
+    border-radius: 11px;
+    background: linear-gradient(100deg, rgba(18, 37, 29, .96), rgba(32, 51, 37, .9));
+    box-shadow: inset 4px 0 rgba(225, 185, 98, .72);
+  }
+  body:not(.ui-classic) #skills_and_stances_div .skill_category_div,
+  body:not(.ui-classic) #skill_list .skill_div {
+    border-color: rgba(143, 169, 134, .46);
+    border-radius: 11px;
+    background: rgba(11, 28, 21, .72);
+  }
+  body:not(.ui-classic) #skill_list .skill_bar_max { border-radius: 999px; box-shadow: inset 0 2px 4px #0008; }
+  body:not(.ui-classic) #skill_list .skill_bar_current { box-shadow: 0 0 10px rgba(102, 222, 138, .5); }
+  body:not(.ui-classic) #location_actions_div { padding: 4px; }
+  body:not(.ui-classic) #combat_div .enemy_div {
+    margin: 6px 0;
+    border: 1px solid rgba(207, 127, 89, .55);
+    border-radius: 13px;
+    background: linear-gradient(115deg, rgba(82, 42, 32, .65), rgba(21, 36, 28, .96));
+    box-shadow: inset 0 1px rgba(255, 226, 191, .08), 0 4px 12px rgba(0, 0, 0, .2);
+  }
+  body:not(.ui-classic) #combat_div .enemy_name { color: #fff0d2; font-weight: 750; }
+  body:not(.ui-classic) #inventory_div #money_div {
+    border: 1px solid rgba(222, 185, 105, .38);
+    border-radius: 11px;
+    background: rgba(8, 21, 16, .82);
+    color: #f6d98f;
+  }
+  body:not(.ui-classic) #inventory_content_div > div {
+    border: 1px solid rgba(155, 174, 142, .35);
+    border-radius: 11px;
+    background: linear-gradient(100deg, rgba(10, 27, 19, .88), rgba(34, 49, 33, .82));
+  }
+  body:not(.ui-classic) #bottom_panel_div { box-shadow: 0 -5px 20px rgba(0, 0, 0, .2); }
+
+  /* Overview: the world scene leads, with quests, skills, actions and messages in a right rail. */
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #main_content {
+    grid-template-rows: minmax(290px, 1.25fr) minmax(170px, .72fr) minmax(150px, .62fr);
+    grid-template-areas:
+      "location location location location location location location journal journal journal journal journal"
+      "location location location location location location location skills skills skills skills skills"
+      "actions actions actions actions actions actions actions messages messages messages messages messages";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #global_content > :not(#location_div):not(#journal_div):not(#skills_and_stances_div):not(#location_related_div):not(#basic_character_info_div):not(#time_and_location) { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #message_log_div { display:block !important; }
+
+  /* Explore and Combat put the illustrated location beside the live encounter. */
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #main_content {
+    grid-template-rows: minmax(285px, 1.05fr) 86px minmax(210px, .8fr);
+    grid-template-areas:
+      "location location location location location location location location fight fight fight fight"
+      "management management management management management management management management switch switch switch switch"
+      "actions actions actions actions actions actions actions actions messages messages messages messages";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #global_content > :not(#location_div):not(#combat_div):not(#location_related_div):not(#basic_character_info_div):not(#time_and_location) { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #global_content > :not(#location_div):not(#combat_div):not(#location_related_div):not(#character_combat_management):not(#inventory_div):not(#inventory_combat_switch_selection):not(#basic_character_info_div):not(#time_and_location) { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #combat_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #combat_div { min-height: 285px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #character_combat_management,
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #inventory_div { grid-area: management; min-height: 76px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #inventory_combat_switch_selection { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #message_log_div { display:block; }
+  body:not(.ui-classic) #inventory_combat_switch_selection {
+    grid-area: switch;
+    box-sizing: border-box;
+    width: auto;
+    min-height: 76px;
+    height: 76px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  body:not(.ui-classic) :is(#switch_to_inventory,#switch_to_combat) {
+    box-sizing: border-box;
+    flex: 1 1 50%;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    font-size: 15px;
+    line-height: 74px;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #location_div { grid-area: location; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #combat_div { grid-area: fight; }
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #location_related_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #location_related_div { grid-area: actions; }
+
+  /* Focused library pages use the full content area without hiding the global HUD. */
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #main_content,
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #main_content {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "detail";
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #character_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #skills_and_stances_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #journal_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #message_log_div { grid-area: detail; min-height: 0; }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #global_content > :not(#character_div):not(#basic_character_info_div):not(#time_and_location),
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #global_content > :not(#skills_and_stances_div):not(#basic_character_info_div):not(#time_and_location),
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #global_content > :not(#inventory_div):not(#basic_character_info_div):not(#time_and_location),
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #global_content > :not(#journal_div):not(#basic_character_info_div):not(#time_and_location),
+  body:not(.ui-classic)[data-ui-desktop-tab="messages"] #global_content > :not(#basic_character_info_div):not(#time_and_location) { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #character_combat_management,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #character_combat_management,
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #inventory_combat_switch_selection,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_combat_switch_selection { display:none !important; }
+  body:not(.ui-classic)[data-ui-desktop-tab="character"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="skills"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #message_log_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="journal"] #message_log_div { display:none !important; }
+
+  body:not(.ui-classic) #options_panel,
+  body:not(.ui-classic) .popup_window,
+  body:not(.ui-classic) .tooltip_div {
+    border: 1px solid rgba(226, 186, 99, .75);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1d3027, #0b1914);
+    color: #f3ead6;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .55), inset 0 1px rgba(255, 246, 214, .09);
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1280px) {
+  body:not(.ui-classic) #basic_character_info_div { left: 235px; width: 440px; }
+  body:not(.ui-classic) #time_and_location { width: 245px; right: 9px; }
+  body:not(.ui-classic) #ui_desktop_nav { width: 190px; }
+  body:not(.ui-classic) #main_content { left: 190px; }
+  body:not(.ui-classic) #location_description_div { width: 59%; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
+  @keyframes living-hero-idle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(-.35deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 1101px) {
+  body:not(.ui-classic) #ui_hero_art { animation: none; }
+}

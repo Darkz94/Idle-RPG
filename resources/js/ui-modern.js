@@ -57,11 +57,45 @@
     const body = document.body;
     if (!preference.modern || !window.matchMedia("(min-width: 1101px)").matches) {
       delete body.dataset.uiLocationVisual;
+      delete body.dataset.uiSceneActive;
       return;
     }
     const name = document.getElementById("location_name_span")?.textContent?.trim().toLowerCase() || "";
     if (/\b(village|shack|cottage|inn)\b/.test(name)) body.dataset.uiLocationVisual = "village";
-    else delete body.dataset.uiLocationVisual;
+    else if (/\b(field|farm|grain|wolf rat)\b/.test(name)) body.dataset.uiLocationVisual = "field";
+    else body.dataset.uiLocationVisual = "field";
+    body.dataset.uiSceneActive = ["overview", "explore", "combat"].includes(preference.desktopTab) ? "true" : "false";
+  }
+
+  function addLivingWorldArt() {
+    const location = document.getElementById("location_div");
+    if (location && !document.getElementById("ui_hero_art")) {
+      const hero = document.createElement("img");
+      hero.id = "ui_hero_art";
+      hero.src = "assets/modern/characters/adventurer-keisha.webp";
+      hero.alt = "";
+      hero.setAttribute("aria-hidden", "true");
+      hero.decoding = "async";
+      location.appendChild(hero);
+    }
+
+    const nameDiv = document.getElementById("character_name_div");
+    if (nameDiv && !document.getElementById("ui_hud_level_badge")) {
+      const level = document.createElement("span");
+      level.id = "ui_hud_level_badge";
+      level.setAttribute("aria-label", "Character level");
+      nameDiv.appendChild(level);
+    }
+
+    const syncLevel = () => {
+      const source = document.getElementById("character_level_div");
+      const target = document.getElementById("ui_hud_level_badge");
+      if (!source || !target) return;
+      target.textContent = source.textContent.trim().replace(/^Lvl\s*:?\s*/i, "Level ");
+    };
+    syncLevel();
+    const levelSource = document.getElementById("character_level_div");
+    if (levelSource) new MutationObserver(syncLevel).observe(levelSource, {subtree: true, childList: true, characterData: true});
   }
 
   function init() {
@@ -172,6 +206,7 @@
     document.body.appendChild(mobileNav);
 
     function apply() {
+      if (preference.modern && window.matchMedia("(min-width: 1101px)").matches) addLivingWorldArt();
       document.body.classList.toggle("ui-classic", !preference.modern);
       document.body.dataset.uiTab = preference.tab;
       document.body.dataset.uiDesktopTab = preference.desktopTab;
@@ -198,6 +233,7 @@
     }
     apply();
     window.matchMedia("(min-width: 1101px)").addEventListener?.("change", apply);
+    window.addEventListener("resize", syncLocationArtwork, {passive: true});
     const locationName = document.getElementById("location_name_span");
     if (locationName) new MutationObserver(syncLocationArtwork).observe(locationName, {subtree: true, childList: true, characterData: true});
   }
