@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12476)
+Total output lines: 415
+
 Warning: truncated output (original token count: 12187)
 Total output lines: 400
 
@@ -258,15 +261,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 ### Landscape-only Android delivery — b9e366b
 
 - Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
-- Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-only export uses the existing base64 save routine and native share sheet; existing i…187 tokens truncated… checksum and update metadata.
-- Device screenshots confirmed the loading-size correction. They also showed Android's status bar over the Modern tab row and the Classic fixed-width dashboard extending past the right edge. Those remaining problems are addressed separately in de51ba55.
-
-### Android phone-screen fit — de51ba55
-
-- Modern UI retains its Android-only 1024 px logical viewport and one-section-at-a-time navigation. On short landscape screens, Skills, Journal and Events now use the space between the tab strip and 44 px footer and scroll internally instead of extending beneath the footer. Touch targets explicitly use manipulation handling.
-- Android 15 edge-to-edge enforcement placed the system status bar and cutout over the WebView. `MainActivity` now applies system-bar and display-cutout insets to the WebView before forwarding cleared insets, keeping Modern navigation outside the phone's reserved touch area in both landscape rotations.
-- Classic retains its original controls and 1650 x 806 fixed canvas. An Android-only adapter calculates a width scale from the safe WebView size, transforms the entire canvas as one unit and preserves sufficient vertical page height. This removes horizontal scrolling while keeping original event handlers and allowing vertical scrolling when the short screen cannot show the complete dashboard at a readable size.
-- Verification passed: all four Node packaging/update tests, including scale boundaries and staged adapter checks; full Android web preparation; Capacitor sync; copied Java, viewport, stylesheet, adapter and `sensorLandscape` inspection; no changes to browser `index.html`, original engine, saves, stats or formulas. CI run 46309351517 compiled, signed and verified Android build 6 from fe71ea44 and published the APK, checksum and update metadata.
+- Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-onl…476 tokens truncated…checksum and update metadata.
 - Device validation: build 6 did fit Classic to the phone width, but its lower panel still extended beneath the fixed footer and the Classic activity skill category/bars no longer appeared after doing an activity. The status bar also remained over the upper content. Superseded by the focused correction below.
 
 ### Android Classic skill-panel regression repair — ffc7a713
@@ -407,3 +402,9 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Inspection found that Modern UI CSS forces the loading-screen Play button visible, while the existing browser dismissal rule was limited to Modern mode. The shared layout CSS now hides the button whenever the loading screen is hidden, in both Modern and Classic themes. The Play button remains available until the opening screen is dismissed.
 - This CSS-only change advances the layout stylesheet cache key; no JavaScript bundle, game data, save keys, formulas, progression, or actions changed. Android packaging and release were not run; browser interaction was not tested.
 - **Next:** Android device validation for build 28 remains pending; continue other browser UI checks as planned.
+
+### Android Classic readability and purse spacing — build 29 in progress
+
+- **Status:** Implementation in progress; release pending.
+- The inventory panel is moved down to clear the purse row from its tab header. The purse text receives a fixed readable line height and no-wrap treatment. Android Classic body/stat text, inventory names, prices, action controls, quest/skill text and message text are enlarged; the inventory remains internally scrollable.
+- The change is scoped to the Android Classic stylesheet and staging asset cache. Game data, actions and browser Modern UI are unchanged. Local Android staging passed and 11/11 package tests passed. Signed build and device review are pending.

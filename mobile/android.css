@@ -51,7 +51,7 @@ body.ui-classic #character_combat_management {
 }
 
 body.ui-classic #main_content {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 body.ui-classic #character_name_field {
@@ -80,7 +80,7 @@ body.ui-classic #character_healthbar_current,
 body.ui-classic #character_mana_bar_current,
 body.ui-classic #character_stamina_bar_current,
 body.ui-classic #character_xp_bar_current {
-  height: 19px;
+  height: 20px;
 }
 
 body.ui-classic #character_health_value,
@@ -93,14 +93,14 @@ body.ui-classic #character_stamina_value {
 
 body.ui-classic #character_stats_div {
   width: 580px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 body.ui-classic .stat_slot_div {
   box-sizing: border-box;
-  height: 24px;
+  height: 26px;
   padding-top: 2px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 body.ui-classic .stat_name { width: 160px; }
@@ -108,7 +108,16 @@ body.ui-classic .stat_value { width: 95px; }
 
 body.ui-classic #inventory_div {
   height: 400px;
-  top: 379px;
+  top: 390px;
+}
+
+body.ui-classic #money_div {
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 18px;
+  line-height: 20px;
+  white-space: nowrap;
 }
 
 body.ui-classic #inventory_content_div {
@@ -124,21 +133,22 @@ body.ui-classic .inventory_item_control,
 body.ui-classic .equipped_item_control {
   box-sizing: border-box;
   width: 600px;
-  min-height: 34px;
+  min-height: 38px;
   padding: 6px 7px;
-  font-size: 19px;
-  line-height: 22px;
+  font-size: 22px;
+  line-height: 25px;
 }
 
-body.ui-classic .inventory_item { font-size: 19px; }
+body.ui-classic .inventory_item { font-size: 22px; }
+body.ui-classic .item_value { font-size: 17px; }
 
 body.ui-classic .inventory_item_control .item_use_button,
 body.ui-classic .inventory_item_control .equip_item_button,
 body.ui-classic .inventory_item_control .unequip_item_button,
 body.ui-classic .inventory_item_control .item_auto_use_button {
-  min-height: 28px;
+  min-height: 30px;
   padding: 3px 5px;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 body.ui-classic #inventory_combat_switch_selection {
@@ -180,11 +190,11 @@ body.ui-classic #inventory_control_div .inventory_control_button {
   float: none;
   min-width: 0;
   width: auto;
-  min-height: 28px;
+  min-height: 32px;
   margin: 0;
-  padding: 4px 2px;
-  font-size: 16px;
-  line-height: 18px;
+  padding: 5px 2px;
+  font-size: 18px;
+  line-height: 20px;
   white-space: nowrap;
   text-align: center;
 }
@@ -197,7 +207,7 @@ body.ui-classic #time_and_location {
   width: 390px;
 }
 
-body.ui-classic #location_description_div { width: 378px; font-size: 17px; }
+body.ui-classic #location_description_div { width: 378px; font-size: 18px; }
 body.ui-classic #location_types_div { left: 282px; }
 body.ui-classic .enemy_name,
 body.ui-classic .enemy_stats,
@@ -230,7 +240,7 @@ body.ui-classic #message_box_div {
   left: 0;
   height: 510px;
   overflow: auto;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 body.ui-classic #message_controls {
@@ -270,13 +280,13 @@ body.ui-classic .quest_div,
 body.ui-classic #skills_and_stances_div,
 body.ui-classic .skill_bar_text,
 body.ui-classic #location_actions_div {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 body.ui-classic .message_control_button {
   min-width: 34px;
-  padding: 4px 3px;
-  font-size: 15px;
+  padding: 5px 4px;
+  font-size: 17px;
 }
 
 @media (max-width: 900px) {

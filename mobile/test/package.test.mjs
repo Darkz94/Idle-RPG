@@ -36,7 +36,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=11/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=12/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=2/);
@@ -78,10 +78,12 @@ test("Android package uses Classic styling and retains the original fitted canva
 
 test("Android Classic gives inventory and text more screen space",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
- assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*height: 400px;\s*top: 379px;/);
+ assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*height: 400px;\s*top: 390px;/);
  assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*position: absolute;/);
+ assert.match(css,/body\.ui-classic #money_div\s*\{[\s\S]*min-height: 30px;[\s\S]*white-space: nowrap/);
  assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 610px;[\s\S]*height: 294px;[\s\S]*overflow-y: auto/);
- assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 600px;[\s\S]*font-size: 19px/);
+ assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 600px;[\s\S]*font-size: 22px/);
+ assert.match(css,/body\.ui-classic #main_content\s*\{\s*font-size: 18px;/);
  assert.match(css,/body\.ui-classic #inventory_sorting_div\s*\{[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
  assert.match(css,/body\.ui-classic #inventory_control_div\s*\{[\s\S]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
  assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 320px;[\s\S]*height: 600px/);
