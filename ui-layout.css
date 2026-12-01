@@ -996,9 +996,9 @@
   body:not(.ui-classic) #inventory_control_div > div { padding-top: 4px; padding-bottom: 4px; }
 }
 
-/* The Modern theme keeps the opening Play control visible during startup; once
-   the engine hides its loading screen, remove that overlay from the live game. */
-body:not(.ui-classic) #loading_screen[style*="visibility: hidden"] #loading_screen_play_button {
+/* The Modern theme force-shows the opening Play control. Hide it whenever the
+   loading screen is closed, in both Modern and Classic browser layouts. */
+#loading_screen[style*="visibility: hidden"] #loading_screen_play_button {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
