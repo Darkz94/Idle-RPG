@@ -36,7 +36,9 @@
   body:not(.ui-classic) .ui_brand_text small { color: #b9c2ac; font-size: 9px; }
 
   /* Use the game's live stat nodes as a single, compact top HUD. */
-  body:not(.ui-classic) #basic_character_info_div {
+  /* These nodes also match the older .box_div grid-panel rule. Keep them
+     out of the new content grid so the scene and right rail can size evenly. */
+  body:not(.ui-classic) #global_content > #basic_character_info_div {
     position: fixed;
     z-index: 92;
     top: 8px;
@@ -132,7 +134,7 @@
     text-shadow: 0 1px 2px #000;
     white-space: nowrap;
   }
-  body:not(.ui-classic) #time_and_location {
+  body:not(.ui-classic) #global_content > #time_and_location {
     position: fixed;
     z-index: 92;
     top: 8px;
