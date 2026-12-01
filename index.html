@@ -21,7 +21,12 @@ Total output lines: 2070
         
         <script type="module" src="resources/js/HackTimer/HackTimer.min.js"></script>
 
-        <script type='module' src="dist/bundle.js?version=v0.5.5.30-build4"></script>
+        <script type="module">
+            const gameBundle = window.__IDLERPG_ANDROID_APP__
+                ? "./dist/bundle.js?version=v0.5.5.30-build4"
+                : "./browser-bundle.js?version=v0.5.5.30-browser1";
+            await import(gameBundle);
+        </script>
         <!--script type="module" src="src/main.js"></script-->
 
         <!--Icons-->
