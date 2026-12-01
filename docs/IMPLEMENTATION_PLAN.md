@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12159)
+Total output lines: 412
+
 Warning: truncated output (original token count: 12476)
 Total output lines: 415
 
@@ -261,12 +264,7 @@ Before implementation, review this file and the Word roadmap. For each developme
 ### Landscape-only Android delivery — b9e366b
 
 - Added mobile/ Capacitor 7 wrapper, package com.darkz94.idlerpg, with Node 22, Java 21 and Android SDK 35. MainActivity uses sensorLandscape, allowing either landscape orientation rather than portrait, subject to Android system/device overrides. Browser orientation is unrestricted.
-- Stages the original compiled game, both UI modes and local assets/fonts into mobile/www. No original game files were changed. Android-onl…476 tokens truncated…checksum and update metadata.
-- Device validation: build 6 did fit Classic to the phone width, but its lower panel still extended beneath the fixed footer and the Classic activity skill category/bars no longer appeared after doing an activity. The status bar also remained over the upper content. Superseded by the focused correction below.
-
-### Android Classic skill-panel regression repair — ffc7a713
-
-- Replaced the Classic canvas compositor transform with CSS layout zoom. This retains the original 1650 × 806 positions and handlers while allowing skill categories and bars inserted after an activity starts to participate in layout and repaint normally.
+- Stages the original compiled game, both UI modes and loc…159 tokens truncated…d handlers while allowing skill categories and bars inserted after an activity starts to participate in layout and repaint normally.
 - The adapter now chooses the smaller of the safe width and available height scales, reserving the 52 px footer and gutter. The complete Classic canvas therefore fits above the footer without horizontal or vertical page scrolling.
 - Android system-bar and display-cutout insets now pad the root content view rather than the WebView child, so both UI modes receive the safe viewport before layout. Android stylesheet/adapter cache versions were advanced for in-place updates.
 - Passed all five Node packaging/update tests, including width/height scale boundaries, staged cache versions and a regression assertion for layout zoom. `npm run prepare:web` passed and staged the expected viewport, stylesheet and adapter. Capacitor sync passed and copied the updated Java source. A local Gradle build could not download Gradle because this workspace blocks that host; GitHub Actions run 46344564467 then compiled, permanently signed, verified and published Android build 7 from bfb917f0. The APK SHA-256 is `e28d7554a5687f38861705d52d4c05f41504572bc5ab3615ad4c4a5d498f39c4`. Browser files, game engine, saves, skills, XP, stats and formulas are unchanged.
@@ -403,8 +401,10 @@ Before implementation, review this file and the Word roadmap. For each developme
 - This CSS-only change advances the layout stylesheet cache key; no JavaScript bundle, game data, save keys, formulas, progression, or actions changed. Android packaging and release were not run; browser interaction was not tested.
 - **Next:** Android device validation for build 28 remains pending; continue other browser UI checks as planned.
 
-### Android Classic readability and purse spacing — build 29 in progress
+### Android Classic readability and purse spacing — build 29
 
-- **Status:** Implementation in progress; release pending.
-- The inventory panel is moved down to clear the purse row from its tab header. The purse text receives a fixed readable line height and no-wrap treatment. Android Classic body/stat text, inventory names, prices, action controls, quest/skill text and message text are enlarged; the inventory remains internally scrollable.
-- The change is scoped to the Android Classic stylesheet and staging asset cache. Game data, actions and browser Modern UI are unchanged. Local Android staging passed and 11/11 package tests passed. Signed build and device review are pending.
+- **Status:** Shipped in signed Android build 29. Source commit `cc91c91111806858a14254b316d019b67a3bca44`; Android CI run `46579102562` passed; release tag `android-29`.
+- The inventory panel moved down from 379 to 390 px to clear the purse row from its tab header. The purse line has reserved height, readable text and no wrapping. Android Classic body/stat text, inventory names, prices, actions, quest/skill text and messages are enlarged; the inventory and message log remain internally scrollable.
+- The change is scoped to Android Classic styling and staging (`android.css` cache key v12). Game data, actions and browser Modern UI are unchanged.
+- **Verification:** `npm run prepare:web` passed; local `npm test` passed 11/11. CI built, signed and verified the APK. SHA-256: `baa82ceee9fd9606926f66001accb92e4bf9d3a3f375020b50d5de47873b9747`. APK: https://github.com/Darkz94/Idle-RPG/releases/download/android-29/Idle-RPG-Android-v0.5.5.30-android.29.apk.
+- **Pending:** Check purse visibility, text readability and inventory scrolling on the phone in both landscape orientations, and confirm the existing save remains. Physical-device validation is pending.
