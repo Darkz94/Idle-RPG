@@ -1,6 +1,7 @@
 /* Living World UI concept implementation. Browser Modern desktop only. */
 #ui_hero_art,
-#ui_hud_level_badge { display: none; }
+#ui_hud_level_badge,
+#ui_section_heading { display: none; }
 
 @media (min-width: 1101px) {
   body:not(.ui-classic) {
@@ -38,7 +39,7 @@
   /* Use the game's live stat nodes as a single, compact top HUD. */
   /* These nodes also match the older .box_div grid-panel rule. Keep them
      out of the new content grid so the scene and right rail can size evenly. */
-  body:not(.ui-classic) #global_content > #basic_character_info_div {
+  body:not(.ui-classic) #ui_desktop_header > #basic_character_info_div {
     position: fixed;
     z-index: 92;
     top: 8px;
@@ -134,7 +135,7 @@
     text-shadow: 0 1px 2px #000;
     white-space: nowrap;
   }
-  body:not(.ui-classic) #global_content > #time_and_location {
+  body:not(.ui-classic) #ui_desktop_header > #time_and_location {
     position: fixed;
     z-index: 92;
     top: 8px;
@@ -470,14 +471,70 @@
   body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #main_content,
   body:not(.ui-classic)[data-ui-desktop-tab="journal"] #main_content,
   body:not(.ui-classic)[data-ui-desktop-tab="messages"] #main_content {
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "detail";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "heading" "detail";
   }
+  body:not(.ui-classic) #ui_section_heading {
+    grid-area: heading;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 5px 2px;
+    color: var(--living-cream);
+  }
+  body:not(.ui-classic) #ui_section_heading .ui_section_kicker { color: var(--living-gold); font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+  body:not(.ui-classic) #ui_section_heading strong { font: 34px/1.1 Georgia, "Times New Roman", serif; }
+  body:not(.ui-classic) #ui_section_heading small { color: var(--living-muted); font-size: 13px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="overview"] #ui_section_heading,
+  body:not(.ui-classic)[data-ui-desktop-tab="explore"] #ui_section_heading,
+  body:not(.ui-classic)[data-ui-desktop-tab="combat"] #ui_section_heading { display: none; }
   body:not(.ui-classic)[data-ui-desktop-tab="character"] #character_div,
   body:not(.ui-classic)[data-ui-desktop-tab="skills"] #skills_and_stances_div,
   body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div,
   body:not(.ui-classic)[data-ui-desktop-tab="journal"] #journal_div,
   body:not(.ui-classic)[data-ui-desktop-tab="messages"] #message_log_div { grid-area: detail; min-height: 0; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 260px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "toolbar purse" "items items" "sorting categories";
+    gap: 12px;
+    padding: 18px;
+    overflow: hidden;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div #ui_inventory_toolbar,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div #money_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div #inventory_content_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div #inventory_sorting_div,
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_div #inventory_control_div {
+    position: static;
+    box-sizing: border-box;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #ui_inventory_toolbar { grid-area: toolbar; min-width: 0; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #money_div { grid-area: purse; min-height: 42px; padding: 9px 12px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_content_div {
+    grid-area: items;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-auto-rows: minmax(95px, auto);
+    align-content: start;
+    gap: 10px;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid rgba(160, 178, 137, .3);
+    border-radius: 13px;
+    background: rgba(6, 17, 13, .5);
+  }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_content_div > div { min-width: 0; margin: 0; padding: 12px; overflow-wrap: anywhere; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_content_div :is(.inventory_item_control,.equipped_item_control) { margin: 0; min-height: 90px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_sorting_div { grid-area: sorting; min-height: 38px; }
+  body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #inventory_control_div { grid-area: categories; min-height: 38px; }
   body:not(.ui-classic)[data-ui-desktop-tab="character"] #global_content > :not(#character_div):not(#basic_character_info_div):not(#time_and_location),
   body:not(.ui-classic)[data-ui-desktop-tab="skills"] #global_content > :not(#skills_and_stances_div):not(#basic_character_info_div):not(#time_and_location),
   body:not(.ui-classic)[data-ui-desktop-tab="inventory"] #global_content > :not(#inventory_div):not(#basic_character_info_div):not(#time_and_location),

@@ -205,11 +205,37 @@
     document.body.insertBefore(desktopNav, main);
     document.body.appendChild(mobileNav);
 
+    // Move the original live HUD nodes out of the clipped scrolling content.
+    // Restore their exact DOM positions for Classic and narrow layouts.
+    const hudNodes = ["basic_character_info_div", "time_and_location"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean)
+      .map(node => ({node, parent: node.parentNode, next: node.nextSibling}));
+    const sectionHeading = document.createElement("div");
+    sectionHeading.id = "ui_section_heading";
+    sectionHeading.innerHTML = '<span class="ui_section_kicker">ADVENTURER’S CHRONICLE</span><strong></strong><small></small>';
+    main.insertBefore(sectionHeading, main.firstChild);
+    const sectionDescriptions = {
+      character: "Your attributes, equipment, and current condition",
+      skills: "Training, stances, and magic",
+      inventory: "Equipment, supplies, and collected loot",
+      journal: "Quests, discoveries, and records",
+      messages: "Your adventure as it unfolds"
+    };
+
     function apply() {
       if (preference.modern && window.matchMedia("(min-width: 1101px)").matches) addLivingWorldArt();
       document.body.classList.toggle("ui-classic", !preference.modern);
       document.body.dataset.uiTab = preference.tab;
       document.body.dataset.uiDesktopTab = preference.desktopTab;
+      const desktopModern = preference.modern && window.matchMedia("(min-width: 1101px)").matches && !window.__IDLERPG_ANDROID_APP__;
+      for (const {node, parent, next} of hudNodes) {
+        if (desktopModern) header.appendChild(node);
+        else if (node.parentNode !== parent) parent.insertBefore(node, next && next.parentNode === parent ? next : null);
+      }
+      const section = DESKTOP_TABS.find(([id]) => id === preference.desktopTab);
+      sectionHeading.querySelector("strong").textContent = section?.[1] || "";
+      sectionHeading.querySelector("small").textContent = sectionDescriptions[preference.desktopTab] || "";
       syncLocationArtwork();
       if (preference.modern && window.matchMedia("(min-width: 1101px)").matches) {
         if (preference.desktopTab === "combat") {
