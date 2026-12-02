@@ -490,8 +490,8 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Android Classic clipping repair — 2 December 2026
 
-- **Status:** Implemented in the Android-only staging layer; signed APK publication is pending.
+- **Status:** Shipped in signed Android build 52. Android source commit `5abbd3d5f81561154b85d87372e9a389847d98ff`; CI run `46812683487` and Pages run `46812681309` completed successfully; release tag `android-52`.
 - Reserved separate Android-only rows for the character controls, inventory/combat switch, inventory sorting/category controls, skill list/filter/sort/tabs and message categories. The village description now has its own scrollable readable area, while the message list remains scrollable above its category controls.
 - This repair addresses the reported overlaps and cut-offs without changing the underlying DOM data, game actions, combat logic, stats, saves or browser UI. The phone width/height fitting adapter and the existing collapsible message drawer remain in place.
-- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` passed. Physical Android visual/touch validation remains outstanding until the new signed APK is installed.
-- **Next:** publish the signed build, install it over build 51, verify both landscape rotations and save retention, then confirm the character tabs, inventory footer, location text, skills controls, message categories and combat switch no longer overlap.
+- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` passed. The published APK SHA-256 is `d8c6e0c3a6b2137c456aa5de74aa85b0e6587faabb84579237701ab8dddb6481`; release metadata matches package `com.darkz94.idlerpg`, version code 52, the existing signing certificate and Android CSS cache key v15. Physical Android visual/touch validation remains outstanding until the new signed APK is installed.
+- **Next:** install build 52 over build 51, verify both landscape rotations and save retention, then confirm the character tabs, inventory footer, location text, skills controls, message categories and combat switch no longer overlap.
