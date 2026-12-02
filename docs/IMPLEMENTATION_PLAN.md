@@ -515,8 +515,8 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Android Classic Character stat-column repair — 2 December 2026
 
-- **Status:** Implemented locally; signed Android build and publication are pending.
+- **Status:** Shipped in signed Android build 55. Android source commit `af1d5d56127e429b2a72301f456e8a6e973caf05`; CI run `46832925816` and Pages run `46832923939` completed successfully; release tag `android-55`.
 - Constrained the Android Character stats grid to two explicit 300 px columns and converted each stat row to a label/value grid. This keeps Agility, Intuition, Magic, attack speed, Crit multiplier and EP inside the widened panel at the larger Android type size instead of allowing the right-hand content to be clipped.
 - Android staging advances the stylesheet cache key to `android.css?v=18`. No browser files, game logic, stats, values, save format, controls or package configuration changed.
-- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` are required before publication. Physical-device visual/touch validation remains outstanding.
-- **Next:** publish the signed build, install it over build 54, and verify every Character stat label and value in both landscape orientations.
+- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` passed. The published APK SHA-256 is `da9a17b5839632855f9b294f93b6634223bfed5037f825a72c148bec67012d5a`; release metadata matches package `com.darkz94.idlerpg`, version code 55, the existing signing certificate and Android CSS/layout cache keys v18/v6. Physical Android visual/touch validation remains outstanding until the new signed APK is installed.
+- **Next:** install build 55 over build 54 in both landscape orientations and verify every Character stat label and value, including Agility, Intuition, Magic, attack speed, Crit multiplier and EP.
