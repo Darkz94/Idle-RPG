@@ -520,3 +520,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Android staging advances the stylesheet cache key to `android.css?v=18`. No browser files, game logic, stats, values, save format, controls or package configuration changed.
 - **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` passed. The published APK SHA-256 is `da9a17b5839632855f9b294f93b6634223bfed5037f825a72c148bec67012d5a`; release metadata matches package `com.darkz94.idlerpg`, version code 55, the existing signing certificate and Android CSS/layout cache keys v18/v6. Physical Android visual/touch validation remains outstanding until the new signed APK is installed.
 - **Next:** install build 55 over build 54 in both landscape orientations and verify every Character stat label and value, including Agility, Intuition, Magic, attack speed, Crit multiplier and EP.
+
+### Android Classic full panel clipping repair — 2 December 2026
+
+- **Status:** Implemented locally; signed Android build and publication are pending.
+- Reviewed both supplied Android screenshots and repaired the remaining Character/Skills cut-offs: stat rows now use flex label/value pairs inside explicit columns; Equipment and Tools use the full two-column Character area with larger slot targets; the skills list ends before the hide/sort controls, with no overlap and readable sorting labels.
+- Android staging advances the stylesheet cache key to `android.css?v=19`. No browser files, game logic, stats, values, save format, controls or package configuration changed.
+- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` are required before publication. Physical-device visual/touch validation remains outstanding.
+- **Next:** publish the signed build, install it over build 55, and verify Stats, Equipment, Tools and Skills in both landscape orientations.

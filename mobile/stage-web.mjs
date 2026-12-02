@@ -21,7 +21,7 @@ export function stageWeb(root,out,icons) {
     .replace(/<body(?=[\s>])/i,'<body class="ui-classic"')
     .replace("https://fonts.googleapis.com/icon?family=Material+Icons","android-font/material-icons.css")
     .replace(/dist\/bundle\.js\?version=[^&"']+/g,"dist/bundle.js?version=v0.5.5.30-build5")
-    .replace(/<\/head>/i,'<link rel="stylesheet" href="android.css?v=18">\n<script src="android-startup.js?v=3"></script>\n<script type="module" src="android-layout.js?v=6"></script>\n<script type="module" src="android-export.js"></script>\n<script type="module" src="android-update.js"></script>\n</head>')
+    .replace(/<\/head>/i,'<link rel="stylesheet" href="android.css?v=19">\n<script src="android-startup.js?v=3"></script>\n<script type="module" src="android-layout.js?v=6"></script>\n<script type="module" src="android-export.js"></script>\n<script type="module" src="android-update.js"></script>\n</head>')
     .replace("https://miktaew.github.io/yet-another-idle-rpg-dev/favicon.ico","favicon.ico");
   writeFileSync(path,android);
   for(const name of ["dist/bundle.js","locales/english.js","resources/js/ui-artwork.js","assets/modern/item-manifest.json"])if(!existsSync(join(out,name)))throw Error("Missing asset: "+name);

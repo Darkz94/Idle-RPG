@@ -37,7 +37,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/dist\/bundle\.js\?version=v0\.5\.5\.30-build5/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=18/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=19/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=3/);
@@ -91,7 +91,9 @@ test("Android Classic gives inventory and text more screen space",()=>{
  assert.match(css,/android-log-collapsed/);
  assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 20px/);
  assert.match(css,/body\.ui-classic #character_stats_div \.grid_container\s*\{[\s\S]*width: 600px;[\s\S]*grid-template-columns: 300px 300px/);
- assert.match(css,/body\.ui-classic #character_stats_div \.stat_slot_div\s*\{[\s\S]*grid-template-columns: minmax\(0, 1fr\) 96px;[\s\S]*width: 300px/);
+ assert.match(css,/body\.ui-classic #character_stats_div \.stat_slot_div\s*\{[\s\S]*display: flex;[\s\S]*width: 300px/);
+ assert.match(css,/body\.ui-classic #character_equipment_div \.grid_container\s*\{[\s\S]*width: 600px;[\s\S]*grid-template-columns: 300px 300px/);
+ assert.match(css,/body\.ui-classic #character_equipment_div \.equipment_slot_div,[\s\S]*min-height: 42px;[\s\S]*font-size: 20px/);
 });
 
 test("Android Classic status bars share aligned rows without overflowing the Hero panel",()=>{
@@ -109,9 +111,11 @@ test("Android Classic reserves separate readable rows for panel content and cont
  assert.match(css,/body\.ui-classic #character_control_div\s*\{[\s\S]*display: grid;[\s\S]*grid-template-columns: repeat\(3/);
  assert.match(css,/body\.ui-classic #inventory_combat_switch_selection\s*\{[\s\S]*top: 393px;/);
  assert.match(css,/body\.ui-classic #location_description_div\s*\{[\s\S]*height: 245px;[\s\S]*overflow-y: auto/);
- assert.match(css,/body\.ui-classic #skill_list\s*\{[\s\S]*height: 238px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic #skill_list\s*\{[\s\S]*height: 210px;[\s\S]*overflow-y: auto/);
  assert.match(css,/body\.ui-classic #skill_sorting_buttons\s*\{[\s\S]*bottom: 38px;[\s\S]*height: 34px/);
  assert.match(css,/body\.ui-classic #skill_and_stance_control_div\s*\{[\s\S]*bottom: 1px;[\s\S]*height: 38px/);
+ assert.match(css,/body\.ui-classic #skill_hiding_div\s*\{[\s\S]*white-space: nowrap;[\s\S]*overflow: hidden/);
+ assert.match(css,/body\.ui-classic \.skill_sorting_button\s*\{[\s\S]*font-size: 16px;[\s\S]*text-overflow: ellipsis/);
  assert.match(css,/body\.ui-classic #message_box_div\s*\{[\s\S]*height: 604px;/);
  assert.match(css,/body\.ui-classic #message_controls\s*\{[\s\S]*display: grid;[\s\S]*grid-template-columns: repeat\(3/);
  assert.match(css,/body\.ui-classic #message_box_div \.message_common\s*\{[\s\S]*width: fit-content;[\s\S]*max-width: 630px;[\s\S]*margin-left: auto;[\s\S]*font-size: 26px;[\s\S]*line-height: 1\.3/);
