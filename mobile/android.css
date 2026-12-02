@@ -25,7 +25,7 @@ body.ui-classic {
 body.ui-classic #main_content {
   left: 4px;
   top: 4px;
-  width: 1550px;
+  width: 2100px;
   height: 806px;
   zoom: var(--android-classic-scale, .71);
 }
@@ -48,7 +48,7 @@ body.ui-classic #inventory_div,
 body.ui-classic #inventory_control_div,
 body.ui-classic #character_combat_stats,
 body.ui-classic #character_combat_management {
-  width: 560px;
+  width: 620px;
 }
 
 body.ui-classic #main_content {
@@ -71,7 +71,8 @@ body.ui-classic #basic_character_info_div {
 
 body.ui-classic #character_div {
   top: 151px;
-  height: 220px;
+  width: 620px;
+  height: 240px;
   overflow: hidden;
 }
 
@@ -137,20 +138,20 @@ body.ui-classic #character_stamina_value {
 }
 
 body.ui-classic #character_stats_div {
-  width: 540px;
-  height: 190px;
+  width: 600px;
+  height: 204px;
   overflow: hidden;
   font-size: 20px;
 }
 
 body.ui-classic #character_content_div {
-  height: 190px;
+  height: 204px;
   overflow: hidden;
 }
 
 body.ui-classic #character_level_div {
   box-sizing: border-box;
-  width: 540px;
+  width: 600px;
   min-height: 26px;
   line-height: 22px;
 }
@@ -168,7 +169,20 @@ body.ui-classic .stat_value { width: 95px; }
 
 body.ui-classic #character_effects {
   top: 181px;
+  left: 0;
+  width: 600px;
+  height: 22px;
   font-size: 16px;
+  overflow: visible;
+}
+
+body.ui-classic #character_effects #effects_div {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 22px;
+  line-height: 20px;
+  padding-top: 1px;
+  padding-bottom: 1px;
 }
 
 body.ui-classic #character_control_div {
@@ -194,9 +208,9 @@ body.ui-classic .character_control_button {
 }
 
 body.ui-classic #inventory_div {
-  width: 560px;
-  height: 390px;
-  top: 412px;
+  width: 620px;
+  height: 374px;
+  top: 432px;
 }
 
 body.ui-classic #money_div {
@@ -210,8 +224,8 @@ body.ui-classic #money_div {
 
 body.ui-classic #inventory_content_div {
   box-sizing: border-box;
-  width: 550px;
-  height: 260px;
+  width: 610px;
+  height: 244px;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: auto;
@@ -220,7 +234,7 @@ body.ui-classic #inventory_content_div {
 body.ui-classic .inventory_item_control,
 body.ui-classic .equipped_item_control {
   box-sizing: border-box;
-  width: 540px;
+  width: 600px;
   min-height: 42px;
   padding: 7px 8px;
   font-size: 22px;
@@ -240,14 +254,14 @@ body.ui-classic .inventory_item_control .item_auto_use_button {
 }
 
 body.ui-classic #inventory_combat_switch_selection {
-  width: 560px;
-  top: 373px;
+  width: 620px;
+  top: 393px;
   font-size: 25px;
 }
 
 body.ui-classic #switch_to_inventory,
 body.ui-classic #switch_to_combat {
-  width: 278px;
+  width: 308px;
   min-height: 38px;
   font-size: 25px;
 }
@@ -292,29 +306,29 @@ body.ui-classic #location_related_div,
 body.ui-classic #combat_div,
 body.ui-classic #location_div,
 body.ui-classic #time_and_location {
-  left: 570px;
-  width: 330px;
+  left: 630px;
+  width: 390px;
 }
 
 body.ui-classic #location_description_div {
   box-sizing: border-box;
-  width: 318px;
+  width: 378px;
   height: 245px;
   font-size: 20px;
   overflow-y: auto;
   vertical-align: top;
 }
-body.ui-classic #location_name_div { width: 220px; font-size: 20px; }
-body.ui-classic #location_types_div { left: 232px; width: 90px; font-size: 14px; }
+body.ui-classic #location_name_div { width: 270px; font-size: 20px; }
+body.ui-classic #location_types_div { left: 282px; width: 90px; font-size: 14px; }
 body.ui-classic .enemy_name,
 body.ui-classic .enemy_stats,
-body.ui-classic #attack_stats { width: 330px; }
-body.ui-classic .enemy_name { width: 320px; }
+body.ui-classic #attack_stats { width: 390px; }
+body.ui-classic .enemy_name { width: 380px; }
 
 body.ui-classic #journal_div,
 body.ui-classic #skills_and_stances_div {
-  left: 910px;
-  width: 330px;
+  left: 1030px;
+  width: 400px;
 }
 
 body.ui-classic #skills_and_stances_div {
@@ -354,7 +368,7 @@ body.ui-classic .journal_control_button {
 body.ui-classic #quest_hiding_div,
 body.ui-classic #skill_hiding_div {
   box-sizing: border-box;
-  width: 315px;
+  width: 385px;
   padding-right: 5px;
   font-size: 18px;
 }
@@ -426,9 +440,9 @@ body.ui-classic .skill_bar_capped .skill_bar_current {
 }
 
 body.ui-classic #message_log_div {
-  left: 1250px;
-  width: 290px;
-  height: 600px;
+  left: 1450px;
+  width: 650px;
+  height: 760px;
   padding-right: 0;
   z-index: 50;
   transition: width 120ms ease, height 120ms ease;
@@ -437,21 +451,21 @@ body.ui-classic #message_log_div {
 body.ui-classic #message_box_div,
 body.ui-classic #message_controls {
   box-sizing: border-box;
-  width: 290px;
+  width: 650px;
 }
 
 body.ui-classic #message_box_div {
   position: absolute;
-  top: 38px;
+  top: 42px;
   left: 0;
-  height: 380px;
+  height: 604px;
   overflow: auto;
   font-size: 20px;
   line-height: 1.25;
 }
 
 body.ui-classic .message_border {
-  max-width: 270px;
+  max-width: 630px;
   padding-top: 8px;
   padding-bottom: 8px;
 }
@@ -463,7 +477,7 @@ body.ui-classic #message_controls {
   bottom: 0;
   width: auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3px;
   padding: 3px;
   box-sizing: border-box;
@@ -485,7 +499,7 @@ body.ui-classic #android_message_toggle {
 }
 
 body.ui-classic #message_log_div.android-log-collapsed {
-  left: 1370px;
+  left: 1920px;
   width: 176px;
   height: 44px;
   padding: 0;

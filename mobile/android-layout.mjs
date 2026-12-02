@@ -5,7 +5,7 @@
 // Android uses a denser presentation canvas so the same Classic controls can
 // be fitted at a larger physical size on landscape phones. The game DOM and
 // its handlers remain unchanged.
-export const CLASSIC_CANVAS_WIDTH = 1550;
+export const CLASSIC_CANVAS_WIDTH = 2100;
 export const CLASSIC_CANVAS_HEIGHT = 806;
 export const CLASSIC_FOOTER_HEIGHT = 52;
 export const CLASSIC_VIEWPORT_GUTTER = 8;
