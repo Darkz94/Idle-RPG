@@ -37,7 +37,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/dist\/bundle\.js\?version=v0\.5\.5\.30-build5/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=16/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=17/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=3/);
@@ -112,6 +112,8 @@ test("Android Classic reserves separate readable rows for panel content and cont
  assert.match(css,/body\.ui-classic #skill_and_stance_control_div\s*\{[\s\S]*bottom: 1px;[\s\S]*height: 38px/);
  assert.match(css,/body\.ui-classic #message_box_div\s*\{[\s\S]*height: 604px;/);
  assert.match(css,/body\.ui-classic #message_controls\s*\{[\s\S]*display: grid;[\s\S]*grid-template-columns: repeat\(3/);
+ assert.match(css,/body\.ui-classic #message_box_div \.message_common\s*\{[\s\S]*width: fit-content;[\s\S]*max-width: 630px;[\s\S]*margin-left: auto;[\s\S]*font-size: 26px;[\s\S]*line-height: 1\.3/);
+ assert.match(css,/body\.ui-classic #message_box_div \.message_notification,[\s\S]*font-size: 26px/);
  assert.match(css,/body\.ui-classic #character_effects\s*\{[\s\S]*top: 181px;[\s\S]*width: 600px;[\s\S]*height: 22px/);
 });
 

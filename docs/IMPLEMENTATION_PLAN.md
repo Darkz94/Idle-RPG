@@ -504,3 +504,11 @@ Before implementation, review this file and the Word roadmap. For each developme
 - Android staging cache keys advanced to `android.css?v=16` and `android-layout.js?v=6`. Browser Modern/Classic files, Android package identity, signing configuration and gameplay logic are untouched.
 - **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` passed. The published APK SHA-256 is `b1a84a20c3b30b951e0671141f28cb2c1ecc92f6e08add6e47cb2a25944b0f0c`; release metadata matches package `com.darkz94.idlerpg`, version code 53, the existing signing certificate and Android CSS/layout cache keys v16/v6. Physical Android visual/touch validation remains outstanding until the new signed APK is installed.
 - **Next:** install build 53 over build 52 in both landscape orientations, verify the wider Messages panel, Character tabs/effects row, inventory/combat switch and saved-data retention, and confirm the browser Modern UI remains unchanged.
+
+### Android Classic message readability — 2 December 2026
+
+- **Status:** Implemented locally; signed Android build and publication are pending.
+- Increased Android-only message entry text to 26 px with larger line spacing and padding, removed the old 395 px message width cap, and let each message auto-size to its own content up to the widened 630 px content area. Short entries stay compact; longer entries wrap naturally. Notifications and export rewards use the same readable size while the existing message scroll and category controls remain in place.
+- Android staging advances the stylesheet cache key to `android.css?v=17`. No browser files, game logic, message data, save format, controls or Android package configuration changed.
+- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` are required before publication. Physical-device visual/touch validation remains outstanding.
+- **Next:** publish the signed build, install it over build 53, and confirm long messages wrap across the full panel without clipping in both landscape orientations.
