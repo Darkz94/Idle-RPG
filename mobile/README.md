@@ -4,6 +4,8 @@ Package ID: com.darkz94.idlerpg. Capacitor 7, Node 22, Java 21, SDK 35; Android 
 
 The APK bundles the game, assets, Classic UI and local Material Icons. It never loads the live site as its primary content. Saves remain local to the app's fixed https://localhost origin; the website uses separate storage. Export in Android calls the original game export once and shares its exact text via the Android share sheet. Save the shared file to a durable location; Import uses the existing file picker. Android now catches up the existing game ticks on reopen, using the normal game rules for up to 8 hours away. Combat is paused while the app is closed and is not simulated offline. Imported and restored saves begin a fresh offline-time baseline, and old saves gain the new timestamp field without changing their existing data.
 
+Long replays are processed in batches of 600 normal game ticks with UI-only redraws deferred until the replay completes, so simulated hours catch up quickly without changing the underlying rewards, activity, sleep, reading, weather, skill or inventory logic. The overlay also shows an approximate real-time wait after replay begins.
+
 ## Build / download
 
 GitHub Actions > Build Android APK > Run workflow, or push a game asset change to main. Download the Idle-RPG-Android-APK artifact ZIP after a successful build; its APK filename includes the app version and Android build number, for example `Idle-RPG-Android-v0.5.5.30-android.24.apk`. Check the SHA256SUMS.txt. Before permanent signing is configured, test APK only. After signing is configured, verified versioned APK releases also appear in GitHub Releases. No Play Store distribution.

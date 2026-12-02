@@ -3,6 +3,9 @@
 // Offline activity replays the same game ticks as active play. Bound the replay
 // so a changed device clock or a very old save cannot trigger an unbounded loop.
 export const MAX_OFFLINE_PROGRESS_SECONDS = 8 * 60 * 60;
+// A larger batch removes thousands of zero-delay timer turns during a long
+// replay while still yielding often enough for Android to repaint the overlay.
+export const OFFLINE_CATCHUP_BATCH_TICKS = 600;
 
 export function getOfflineProgressSeconds(savedAtEpoch, now = Date.now()) {
     if (!Number.isSafeInteger(savedAtEpoch) || savedAtEpoch <= 0 || !Number.isFinite(now) || now <= savedAtEpoch) {

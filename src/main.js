@@ -114,7 +114,7 @@ import { get_current_temperature_smoothed, is_raining } from "./weather.js";
 import { Pathfinder, speed_modifiers_from_skills } from "./pathfinding.js";
 import { translationManager } from "./translation.js";
 import { characterCreator } from "./character_creation.js";
-import { formatOfflineProgress, getOfflineProgressSeconds, MAX_OFFLINE_PROGRESS_SECONDS } from "./offline_progress.mjs";
+import { formatOfflineProgress, getOfflineProgressSeconds, MAX_OFFLINE_PROGRESS_SECONDS, OFFLINE_CATCHUP_BATCH_TICKS } from "./offline_progress.mjs";
 
 const save_key = "save data";
 const dev_save_key = "dev save data";
@@ -245,6 +245,8 @@ let start_date;
 let end_date;
 let offline_catchup_ticks_remaining = 0;
 let offline_catchup_ticks_total = 0;
+let offline_catchup_started_at = 0;
+let offline_catchup_processed_ticks = 0;
 let offline_catchup_skipped_reason = "";
 let offline_catchup_was_capped = false;
 
@@ -1006,7 +1008,9 @@ function lock_action({location_key, dialogue_key, action_key}) {
 
 function add_money_to_character(money_num) {
     character.money += money_num;
-    update_displayed_money();
+    if(offline_catchup_ticks_remaining === 0) {
+        update_displayed_money();
+    }
 }
 
 /**
@@ -1032,7 +1036,9 @@ function update_health({ammount_to_restore = 0, ammount_to_loose = 0, add_xp = t
     if(actual_health_change) {
         character.stats.full.health += actual_health_change;
 
-        update_displayed_health();
+        if(offline_catchup_ticks_remaining === 0) {
+            update_displayed_health();
+        }
     }
 
     //anything actually healed - add xp
@@ -1064,7 +1070,9 @@ function do_resting() {
             character.stats.full.stamina = character.stats.full.max_stamina;
         } 
         
-        update_displayed_stamina();
+        if(offline_catchup_ticks_remaining === 0) {
+            update_displayed_stamina();
+        }
     }
 }
 
@@ -1082,7 +1090,9 @@ function do_sleeping() {
         if(character.stats.full.stamina > character.stats.full.max_stamina) {
             character.stats.full.stamina = character.stats.full.max_stamina;
         } 
-        update_displayed_stamina();
+        if(offline_catchup_ticks_remaining === 0) {
+            update_displayed_stamina();
+        }
     }
 }
 
@@ -1954,10 +1964,14 @@ function use_stamina({stamina_to_use = 1, skip_persistence_xp_for_stance_change 
         if(!skip_persistence_xp_for_stance_change) {
             add_xp_to_skill({skill: skills["Persistence"], xp_to_add: stamina_to_use});
         }
-        update_displayed_stats();
+        if(offline_catchup_ticks_remaining === 0) {
+            update_displayed_stats();
+        }
     }
 
-    update_displayed_stamina();
+    if(offline_catchup_ticks_remaining === 0) {
+        update_displayed_stamina();
+    }
 }
 
 /**
@@ -2015,7 +2029,9 @@ function add_xp_to_skill({skill, xp_to_add = 1, should_info = true, use_bonus = 
     if(was_hidden && is_visible) {
         //skill only now became visible, so it needs to be added to display
         create_new_skill_bar(skill);
-        update_displayed_skill_bar(skill, false);
+        if(offline_catchup_ticks_remaining === 0) {
+            update_displayed_skill_bar(skill, false);
+        }
         
         if(typeof should_info === "undefined" || should_info) {
             log_message(`Unlocked new skill: ${skill.name()}`, "skill_raised");
@@ -2158,7 +2174,7 @@ function add_xp_to_skill({skill, xp_to_add = 1, should_info = true, use_bonus = 
                     quest_event_count: skill.current_level,
                 });
             }
-        } else {
+        } else if(offline_catchup_ticks_remaining === 0) {
             update_displayed_skill_bar(skill, false);
         }
     } else {
@@ -2185,7 +2201,9 @@ function add_xp_to_character(xp_to_add, should_info = true, use_bonus) {
         update_character_stats();
     }
 
-    update_displayed_character_xp(level_up);
+    if(offline_catchup_ticks_remaining === 0) {
+        update_displayed_character_xp(level_up);
+    }
 }
 
 /**
@@ -5127,6 +5145,8 @@ function load(save_data, {allowOfflineCatchup = false} = {}) {
             const elapsedSeconds = getOfflineProgressSeconds(save_data.saved_at_epoch);
             offline_catchup_ticks_remaining = 0;
             offline_catchup_ticks_total = 0;
+            offline_catchup_started_at = 0;
+            offline_catchup_processed_ticks = 0;
             offline_catchup_was_capped = false;
             offline_catchup_skipped_reason = "";
 
@@ -5135,6 +5155,8 @@ function load(save_data, {allowOfflineCatchup = false} = {}) {
             } else if(elapsedSeconds > 0) {
                 offline_catchup_ticks_remaining = elapsedSeconds * tickrate;
                 offline_catchup_ticks_total = offline_catchup_ticks_remaining;
+                offline_catchup_started_at = Date.now();
+                offline_catchup_processed_ticks = 0;
                 offline_catchup_was_capped = Date.now() - save_data.saved_at_epoch > MAX_OFFLINE_PROGRESS_SECONDS * 1000;
             }
 
@@ -5282,7 +5304,7 @@ function hard_reset() {
 }
 
 //update game time
-function update_timer(time_in_minutes) {
+function update_timer(time_in_minutes, {refresh_display = true} = {}) {
     const was_night = is_night(current_game_time);
     current_game_time.goUp(time_in_minutes || (is_sleeping ? 6 : 1));
 
@@ -5292,7 +5314,9 @@ function update_timer(time_in_minutes) {
         update_character_stats();
     }
     
-    update_displayed_time();
+    if(refresh_display) {
+        update_displayed_time();
+    }
 }
 
 function progress_time({value = 0, source}) {
@@ -5325,18 +5349,38 @@ function update_effect_durations({time_in_minutes = 1, is_travel}) {
     return were_stats_updated;
 }
 
+function refresh_offline_catchup_display() {
+    update_character_stats();
+    update_displayed_character_inventory();
+    update_displayed_health();
+    update_displayed_stamina();
+    update_displayed_effect_durations();
+    update_displayed_effects();
+    update_displayed_time();
+    update_displayed_temperature();
+    update_displayed_money();
+    update_displayed_character_xp();
+    if(current_activity) {
+        update_displayed_ongoing_activity(current_activity);
+    }
+}
+
 function complete_offline_catchup() {
     const processedSeconds = Math.floor(offline_catchup_ticks_total / tickrate);
     const capText = offline_catchup_was_capped ? " (8-hour limit reached)" : "";
 
     document.getElementById("offline_catchup_overlay")?.remove();
+    offline_catchup_ticks_remaining = 0;
     offline_catchup_ticks_total = 0;
     offline_catchup_was_capped = false;
     save_counter = 0;
     backup_counter = 0;
+    refresh_offline_catchup_display();
 
     log_message(`Offline progress applied for ${formatOfflineProgress(processedSeconds)}${capText}.`, "activity_finished");
     save_to_localStorage({key: is_on_dev() ? dev_save_key : save_key});
+    offline_catchup_started_at = 0;
+    offline_catchup_processed_ticks = 0;
 }
 
 function update_offline_catchup_overlay() {
@@ -5349,13 +5393,23 @@ function update_offline_catchup_overlay() {
         overlay.setAttribute("aria-live", "polite");
         document.body.appendChild(overlay);
     }
-    overlay.textContent = `Catching up game progress… ${formatOfflineProgress(Math.ceil(offline_catchup_ticks_remaining / tickrate))} remaining`;
+    const remaining = Math.ceil(offline_catchup_ticks_remaining / tickrate);
+    const processed = offline_catchup_processed_ticks / tickrate;
+    let actualEstimate = "";
+    if(processed > 0 && offline_catchup_started_at > 0) {
+        const elapsed = Date.now() - offline_catchup_started_at;
+        const estimatedMs = Math.ceil(elapsed * remaining / processed);
+        if(estimatedMs > 0) {
+            actualEstimate = ` · about ${Math.max(1, Math.ceil(estimatedMs / 1000))}s actual`;
+        }
+    }
+    overlay.textContent = `Catching up game progress… ${formatOfflineProgress(remaining)} remaining${actualEstimate}`;
 }
 
 function update() {
     const tick_delay = offline_catchup_ticks_remaining > 0 ? 0 : 1000/tickrate - time_adjustment;
     setTimeout(() => {
-        const batch_size = offline_catchup_ticks_remaining > 0 ? 100 : 1;
+        const batch_size = offline_catchup_ticks_remaining > 0 ? OFFLINE_CATCHUP_BATCH_TICKS : 1;
         for(let i = 0; i < batch_size; i++) {
             const was_catching_up = offline_catchup_ticks_remaining > 0;
             update_game_tick();
@@ -5402,21 +5456,23 @@ function update_game_tick() {
 
         let were_stats_updated = false;
         const prev_day = current_game_time.day;
-        update_timer();
+        update_timer(undefined, {refresh_display: !is_offline_catchup_tick});
 
-        if(start_date - last_rewarded_export > time_between_export_rewards) {
-            document.getElementById("save_to_file_button").classList.add("export_button_with_reward");
-        } else {
-            document.getElementById("save_to_file_button").classList.remove("export_button_with_reward");
+        if(!is_offline_catchup_tick) {
+            if(start_date - last_rewarded_export > time_between_export_rewards) {
+                document.getElementById("save_to_file_button").classList.add("export_button_with_reward");
+            } else {
+                document.getElementById("save_to_file_button").classList.remove("export_button_with_reward");
+            }
+
+            update_export_button_tooltip(start_date - last_rewarded_export, time_between_export_rewards);
         }
-
-        update_export_button_tooltip(start_date - last_rewarded_export, time_between_export_rewards);
 
         const curr_day = current_game_time.day;
         if(curr_day > prev_day) {
             recover_item_prices(trade_price_recovery_flat, trade_price_recovery_ratio);
             trickle_market_saturations(market_saturation_trickle_rate);
-            if(is_in_trade()) {
+            if(!is_offline_catchup_tick && is_in_trade()) {
                 //update displayed prices due to recovery
                 update_displayed_character_inventory({is_trade: true});
                 update_displayed_trader_inventory();
@@ -5425,8 +5481,10 @@ function update_game_tick() {
 
         //update effect durations and displays;
         were_stats_updated = were_stats_updated || update_effect_durations({time_in_minutes: 1});
-        update_displayed_effect_durations();
-        update_displayed_effects();
+        if(!is_offline_catchup_tick) {
+            update_displayed_effect_durations();
+            update_displayed_effects();
+        }
 
         const new_temperature = get_current_temperature_smoothed();
 
@@ -5487,7 +5545,7 @@ function update_game_tick() {
                 }
             }
 
-            if(game_options.change_background_color) {
+            if(!is_offline_catchup_tick && game_options.change_background_color) {
                 set_light_based_background_color(true);
             }
             
@@ -5502,7 +5560,7 @@ function update_game_tick() {
             }
             was_raining = false;
             was_starry = false;
-            if(game_options.change_background_color) {
+            if(!is_offline_catchup_tick && game_options.change_background_color) {
                 set_light_based_background_color(false);
             }
         }
@@ -5513,7 +5571,9 @@ function update_game_tick() {
                 update_character_stats();
             }
 
-            update_displayed_temperature();
+            if(!is_offline_catchup_tick) {
+                update_displayed_temperature();
+            }
         }
         
         current_temperature = new_temperature;
@@ -5670,7 +5730,9 @@ function update_game_tick() {
                     current_activity.gathering_time_needed = gathering_time_needed;
                 }
 
-                update_displayed_ongoing_activity(current_activity);
+                if(!is_offline_catchup_tick) {
+                    update_displayed_ongoing_activity(current_activity);
+                }
 
                 if(!can_work(current_activity)) {
                     end_activity();
@@ -5680,7 +5742,7 @@ function update_game_tick() {
                 //no current activity
 
                 add_xp_to_skill({skill: skills["Breathing"], xp_to_add: 0.1});
-                const divs = document.getElementsByClassName("activity_div");
+                const divs = is_offline_catchup_tick ? [] : document.getElementsByClassName("activity_div");
                 //go through all displayed activities, if they are of proper type check if they are available and if there's a change, modify their display
                 for(let i = 0; i < divs.length; i++) {
                     const activity = current_location.activities[divs[i].getAttribute("data-activity")];
@@ -5752,7 +5814,7 @@ function update_game_tick() {
             character.stats.full.stamina = 0;
         }
 
-        if(character.stats.full.stamina_regeneration_flat || character.stats.full.stamina_regeneration_percent) {
+        if(!is_offline_catchup_tick && (character.stats.full.stamina_regeneration_flat || character.stats.full.stamina_regeneration_percent)) {
             update_displayed_stamina();
         }
         
@@ -5819,6 +5881,7 @@ function update_game_tick() {
         }
 
         if(is_offline_catchup_tick) {
+            offline_catchup_processed_ticks += 1;
             offline_catchup_ticks_remaining--;
             if(offline_catchup_ticks_remaining % (60 * tickrate) === 0) {
                 update_offline_catchup_overlay();

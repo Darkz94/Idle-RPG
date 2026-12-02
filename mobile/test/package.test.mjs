@@ -19,7 +19,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  const root=mkdtempSync(join(tmpdir(),"idle-rpg-")),out=join(root,"mobile","www"),icons=join(root,"mobile","icons");
  const put=(p,v="test")=>{mkdirSync(dirname(p),{recursive:true});writeFileSync(p,v)};
  try{
- const original='<head><link href="https://fonts.googleapis.com/icon?family=Material+Icons"><script src="resources/js/ui-modern.js?v=2" defer></script></head><body onload = "prepareGame()"></body>';
+ const original='<head><link href="https://fonts.googleapis.com/icon?family=Material+Icons"><script src="resources/js/ui-modern.js?v=2" defer></script><script type="module" src="dist/bundle.js?version=v0.5.5.30-build4"></script></head><body onload = "prepareGame()"></body>';
  const viewport='<meta name="viewport" content="width=device-width, initial-scale=1">';
  const source=original.replace("<head>","<head>"+viewport);
  put(join(root,"index.html"),source);
@@ -36,6 +36,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-update\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/dist\/bundle\.js\?version=v0\.5\.5\.30-build5/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=13/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
