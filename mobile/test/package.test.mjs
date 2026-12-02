@@ -37,11 +37,11 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/dist\/bundle\.js\?version=v0\.5\.5\.30-build5/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=13/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=14/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=3/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=4/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-layout\.js\?v=5/);
  assert.equal(readFileSync(join(out,"android.css"),"utf8"),"android-only");
  assert.equal(readFileSync(join(out,"android-layout.js"),"utf8"),"export const staged=true;");
  assert.equal(readFileSync(join(out,"android-startup.js"),"utf8"),"startup guard");
@@ -52,9 +52,9 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  }finally{rmSync(root,{recursive:true,force:true});}
 });
 test("Classic Android canvas fits phone width and height without enlarging",()=>{
- assert.equal(classicScale(1808,866),1);
- assert.equal(classicScale(1808,1000),1);
- assert.equal(classicScale(1024,1000),1016/1800);
+ assert.equal(classicScale(1558,866),1);
+ assert.equal(classicScale(1558,1000),1);
+ assert.equal(classicScale(1024,1000),1016/1550);
  assert.equal(classicScale(1024,480),(480-52-8)/806);
  assert.equal(classicScale(4000,4000),1);
  assert.equal(classicScale(100,100),0.25);
@@ -73,33 +73,33 @@ test("Classic Android uses layout zoom so dynamic skill rows remain visible",()=
 test("Android package uses Classic styling and retains the original fitted canvas",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
  assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*zoom: var\(--android-classic-scale/);
- assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*width: 1800px/);
+ assert.match(css,/body\.ui-classic #main_content\s*\{[\s\S]*width: 1550px/);
  assert.doesNotMatch(css,/body:not\(\.ui-classic\)/);
 });
 
 test("Android Classic gives inventory and text more screen space",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
- assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*height: 400px;\s*top: 390px;/);
+ assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*width: 560px;[\s\S]*height: 410px;\s*top: 388px;/);
  assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*position: absolute;/);
- assert.match(css,/body\.ui-classic #money_div\s*\{[\s\S]*min-height: 30px;[\s\S]*white-space: nowrap/);
- assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 610px;[\s\S]*height: 294px;[\s\S]*overflow-y: auto/);
- assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 600px;[\s\S]*font-size: 22px/);
- assert.match(css,/body\.ui-classic #main_content\s*\{\s*font-size: 18px;/);
+ assert.match(css,/body\.ui-classic #money_div\s*\{[\s\S]*min-height: 34px;[\s\S]*white-space: nowrap/);
+ assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 550px;[\s\S]*height: 302px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 540px;[\s\S]*font-size: 22px/);
+ assert.match(css,/body\.ui-classic #main_content\s*\{\s*font-size: 20px;/);
  assert.match(css,/body\.ui-classic #inventory_sorting_div\s*\{[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
  assert.match(css,/body\.ui-classic #inventory_control_div\s*\{[\s\S]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
- assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 320px;[\s\S]*height: 600px/);
+ assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 290px;[\s\S]*height: 600px/);
  assert.match(css,/android-log-collapsed/);
- assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 16px/);
+ assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 20px/);
 });
 
 test("Android Classic status bars share aligned rows without overflowing the Hero panel",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
- assert.match(css,/body\.ui-classic #basic_character_info_div \.character_bar_parent_div\s*\{[\s\S]*left: 30px;[\s\S]*width: 560px;[\s\S]*height: 20px;[\s\S]*margin: 0;/);
- for(const [id,top] of [["character_xp_div",31],["character_stamina_div",55],["character_mana_div",79],["character_health_div",103]]) {
+ assert.match(css,/body\.ui-classic #basic_character_info_div \.character_bar_parent_div\s*\{[\s\S]*left: 30px;[\s\S]*width: 500px;[\s\S]*height: 22px;[\s\S]*margin: 0;/);
+ for(const [id,top] of [["character_xp_div",31],["character_stamina_div",57],["character_mana_div",83],["character_health_div",109]]) {
   assert.match(css,new RegExp(`body\\.ui-classic #${id}\\s*\\{\\s*top: ${top}px;\\s*\\}`));
  }
- assert.match(css,/body\.ui-classic #character_healthbar_max,[\s\S]*width: 100%;[\s\S]*height: 20px;[\s\S]*margin: 0;[\s\S]*padding: 0;/);
- assert.match(css,/body\.ui-classic #character_health_value,[\s\S]*width: 100%;[\s\S]*height: 20px;[\s\S]*text-align: center/);
+ assert.match(css,/body\.ui-classic #character_healthbar_max,[\s\S]*width: 100%;[\s\S]*height: 22px;[\s\S]*margin: 0;[\s\S]*padding: 0;/);
+ assert.match(css,/body\.ui-classic #character_health_value,[\s\S]*width: 100%;[\s\S]*height: 22px;[\s\S]*text-align: center/);
 });
 
 test("Android message panel has an accessible collapsed drawer toggle",()=>{

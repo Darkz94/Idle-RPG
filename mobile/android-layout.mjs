@@ -2,7 +2,10 @@
    and its event handlers while fitting the complete fixed-width layout into
    the phone's safe landscape width. */
 
-export const CLASSIC_CANVAS_WIDTH = 1800;
+// Android uses a denser presentation canvas so the same Classic controls can
+// be fitted at a larger physical size on landscape phones. The game DOM and
+// its handlers remain unchanged.
+export const CLASSIC_CANVAS_WIDTH = 1550;
 export const CLASSIC_CANVAS_HEIGHT = 806;
 export const CLASSIC_FOOTER_HEIGHT = 52;
 export const CLASSIC_VIEWPORT_GUTTER = 8;
@@ -32,13 +35,13 @@ function installAndroidLayout() {
     const panel = document.getElementById("message_log_div");
     if (!panel || document.getElementById("android_message_toggle")) return;
 
-    panel.classList.add("android-log-collapsed");
     const toggle = document.createElement("button");
     toggle.id = "android_message_toggle";
     toggle.type = "button";
-    toggle.setAttribute("aria-expanded", "false");
+    const initiallyExpanded = !panel.classList.contains("android-log-collapsed");
+    toggle.setAttribute("aria-expanded", String(initiallyExpanded));
     toggle.setAttribute("aria-controls", "message_box_div message_controls");
-    toggle.textContent = "Messages +";
+    toggle.textContent = initiallyExpanded ? "Messages −" : "Messages +";
     toggle.addEventListener("click", () => {
       const expanded = panel.classList.toggle("android-log-collapsed") === false;
       toggle.setAttribute("aria-expanded", String(expanded));
