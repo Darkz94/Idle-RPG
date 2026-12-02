@@ -507,8 +507,8 @@ Before implementation, review this file and the Word roadmap. For each developme
 
 ### Android Classic message readability — 2 December 2026
 
-- **Status:** Implemented locally; signed Android build and publication are pending.
+- **Status:** Shipped in signed Android build 54. Android source commit `3705afc841165183f1fbce30c3d7889c0d3c1cbe`; CI run `46818344677` and Pages run `46818342720` completed successfully; release tag `android-54`.
 - Increased Android-only message entry text to 26 px with larger line spacing and padding, removed the old 395 px message width cap, and let each message auto-size to its own content up to the widened 630 px content area. Short entries stay compact; longer entries wrap naturally. Notifications and export rewards use the same readable size while the existing message scroll and category controls remain in place.
 - Android staging advances the stylesheet cache key to `android.css?v=17`. No browser files, game logic, message data, save format, controls or Android package configuration changed.
-- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` are required before publication. Physical-device visual/touch validation remains outstanding.
-- **Next:** publish the signed build, install it over build 53, and confirm long messages wrap across the full panel without clipping in both landscape orientations.
+- **Checks:** `node --check` for Android staging modules, `npm test` (17/17), `npm run prepare:web`, Android CSS brace validation and `git diff --check` passed. The published APK SHA-256 is `5f9dc7f0d9b465f579937d03cba7fb7de951203613d2d160cac4a71533e6dad0`; release metadata matches package `com.darkz94.idlerpg`, version code 54, the existing signing certificate and Android CSS/layout cache keys v17/v6. Physical Android visual/touch validation remains outstanding until the new signed APK is installed.
+- **Next:** install build 54 over build 53 in both landscape orientations and confirm short messages stay compact while longer messages wrap across the full panel without clipping.
