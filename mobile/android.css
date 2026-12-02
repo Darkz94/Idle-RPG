@@ -145,7 +145,26 @@ body.ui-classic #character_stats_div {
 }
 
 body.ui-classic #character_content_div {
+  width: 600px;
   height: 204px;
+  overflow: hidden;
+}
+
+/* Keep both stat columns inside the widened Character panel. The upstream
+   inline stat widths can push the right-hand label/value pair past the panel
+   edge at Android's larger type size. */
+body.ui-classic #character_stats_div .grid_container {
+  box-sizing: border-box;
+  width: 600px;
+  grid-template-columns: 300px 300px;
+}
+
+body.ui-classic #character_stats_div .stat_slot_div {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  width: 300px;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -164,8 +183,19 @@ body.ui-classic .stat_slot_div {
   line-height: 21px;
 }
 
-body.ui-classic .stat_name { width: 145px; }
-body.ui-classic .stat_value { width: 95px; }
+body.ui-classic .stat_name {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+body.ui-classic .stat_value {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+}
 
 body.ui-classic #character_effects {
   top: 181px;

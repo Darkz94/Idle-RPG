@@ -37,7 +37,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/dist\/bundle\.js\?version=v0\.5\.5\.30-build5/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=17/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=18/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=3/);
@@ -90,6 +90,8 @@ test("Android Classic gives inventory and text more screen space",()=>{
  assert.match(css,/body\.ui-classic #message_log_div\s*\{[\s\S]*width: 650px;[\s\S]*height: 760px/);
  assert.match(css,/android-log-collapsed/);
  assert.match(css,/body\.ui-classic #character_stats_div\s*\{[\s\S]*font-size: 20px/);
+ assert.match(css,/body\.ui-classic #character_stats_div \.grid_container\s*\{[\s\S]*width: 600px;[\s\S]*grid-template-columns: 300px 300px/);
+ assert.match(css,/body\.ui-classic #character_stats_div \.stat_slot_div\s*\{[\s\S]*grid-template-columns: minmax\(0, 1fr\) 96px;[\s\S]*width: 300px/);
 });
 
 test("Android Classic status bars share aligned rows without overflowing the Hero panel",()=>{
