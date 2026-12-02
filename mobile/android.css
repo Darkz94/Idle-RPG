@@ -71,7 +71,8 @@ body.ui-classic #basic_character_info_div {
 
 body.ui-classic #character_div {
   top: 151px;
-  height: 225px;
+  height: 220px;
+  overflow: hidden;
 }
 
 body.ui-classic #character_name_field {
@@ -137,23 +138,65 @@ body.ui-classic #character_stamina_value {
 
 body.ui-classic #character_stats_div {
   width: 540px;
+  height: 190px;
+  overflow: hidden;
   font-size: 20px;
+}
+
+body.ui-classic #character_content_div {
+  height: 190px;
+  overflow: hidden;
+}
+
+body.ui-classic #character_level_div {
+  box-sizing: border-box;
+  width: 540px;
+  min-height: 26px;
+  line-height: 22px;
 }
 
 body.ui-classic .stat_slot_div {
   box-sizing: border-box;
-  height: 29px;
-  padding-top: 2px;
+  height: 23px;
+  padding-top: 1px;
   font-size: 20px;
+  line-height: 21px;
 }
 
 body.ui-classic .stat_name { width: 145px; }
 body.ui-classic .stat_value { width: 95px; }
 
+body.ui-classic #character_effects {
+  top: 181px;
+  font-size: 16px;
+}
+
+body.ui-classic #character_control_div {
+  left: 4px;
+  right: 4px;
+  width: auto;
+  bottom: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+
+body.ui-classic .character_control_button {
+  box-sizing: border-box;
+  float: none;
+  width: auto;
+  min-width: 0;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 2px;
+  font-size: 18px;
+  line-height: 21px;
+}
+
 body.ui-classic #inventory_div {
   width: 560px;
-  height: 410px;
-  top: 388px;
+  height: 390px;
+  top: 412px;
 }
 
 body.ui-classic #money_div {
@@ -168,7 +211,7 @@ body.ui-classic #money_div {
 body.ui-classic #inventory_content_div {
   box-sizing: border-box;
   width: 550px;
-  height: 302px;
+  height: 260px;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: auto;
@@ -198,6 +241,7 @@ body.ui-classic .inventory_item_control .item_auto_use_button {
 
 body.ui-classic #inventory_combat_switch_selection {
   width: 560px;
+  top: 373px;
   font-size: 25px;
 }
 
@@ -252,7 +296,14 @@ body.ui-classic #time_and_location {
   width: 330px;
 }
 
-body.ui-classic #location_description_div { width: 318px; font-size: 20px; }
+body.ui-classic #location_description_div {
+  box-sizing: border-box;
+  width: 318px;
+  height: 245px;
+  font-size: 20px;
+  overflow-y: auto;
+  vertical-align: top;
+}
 body.ui-classic #location_name_div { width: 220px; font-size: 20px; }
 body.ui-classic #location_types_div { left: 232px; width: 90px; font-size: 14px; }
 body.ui-classic .enemy_name,
@@ -264,6 +315,30 @@ body.ui-classic #journal_div,
 body.ui-classic #skills_and_stances_div {
   left: 910px;
   width: 330px;
+}
+
+body.ui-classic #skills_and_stances_div {
+  height: 420px;
+  overflow: hidden;
+}
+
+body.ui-classic #skills_and_stances_content_div {
+  height: 320px;
+  overflow: hidden;
+}
+
+body.ui-classic #skill_list_div,
+body.ui-classic #stance_list_div,
+body.ui-classic #magic_list_div {
+  position: relative;
+  height: 320px;
+}
+
+body.ui-classic #skill_list {
+  height: 238px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 4px;
 }
 
 body.ui-classic #journal_control_div {
@@ -278,21 +353,53 @@ body.ui-classic .journal_control_button {
 
 body.ui-classic #quest_hiding_div,
 body.ui-classic #skill_hiding_div {
+  box-sizing: border-box;
   width: 315px;
   padding-right: 5px;
   font-size: 18px;
 }
 
+body.ui-classic #skill_hiding_div {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 74px;
+  width: auto;
+  height: 28px;
+  line-height: 26px;
+}
+
 body.ui-classic #skill_sorting_buttons {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 38px;
   display: flex;
-  width: 330px;
+  width: auto;
+  height: 34px;
 }
 
 body.ui-classic .skill_sorting_button {
+  box-sizing: border-box;
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 36px;
+  min-height: 34px;
   padding: 6px 2px;
   font-size: 17px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+body.ui-classic #skill_and_stance_control_div {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 1px;
+  display: flex;
+  flex-wrap: nowrap;
+  width: auto;
+  height: 38px;
 }
 
 body.ui-classic .skill_stance_control_button {
@@ -337,7 +444,7 @@ body.ui-classic #message_box_div {
   position: absolute;
   top: 38px;
   left: 0;
-  height: 510px;
+  height: 380px;
   overflow: auto;
   font-size: 20px;
   line-height: 1.25;
@@ -350,7 +457,16 @@ body.ui-classic .message_border {
 }
 
 body.ui-classic #message_controls {
+  position: absolute;
+  left: 4px;
+  right: 4px;
   bottom: 0;
+  width: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  box-sizing: border-box;
 }
 
 body.ui-classic #android_message_toggle {
@@ -391,10 +507,14 @@ body.ui-classic #location_actions_div {
 }
 
 body.ui-classic .message_control_button {
-  min-width: 40px;
-  min-height: 34px;
-  padding: 6px 5px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 3px;
   font-size: 18px;
+  line-height: 21px;
+  white-space: normal;
 }
 
 @media (max-width: 900px) {

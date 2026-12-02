@@ -37,7 +37,7 @@ test("package identical bundle and artwork; Android viewport fitted; browser HTM
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-font\/material-icons\.css/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/content="width=1024, user-scalable=no"/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/dist\/bundle\.js\?version=v0\.5\.5\.30-build5/);
- assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=14/);
+ assert.match(readFileSync(join(out,"index.html"),"utf8"),/android\.css\?v=15/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/<body class="ui-classic" onload = "prepareGame\(\)">/);
  assert.doesNotMatch(readFileSync(join(out,"index.html"),"utf8"),/resources\/js\/ui-modern\.js/);
  assert.match(readFileSync(join(out,"index.html"),"utf8"),/android-startup\.js\?v=3/);
@@ -79,10 +79,10 @@ test("Android package uses Classic styling and retains the original fitted canva
 
 test("Android Classic gives inventory and text more screen space",()=>{
  const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
- assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*width: 560px;[\s\S]*height: 410px;\s*top: 388px;/);
+ assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*width: 560px;[\s\S]*height: 390px;\s*top: 412px;/);
  assert.match(css,/body\.ui-classic #inventory_div\s*\{\s*position: absolute;/);
  assert.match(css,/body\.ui-classic #money_div\s*\{[\s\S]*min-height: 34px;[\s\S]*white-space: nowrap/);
- assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 550px;[\s\S]*height: 302px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic #inventory_content_div\s*\{[\s\S]*width: 550px;[\s\S]*height: 260px;[\s\S]*overflow-y: auto/);
  assert.match(css,/body\.ui-classic \.inventory_item_control,[\s\S]*width: 540px;[\s\S]*font-size: 22px/);
  assert.match(css,/body\.ui-classic #main_content\s*\{\s*font-size: 20px;/);
  assert.match(css,/body\.ui-classic #inventory_sorting_div\s*\{[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
@@ -100,6 +100,18 @@ test("Android Classic status bars share aligned rows without overflowing the Her
  }
  assert.match(css,/body\.ui-classic #character_healthbar_max,[\s\S]*width: 100%;[\s\S]*height: 22px;[\s\S]*margin: 0;[\s\S]*padding: 0;/);
  assert.match(css,/body\.ui-classic #character_health_value,[\s\S]*width: 100%;[\s\S]*height: 22px;[\s\S]*text-align: center/);
+});
+
+test("Android Classic reserves separate readable rows for panel content and controls",()=>{
+ const css=readFileSync(join(dirname(new URL(import.meta.url).pathname),"..","android.css"),"utf8");
+ assert.match(css,/body\.ui-classic #character_control_div\s*\{[\s\S]*display: grid;[\s\S]*grid-template-columns: repeat\(3/);
+ assert.match(css,/body\.ui-classic #inventory_combat_switch_selection\s*\{[\s\S]*top: 373px;/);
+ assert.match(css,/body\.ui-classic #location_description_div\s*\{[\s\S]*height: 245px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic #skill_list\s*\{[\s\S]*height: 238px;[\s\S]*overflow-y: auto/);
+ assert.match(css,/body\.ui-classic #skill_sorting_buttons\s*\{[\s\S]*bottom: 38px;[\s\S]*height: 34px/);
+ assert.match(css,/body\.ui-classic #skill_and_stance_control_div\s*\{[\s\S]*bottom: 1px;[\s\S]*height: 38px/);
+ assert.match(css,/body\.ui-classic #message_box_div\s*\{[\s\S]*height: 380px;/);
+ assert.match(css,/body\.ui-classic #message_controls\s*\{[\s\S]*display: grid;[\s\S]*grid-template-columns: repeat\(2/);
 });
 
 test("Android message panel has an accessible collapsed drawer toggle",()=>{
